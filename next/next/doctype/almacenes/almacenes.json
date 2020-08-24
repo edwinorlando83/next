@@ -1,0 +1,100 @@
+{
+ "autoname": "field:nombre",
+ "creation": "2019-04-19 12:26:29.014537",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nombre",
+  "establecimiento",
+  "direccion",
+  "puntoemision",
+  "sec001",
+  "user_almacen"
+ ],
+ "fields": [
+  {
+   "fieldname": "nombre",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "establecimiento",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Establecimiento (C\u00f3digo SRI)",
+   "length": 3,
+   "reqd": 1
+  },
+  {
+   "fieldname": "direccion",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Direcci\u00f3n",
+   "reqd": 1
+  },
+  {
+   "fieldname": "puntoemision",
+   "fieldtype": "Data",
+   "label": "Punto de Emisi\u00f3n (C\u00f3digo SRI)",
+   "length": 3,
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec001",
+   "fieldtype": "Section Break",
+   "label": "Solo pueden acceder a este almac\u00e9n los usuarios"
+  },
+  {
+   "fieldname": "user_almacen",
+   "fieldtype": "Table",
+   "label": "Usuarios",
+   "options": "user_almacen"
+  }
+ ],
+ "modified": "2020-04-04 18:25:04.568163",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Almacenes",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

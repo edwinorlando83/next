@@ -1,0 +1,303 @@
+{
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2019-12-30 06:47:25.260236",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "estab",
+  "num_fac",
+  "col1",
+  "ptoemi",
+  "sec001",
+  "fechaemision",
+  "cliente",
+  "col2",
+  "secuencial",
+  "listaprecios",
+  "s001",
+  "bajarstock",
+  "detalles_facventas",
+  "s002",
+  "salto008",
+  "totaldescuento",
+  "totalsinimpuestos",
+  "iva_total",
+  "col009",
+  "importetotal",
+  "saldo",
+  "salto009",
+  "ret_iva",
+  "sec011",
+  "registrocobro",
+  "secc101",
+  "recivo",
+  "col3",
+  "entrada",
+  "extra",
+  "sec04",
+  "btngenerar",
+  "solicitud_coutas",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "estab",
+   "fieldtype": "Link",
+   "label": "Almac\u00e9n",
+   "options": "Almacenes",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "num_fac",
+   "fieldtype": "Data",
+   "label": "Numero de Solicitud",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ptoemi",
+   "fieldtype": "Data",
+   "label": "Punto de Emisi\u00f3n",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec001",
+   "fieldtype": "Section Break"
+  },
+  {
+   "columns": 1,
+   "default": "Today",
+   "fieldname": "fechaemision",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "cliente",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cliente",
+   "options": "Clientes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "secuencial",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Secuencial"
+  },
+  {
+   "fieldname": "listaprecios",
+   "fieldtype": "Link",
+   "label": "Lista de Precios",
+   "options": "Lista de Precios",
+   "reqd": 1
+  },
+  {
+   "fieldname": "s001",
+   "fieldtype": "Section Break",
+   "label": "Detalle"
+  },
+  {
+   "default": "1",
+   "fieldname": "bajarstock",
+   "fieldtype": "Check",
+   "label": "Bajar Stock"
+  },
+  {
+   "allow_bulk_edit": 1,
+   "fieldname": "detalles_facventas",
+   "fieldtype": "Table",
+   "label": "Productos",
+   "options": "detalle_solicitudcred",
+   "reqd": 1
+  },
+  {
+   "fieldname": "s002",
+   "fieldtype": "Section Break",
+   "label": "informaci\u00f3n Adicional"
+  },
+  {
+   "fieldname": "salto008",
+   "fieldtype": "Section Break",
+   "label": "TOTALES"
+  },
+  {
+   "fieldname": "totaldescuento",
+   "fieldtype": "Currency",
+   "label": "Total Descuentos",
+   "read_only": 1
+  },
+  {
+   "fieldname": "totalsinimpuestos",
+   "fieldtype": "Currency",
+   "label": "Total Sin Impuestos",
+   "read_only": 1
+  },
+  {
+   "fieldname": "iva_total",
+   "fieldtype": "Currency",
+   "label": "IVA TOTAL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col009",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "importetotal",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Importe Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "label": "Saldo ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "salto009",
+   "fieldtype": "Section Break",
+   "label": "Retenciones Aplicadas"
+  },
+  {
+   "fieldname": "ret_iva",
+   "fieldtype": "Currency",
+   "label": "Iva",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec011",
+   "fieldtype": "Section Break",
+   "label": "Detalle Pago"
+  },
+  {
+   "fieldname": "registrocobro",
+   "fieldtype": "Link",
+   "label": "Registro de Cobros",
+   "options": "Registro de Cobros",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secc101",
+   "fieldtype": "Section Break",
+   "label": "Datos de Cr\u00e9dito"
+  },
+  {
+   "fieldname": "solicitud_coutas",
+   "fieldtype": "Table",
+   "label": "Coutas",
+   "options": "solicitud_coutas"
+  },
+  {
+   "fieldname": "recivo",
+   "fieldtype": "Data",
+   "label": "# Recivo"
+  },
+  {
+   "fieldname": "entrada",
+   "fieldtype": "Currency",
+   "label": "Entrada"
+  },
+  {
+   "fieldname": "extra",
+   "fieldtype": "Currency",
+   "label": "Extra"
+  },
+  {
+   "fieldname": "col3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "btngenerar",
+   "fieldtype": "Button",
+   "label": "Generar Coutas"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo",
+   "options": "SC-",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec04",
+   "fieldtype": "Section Break",
+   "label": "Datos de Coutas"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Solicitud",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "icon": "file-invoice",
+ "is_submittable": 1,
+ "modified": "2020-04-04 18:18:03.717901",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Solicitud",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

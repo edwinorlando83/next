@@ -1,0 +1,103 @@
+{
+ "autoname": "naming_series:",
+ "creation": "2020-08-17 17:04:18.277304",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fecha",
+  "debe",
+  "saldo",
+  "column_break_4",
+  "naming_series",
+  "haber",
+  "esasientoinicial",
+  "sec0",
+  "detalle",
+  "sec1",
+  "libro_cuenta"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo",
+   "options": "LD-"
+  },
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "debe",
+   "fieldtype": "Currency",
+   "label": "Debe"
+  },
+  {
+   "fieldname": "haber",
+   "fieldtype": "Currency",
+   "label": "Haber"
+  },
+  {
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "label": "Saldo"
+  },
+  {
+   "default": "0",
+   "fieldname": "esasientoinicial",
+   "fieldtype": "Check",
+   "label": "Asiento Inicial"
+  },
+  {
+   "fieldname": "detalle",
+   "fieldtype": "Data",
+   "label": "Detalle"
+  },
+  {
+   "fieldname": "libro_cuenta",
+   "fieldtype": "Table",
+   "label": "Cuentas",
+   "options": "libro_cuenta",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sec1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "sec0",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "modified": "2020-08-17 20:25:49.142671",
+ "modified_by": "Administrator",
+ "module": "Contabilidad",
+ "name": "Libro Diario",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

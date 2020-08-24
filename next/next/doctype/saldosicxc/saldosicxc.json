@@ -1,0 +1,63 @@
+{
+ "creation": "2019-12-30 05:18:16.391279",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cliente",
+  "tipo",
+  "documento",
+  "fecha",
+  "valor"
+ ],
+ "fields": [
+  {
+   "fieldname": "cliente",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cliente",
+   "options": "Clientes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tipo",
+   "options": "FACTURA\nNOTA DE D\u00c9BITO",
+   "reqd": 1
+  },
+  {
+   "fieldname": "documento",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Documento",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "modified": "2019-12-30 05:31:03.621220",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "saldosicxc",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,45 @@
+{
+ "creation": "2020-01-05 04:08:21.002966",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "nombre",
+  "telefono",
+  "direccion",
+  "observacion"
+ ],
+ "fields": [
+  {
+   "fieldname": "nombre",
+   "fieldtype": "Data",
+   "label": "Nombre"
+  },
+  {
+   "fieldname": "telefono",
+   "fieldtype": "Data",
+   "label": "Tel\u00e9fono"
+  },
+  {
+   "fieldname": "direccion",
+   "fieldtype": "Small Text",
+   "label": "Direcci\u00f3n "
+  },
+  {
+   "fieldname": "observacion",
+   "fieldtype": "Data",
+   "label": "Observaci\u00f3n "
+  }
+ ],
+ "istable": 1,
+ "modified": "2020-01-05 04:08:21.002966",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "cliente_contactos",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

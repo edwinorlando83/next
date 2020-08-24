@@ -1,0 +1,130 @@
+{
+ "creation": "2020-01-16 13:00:08.845487",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cargos",
+  "codigoprincipal",
+  "codigoauxiliar",
+  "descripcion",
+  "cantidad",
+  "preciounitario",
+  "col001",
+  "desporcentaje",
+  "descuento",
+  "preciototalsinimpuesto",
+  "tarifa_iva",
+  "iva_valor",
+  "totallinea"
+ ],
+ "fields": [
+  {
+   "fieldname": "codigoprincipal",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo Principal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "codigoauxiliar",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "C\u00f3digo Auxiliar",
+   "read_only": 1
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Descripci\u00f3n"
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "cantidad",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Cantidad",
+   "reqd": 1,
+   "width": "10px"
+  },
+  {
+   "columns": 1,
+   "fieldname": "preciounitario",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Precio Unitario",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "col001",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "desporcentaje",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "% Desc"
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "descuento",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Descuento",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "preciototalsinimpuesto",
+   "fieldtype": "Currency",
+   "label": "Subtotal Total ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tarifa_iva",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "tarifa",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "iva_valor",
+   "fieldtype": "Float",
+   "label": "Iva Valor",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "totallinea",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Total",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "cargos",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cargo",
+   "options": "Cargos",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "modified": "2020-01-16 13:02:51.389137",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "cargos_detalle_nc",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

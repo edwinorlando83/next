@@ -1,0 +1,203 @@
+{
+ "allow_rename": 1,
+ "autoname": "field:nombre",
+ "creation": "2019-04-19 11:41:34.313202",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "esservicio",
+  "imagen",
+  "grupo_productos",
+  "codigo",
+  "codigoaux",
+  "nombre",
+  "impuesto",
+  "unidad",
+  "sec001",
+  "precio_venta",
+  "precio_compra",
+  "codbarra",
+  "sec002",
+  "producto_almacen",
+  "cantidad",
+  "activo",
+  "secmobil",
+  "vermovil",
+  "precioapp",
+  "texto"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "esservicio",
+   "fieldtype": "Check",
+   "label": "Es un Servicio 2"
+  },
+  {
+   "fieldname": "imagen",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Imagen",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "codigo",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "C\u00f3digo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "codigoaux",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo auxiliar"
+  },
+  {
+   "fieldname": "nombre",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre del Producto",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "impuesto",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tarifa del Impuesto ",
+   "options": "Impuestos Venta",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.esservicio===0",
+   "fieldname": "unidad",
+   "fieldtype": "Link",
+   "label": "Unidad de Medida",
+   "options": "Unidad de Medida"
+  },
+  {
+   "fieldname": "sec001",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "precio_venta",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Precio de Venta"
+  },
+  {
+   "fieldname": "precio_compra",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Precio de Compra"
+  },
+  {
+   "depends_on": "eval:doc.esservicio===0",
+   "fieldname": "codbarra",
+   "fieldtype": "Barcode",
+   "label": "C\u00f3digo de Barras"
+  },
+  {
+   "depends_on": "eval:doc.esservicio===0",
+   "fieldname": "sec002",
+   "fieldtype": "Section Break",
+   "label": "Cantidad Existente"
+  },
+  {
+   "depends_on": "eval:doc.esservicio===0",
+   "fieldname": "producto_almacen",
+   "fieldtype": "Table",
+   "label": "Cantidad Existente",
+   "options": "producto_almacen",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cantidad",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Cantidad ",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "activo",
+   "fieldtype": "Check",
+   "label": "Activo"
+  },
+  {
+   "fieldname": "grupo_productos",
+   "fieldtype": "Link",
+   "label": "Grupo de Productos",
+   "options": "Grupo Productos"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "secmobil",
+   "fieldtype": "Section Break",
+   "label": "Mostrar en la aplicaci\u00f3n m\u00f3vil "
+  },
+  {
+   "default": "0",
+   "fieldname": "vermovil",
+   "fieldtype": "Check",
+   "label": "Mostrar en la aplicaci\u00f3n m\u00f3vil "
+  },
+  {
+   "fieldname": "precioapp",
+   "fieldtype": "Currency",
+   "label": "Precio",
+   "read_only": 1
+  },
+  {
+   "fieldname": "texto",
+   "fieldtype": "Heading",
+   "label": "Para establecer los precios, se debe ir a Lista de precios, crear y marcar \u201cLista de precio para la aplicaci\u00f3n m\u00f3vil\u201d"
+  }
+ ],
+ "icon": "fa fa-tag",
+ "image_field": "imagen",
+ "modified": "2020-04-23 06:22:03.159805",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Productos",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "codigo",
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

@@ -1,0 +1,185 @@
+{
+ "creation": "2020-05-31 19:27:03.634631",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ci_docente",
+  "nombre_docente",
+  "nacionalida_docente",
+  "tiposangre_docente",
+  "column_break_5",
+  "telefijo_docente",
+  "telemovil_docente",
+  "correo_docente",
+  "estadocivil_docente",
+  "foto",
+  "direccion_section",
+  "provincia_docente",
+  "parroquia_docente",
+  "column_break_14",
+  "canton_docente",
+  "section_break_16",
+  "callepri_docente",
+  "referencia_docente",
+  "column_break_19",
+  "callesec_docente",
+  "contacto_section",
+  "nombrecontact_docente",
+  "column_break_23",
+  "telmovil_contacto_docente",
+  "column_break_25",
+  "relcion_docente"
+ ],
+ "fields": [
+  {
+   "fieldname": "foto",
+   "fieldtype": "Attach Image",
+   "label": "foto"
+  },
+  {
+   "fieldname": "nacionalida_docente",
+   "fieldtype": "Data",
+   "label": "Nacionalidad"
+  },
+  {
+   "fieldname": "tiposangre_docente",
+   "fieldtype": "Select",
+   "label": "Tipo de sangre"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "telefijo_docente",
+   "fieldtype": "Data",
+   "label": "Tel\u00e9fono fijo"
+  },
+  {
+   "fieldname": "ci_docente",
+   "fieldtype": "Data",
+   "label": "CI"
+  },
+  {
+   "fieldname": "nombre_docente",
+   "fieldtype": "Data",
+   "label": "Nombres Completos",
+   "unique": 1
+  },
+  {
+   "fieldname": "telemovil_docente",
+   "fieldtype": "Data",
+   "label": "Tel\u00e9fono m\u00f3vil"
+  },
+  {
+   "fieldname": "correo_docente",
+   "fieldtype": "Data",
+   "label": "Correo electr\u00f3nico"
+  },
+  {
+   "fieldname": "estadocivil_docente",
+   "fieldtype": "Select",
+   "label": "Estad civil"
+  },
+  {
+   "fieldname": "direccion_section",
+   "fieldtype": "Section Break",
+   "label": "DIRECCION"
+  },
+  {
+   "fieldname": "provincia_docente",
+   "fieldtype": "Select",
+   "label": "Provincia"
+  },
+  {
+   "fieldname": "parroquia_docente",
+   "fieldtype": "Select",
+   "label": "Parroquia"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "canton_docente",
+   "fieldtype": "Select",
+   "label": "Cant\u00f3n"
+  },
+  {
+   "fieldname": "section_break_16",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "callepri_docente",
+   "fieldtype": "Data",
+   "label": "Calle principal"
+  },
+  {
+   "fieldname": "referencia_docente",
+   "fieldtype": "Data",
+   "label": "Referencia"
+  },
+  {
+   "fieldname": "callesec_docente",
+   "fieldtype": "Data",
+   "label": "Calle secundaria"
+  },
+  {
+   "fieldname": "column_break_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contacto_section",
+   "fieldtype": "Section Break",
+   "label": "Contacto"
+  },
+  {
+   "fieldname": "nombrecontact_docente",
+   "fieldtype": "Select",
+   "label": "Nombre"
+  },
+  {
+   "fieldname": "column_break_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "telmovil_contacto_docente",
+   "fieldtype": "Data",
+   "label": "Tel\u00e9fono m\u00f3vil"
+  },
+  {
+   "fieldname": "column_break_25",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "relcion_docente",
+   "fieldtype": "Select",
+   "label": "Relaci\u00f3n"
+  }
+ ],
+ "image_field": "foto",
+ "modified": "2020-06-02 01:44:16.154004",
+ "modified_by": "Administrator",
+ "module": "Educacion",
+ "name": "Docentes",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

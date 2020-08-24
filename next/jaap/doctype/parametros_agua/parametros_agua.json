@@ -1,0 +1,44 @@
+{
+ "creation": "2020-08-24 08:25:53.567128",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "precioagua",
+  "multa"
+ ],
+ "fields": [
+  {
+   "fieldname": "precioagua",
+   "fieldtype": "Currency",
+   "label": "Precio del Agua"
+  },
+  {
+   "fieldname": "multa",
+   "fieldtype": "Currency",
+   "label": "Valor Multa"
+  }
+ ],
+ "issingle": 1,
+ "modified": "2020-08-24 08:25:58.097812",
+ "modified_by": "Administrator",
+ "module": "jaap",
+ "name": "Parametros Agua",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

@@ -1,0 +1,198 @@
+{
+ "allow_rename": 1,
+ "autoname": "field:nombres",
+ "creation": "2019-04-19 12:02:19.639173",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "categoria",
+  "tipo_identificacion",
+  "ruc",
+  "nombres",
+  "correo",
+  "telefono",
+  "telefonoc",
+  "direccion",
+  "sec01",
+  "cliente_contactos",
+  "sec02",
+  "zona",
+  "sec03",
+  "mapa",
+  "sec001",
+  "fechacumpleanios",
+  "foto",
+  "plandecuentas"
+ ],
+ "fields": [
+  {
+   "fieldname": "tipo_identificacion",
+   "fieldtype": "Select",
+   "label": "Tipo de identificaci\u00f3n",
+   "options": "RUC-04\nCEDULA-05\nPASAPORTE-06\nVENTA A CONSUMIDOR FINAL*-07\nIDENTIFICACION DELEXTERIOR*-08\nPLACA-09",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ruc",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "RUC/CI",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nombres",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombres y Apellidos o Raz\u00f3n Social ",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "correo",
+   "fieldtype": "Data",
+   "label": "Direcci\u00f3n de Correo Electr\u00f3nico",
+   "reqd": 1
+  },
+  {
+   "fieldname": "telefono",
+   "fieldtype": "Data",
+   "label": "Tel\u00e9fono Celular",
+   "reqd": 1
+  },
+  {
+   "fieldname": "direccion",
+   "fieldtype": "Data",
+   "label": "Direcci\u00f3n / Ubicaci\u00f3n",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mapa",
+   "fieldtype": "Geolocation",
+   "label": "Mapa"
+  },
+  {
+   "fieldname": "telefonoc",
+   "fieldtype": "Data",
+   "label": "Tel\u00e9fono Convencional"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec01",
+   "fieldtype": "Section Break",
+   "label": "Contactos"
+  },
+  {
+   "fieldname": "cliente_contactos",
+   "fieldtype": "Table",
+   "label": "Lista de Contactos",
+   "options": "cliente_contactos"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec02",
+   "fieldtype": "Section Break",
+   "label": "Zona"
+  },
+  {
+   "fieldname": "zona",
+   "fieldtype": "Link",
+   "label": "Zona",
+   "options": "Zonas"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec03",
+   "fieldtype": "Section Break",
+   "label": "Ubicaci\u00f3n"
+  },
+  {
+   "fieldname": "categoria",
+   "fieldtype": "Link",
+   "label": "Categor\u00eda de Cliente",
+   "options": "Categoria"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec001",
+   "fieldtype": "Section Break",
+   "label": "CRM"
+  },
+  {
+   "fieldname": "fechacumpleanios",
+   "fieldtype": "Date",
+   "label": "Fecha de Cumplea\u00f1os"
+  },
+  {
+   "fieldname": "foto",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "foto"
+  },
+  {
+   "depends_on": "eval:frappe.user.has_role('CONTABILIDAD')",
+   "fieldname": "plandecuentas",
+   "fieldtype": "Link",
+   "label": "Cuenta Contable",
+   "options": "Plan de Cuentas"
+  }
+ ],
+ "image_field": "foto",
+ "modified": "2020-08-18 06:28:57.783189",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Clientes",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "CONTABILIDAD",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "ruc,telefono",
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

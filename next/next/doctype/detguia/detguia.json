@@ -1,0 +1,34 @@
+{
+ "creation": "2020-04-26 17:21:32.031686",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "productos",
+  "cantidad"
+ ],
+ "fields": [
+  {
+   "fieldname": "productos",
+   "fieldtype": "Link",
+   "label": "Producto",
+   "options": "Productos"
+  },
+  {
+   "fieldname": "cantidad",
+   "fieldtype": "Float",
+   "label": "Cantidad"
+  }
+ ],
+ "istable": 1,
+ "modified": "2020-04-26 17:21:32.031686",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "detguia",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

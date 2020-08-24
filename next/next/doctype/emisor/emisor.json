@@ -1,0 +1,195 @@
+{
+ "autoname": "field:ruc",
+ "creation": "2019-04-19 11:25:06.765612",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "activafacelc",
+  "ruc",
+  "rzon_social",
+  "nombre_comercial",
+  "direccion_establecimiento",
+  "firmaelectronica",
+  "clave_firma",
+  "col101",
+  "contribuyente",
+  "obligado",
+  "logo",
+  "tipo_ambiente",
+  "tipo_emision",
+  "sec00102",
+  "mail_server",
+  "mail_userid",
+  "mail_authmethod",
+  "col10001",
+  "mail_port",
+  "mail_password",
+  "rutaxml",
+  "rutafiles",
+  "sec003",
+  "inifac",
+  "inincr"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "activafacelc",
+   "fieldtype": "Check",
+   "label": "ACTIVAR FAC ELEC"
+  },
+  {
+   "fieldname": "ruc",
+   "fieldtype": "Data",
+   "label": "N\u00famero de RUC ",
+   "unique": 1
+  },
+  {
+   "fieldname": "rzon_social",
+   "fieldtype": "Data",
+   "label": "Raz\u00f3n Social / Nombres o Apellidos "
+  },
+  {
+   "fieldname": "nombre_comercial",
+   "fieldtype": "Data",
+   "label": "Nombre Comercial"
+  },
+  {
+   "fieldname": "direccion_establecimiento",
+   "fieldtype": "Data",
+   "label": "Direcci\u00f3n del Establecimiento Matriz "
+  },
+  {
+   "fieldname": "firmaelectronica",
+   "fieldtype": "Attach",
+   "label": "Firma Electr\u00f3nica"
+  },
+  {
+   "fieldname": "clave_firma",
+   "fieldtype": "Data",
+   "label": "Password de firma"
+  },
+  {
+   "fieldname": "col101",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contribuyente",
+   "fieldtype": "Data",
+   "label": "Contribuyente Especial (N\u00famero de Resoluci\u00f3n) ",
+   "length": 5
+  },
+  {
+   "fieldname": "obligado",
+   "fieldtype": "Select",
+   "label": "Obligado a Llevar Contabilidad ",
+   "options": "SI\nNO"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Logo del Emisor"
+  },
+  {
+   "fieldname": "tipo_ambiente",
+   "fieldtype": "Select",
+   "label": "Tipo de Ambiente",
+   "options": "Pruebas\nProducci\u00f3n"
+  },
+  {
+   "fieldname": "tipo_emision",
+   "fieldtype": "Select",
+   "label": "Tipo de Emisi\u00f3n ",
+   "options": "1"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec00102",
+   "fieldtype": "Section Break",
+   "label": "DATOS PARA ENVI\u00d3 DE CORREO ELECTRONICO"
+  },
+  {
+   "fieldname": "mail_server",
+   "fieldtype": "Data",
+   "label": "Servidor "
+  },
+  {
+   "fieldname": "mail_userid",
+   "fieldtype": "Data",
+   "label": "Usuario"
+  },
+  {
+   "fieldname": "mail_authmethod",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Tipo Autentificacion"
+  },
+  {
+   "fieldname": "col10001",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mail_port",
+   "fieldtype": "Data",
+   "label": "Puerto"
+  },
+  {
+   "fieldname": "mail_password",
+   "fieldtype": "Data",
+   "label": "Password"
+  },
+  {
+   "fieldname": "rutaxml",
+   "fieldtype": "Data",
+   "label": "Ruta XMLs",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rutafiles",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "rutafiles",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec003",
+   "fieldtype": "Section Break",
+   "label": "Datos Documentos Electr\u00f3nicos",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "inifac",
+   "fieldtype": "Int",
+   "label": "Secuencia Inicial FACTURAS"
+  },
+  {
+   "fieldname": "inincr",
+   "fieldtype": "Int",
+   "label": "Secuencia Inicial NOTAS DE CR\u00c9DITO"
+  }
+ ],
+ "image_field": "logo",
+ "modified": "2020-03-22 06:03:32.704936",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Emisor",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

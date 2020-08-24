@@ -1,0 +1,67 @@
+{
+ "allow_import": 1,
+ "autoname": "format:LEC-{fecha}",
+ "creation": "2020-08-17 15:35:27.299667",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fecha",
+  "sec001",
+  "agregar",
+  "lectura_usuarios",
+  "observacion"
+ ],
+ "fields": [
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha de lectura",
+   "reqd": 1
+  },
+  {
+   "fieldname": "observacion",
+   "fieldtype": "Small Text",
+   "label": "Observaci\u00f3n"
+  },
+  {
+   "fieldname": "lectura_usuarios",
+   "fieldtype": "Table",
+   "label": "Usuarios",
+   "options": "lectura_usuarios"
+  },
+  {
+   "fieldname": "agregar",
+   "fieldtype": "Button",
+   "label": "Agregar Usuarios"
+  },
+  {
+   "fieldname": "sec001",
+   "fieldtype": "Section Break",
+   "label": "Usuarios"
+  }
+ ],
+ "modified": "2020-08-24 13:42:04.706894",
+ "modified_by": "Administrator",
+ "module": "jaap",
+ "name": "Registrar de Lecturas",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

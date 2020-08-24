@@ -1,0 +1,89 @@
+{
+ "autoname": "field:nombres",
+ "creation": "2019-04-25 17:27:29.847735",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ruc",
+  "nombres",
+  "nombrecomercial",
+  "correo",
+  "telefono",
+  "direccion"
+ ],
+ "fields": [
+  {
+   "fieldname": "ruc",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "RUC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nombres",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombres y Apellidos o Raz\u00f3n Social ",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "correo",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Direcci\u00f3n de Correo Electr\u00f3nico"
+  },
+  {
+   "fieldname": "telefono",
+   "fieldtype": "Data",
+   "label": "Tel\u00e9fono",
+   "reqd": 1
+  },
+  {
+   "fieldname": "direccion",
+   "fieldtype": "Data",
+   "label": "Direcci\u00f3n / Ubicaci\u00f3n",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nombrecomercial",
+   "fieldtype": "Data",
+   "label": "Nombre Comercial"
+  }
+ ],
+ "modified": "2020-04-04 18:17:44.754147",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Proveedores",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "ruc,nombrecomercial",
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

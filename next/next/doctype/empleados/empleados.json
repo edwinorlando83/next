@@ -1,0 +1,97 @@
+{
+ "autoname": "field:nombre",
+ "creation": "2020-01-05 12:14:56.679619",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fecha",
+  "nombre",
+  "celular",
+  "telefono",
+  "direccion",
+  "genero",
+  "cargorrhh",
+  "compleanios"
+ ],
+ "fields": [
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Data",
+   "label": "Cedula"
+  },
+  {
+   "fieldname": "nombre",
+   "fieldtype": "Data",
+   "label": "Nombre",
+   "unique": 1
+  },
+  {
+   "fieldname": "celular",
+   "fieldtype": "Data",
+   "label": "Celular"
+  },
+  {
+   "fieldname": "telefono",
+   "fieldtype": "Data",
+   "label": "Telefono"
+  },
+  {
+   "fieldname": "direccion",
+   "fieldtype": "Small Text",
+   "label": "Direccion"
+  },
+  {
+   "fieldname": "genero",
+   "fieldtype": "Select",
+   "label": "Genero",
+   "options": "MASCULINO\nFEMENINO"
+  },
+  {
+   "fieldname": "cargorrhh",
+   "fieldtype": "Link",
+   "label": "Cargo",
+   "options": "CargoRRHH"
+  },
+  {
+   "fieldname": "compleanios",
+   "fieldtype": "Date",
+   "label": "Cumple\u00f1os"
+  }
+ ],
+ "modified": "2020-04-23 17:58:11.673060",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Empleados",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

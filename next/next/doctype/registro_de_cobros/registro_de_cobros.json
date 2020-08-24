@@ -1,0 +1,129 @@
+{
+ "autoname": "naming_series:",
+ "creation": "2019-04-25 19:49:15.429748",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "fecha",
+  "descripcion",
+  "col001",
+  "clientes",
+  "totalcobro",
+  "sec004",
+  "detalle_pagos",
+  "sec002",
+  "detallepago_fac_ventas",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Data",
+   "label": "Numero",
+   "options": "CO-",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Data",
+   "label": "Descripci\u00f3n"
+  },
+  {
+   "fieldname": "col001",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clientes",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Cliente",
+   "options": "Clientes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "totalcobro",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec004",
+   "fieldtype": "Section Break",
+   "label": "Formas de Pago"
+  },
+  {
+   "fieldname": "detalle_pagos",
+   "fieldtype": "Table",
+   "label": "Forma de Pago",
+   "options": "detalle_pagos"
+  },
+  {
+   "fieldname": "sec002",
+   "fieldtype": "Section Break",
+   "label": "FACTURAS"
+  },
+  {
+   "fieldname": "detallepago_fac_ventas",
+   "fieldtype": "Table",
+   "label": "detallepago_fac_ventas",
+   "options": "detallepago_fac_ventas"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Registro de Cobros",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "modified": "2020-04-04 18:21:32.098794",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Registro de Cobros",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "clientes",
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

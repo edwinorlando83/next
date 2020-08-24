@@ -1,0 +1,117 @@
+{
+ "allow_rename": 1,
+ "autoname": "field:nombre",
+ "creation": "2019-12-28 10:25:16.932644",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "imagen",
+  "codigo",
+  "codigoaux",
+  "nombre",
+  "impuesto",
+  "activo",
+  "sec001",
+  "ncdescuento"
+ ],
+ "fields": [
+  {
+   "fieldname": "imagen",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Imagen",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "codigo",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "C\u00f3digo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "codigoaux",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo auxiliar"
+  },
+  {
+   "fieldname": "nombre",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre del Cargo",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "impuesto",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tarifa del Impuesto ",
+   "options": "Impuestos Venta",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "activo",
+   "fieldtype": "Check",
+   "label": "Activo"
+  },
+  {
+   "fieldname": "sec001",
+   "fieldtype": "Section Break",
+   "label": "Configuraciones"
+  },
+  {
+   "default": "0",
+   "fieldname": "ncdescuento",
+   "fieldtype": "Check",
+   "label": "Utilizar para \"Descuento en ventas\" en Notas de cr\u00e9dito "
+  }
+ ],
+ "icon": "fa fa-tag",
+ "image_field": "imagen",
+ "modified": "2020-04-04 18:24:12.937326",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Cargos",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "codigo",
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}
