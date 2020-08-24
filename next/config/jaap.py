@@ -7,6 +7,10 @@ def get_data():
           {
             "label": _("Usuarios de Agua"),
             "items": [
+                 {
+                    "type": "doctype",
+                     "name": "Medidor"
+                },
                 {
                     "type": "doctype",
                      "name": "Usuarios de Agua"
@@ -20,8 +24,8 @@ def get_data():
                 ,
                 {
                     "type": "doctype",
-                     "name": "Registrar de Lecturas",
-                    "label": "Registrar de Lecturas"
+                     "name": "Registro de Lecturas",
+                    "label": "Registro de Lecturas"
                 }
                  ,
                 {

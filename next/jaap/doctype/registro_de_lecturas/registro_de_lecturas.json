@@ -1,12 +1,13 @@
 {
  "allow_import": 1,
- "autoname": "format:LEC-{fecha}",
+ "autoname": "format:{fecha}--LEC{#}",
  "creation": "2020-08-17 15:35:27.299667",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "fecha",
+  "zona",
   "sec001",
   "agregar",
   "lectura_usuarios",
@@ -40,12 +41,20 @@
    "fieldname": "sec001",
    "fieldtype": "Section Break",
    "label": "Usuarios"
+  },
+  {
+   "fieldname": "zona",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Zona",
+   "options": "Zonas",
+   "reqd": 1
   }
  ],
- "modified": "2020-08-24 13:42:04.706894",
+ "modified": "2020-08-24 17:13:50.338810",
  "modified_by": "Administrator",
  "module": "jaap",
- "name": "Registrar de Lecturas",
+ "name": "Registro de Lecturas",
  "owner": "Administrator",
  "permissions": [
   {
