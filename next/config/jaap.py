@@ -14,13 +14,18 @@ def get_data():
                 {
                     "type": "doctype",
                      "name": "Usuarios de Agua"
-                },
+                }, 
+                
+                {
+                    "type": "doctype",
+                     "name": "Asignar Medidor de Agua",
+                     "label": "Asignar Medidor de Agua"
+                }, 
                 {
                     "type": "doctype",
                      "name": "Zonas",
                     "label": "Zonas/ Sectores"
-                }
-                
+                } 
                 ,
                 {
                     "type": "doctype",

@@ -7,12 +7,15 @@
  "field_order": [
   "esservicio",
   "imagen",
-  "grupo_productos",
   "codigo",
-  "codigoaux",
   "nombre",
   "impuesto",
+  "salto1",
+  "grupo_productos",
+  "codigoaux",
   "unidad",
+  "section_break_10",
+  "descripcion",
   "sec001",
   "precio_venta",
   "precio_compra",
@@ -152,11 +155,24 @@
    "fieldname": "texto",
    "fieldtype": "Heading",
    "label": "Para establecer los precios, se debe ir a Lista de precios, crear y marcar \u201cLista de precio para la aplicaci\u00f3n m\u00f3vil\u201d"
+  },
+  {
+   "fieldname": "salto1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Small Text",
+   "label": "Descripci\u00f3n "
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
- "modified": "2020-04-23 06:22:03.159805",
+ "modified": "2020-08-31 18:55:36.048965",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Productos",

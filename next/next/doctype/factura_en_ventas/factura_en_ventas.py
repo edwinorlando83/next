@@ -96,10 +96,8 @@ class FacturaenVentas(Document):
                 })
 
         notac.insert()
-
         return notac.name
           
-
 
     def getPrecioEiva(self, inproducto,listaPrecio):
         if inproducto and listaPrecio :
@@ -108,8 +106,7 @@ class FacturaenVentas(Document):
     def getPuntoEmision(self,almacen):
         return getPuntoEmision(almacen)
 
-    def getDatosCliente(self,nombre):
-        
+    def getDatosCliente(self,nombre):        
         if self and nombre:
             datosCliente =  frappe.db.sql(""" SELECT correo,telefono FROM  tabClientes where nombres=%s""",nombre)[0]
         return datosCliente

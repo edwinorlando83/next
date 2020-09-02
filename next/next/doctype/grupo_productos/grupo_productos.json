@@ -1,4 +1,5 @@
 {
+ "allow_rename": 1,
  "autoname": "field:nombre",
  "creation": "2020-01-05 04:58:33.878744",
  "doctype": "DocType",
@@ -7,7 +8,9 @@
  "field_order": [
   "nombre",
   "descripcion",
-  "imagen"
+  "imagen",
+  "secmovil01",
+  "vermovil"
  ],
  "fields": [
   {
@@ -28,10 +31,21 @@
    "fieldtype": "Attach Image",
    "hidden": 1,
    "label": "Imagen"
+  },
+  {
+   "fieldname": "secmovil01",
+   "fieldtype": "Section Break",
+   "label": "Mostrar en la aplicaci\u00f3n m\u00f3vil "
+  },
+  {
+   "default": "0",
+   "fieldname": "vermovil",
+   "fieldtype": "Check",
+   "label": "Mostrar en la aplicaci\u00f3n m\u00f3vil "
   }
  ],
  "image_field": "imagen",
- "modified": "2020-04-26 09:55:03.270579",
+ "modified": "2020-08-31 20:24:31.726240",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Grupo Productos",
