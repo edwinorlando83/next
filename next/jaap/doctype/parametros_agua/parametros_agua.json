@@ -1,26 +1,54 @@
 {
  "creation": "2020-08-24 08:25:53.567128",
  "doctype": "DocType",
+ "document_type": "Setup",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "precioagua",
-  "multa"
+  "listaprecio",
+  "multa",
+  "producto",
+  "almacen",
+  "puntoemision"
  ],
  "fields": [
-  {
-   "fieldname": "precioagua",
-   "fieldtype": "Currency",
-   "label": "Precio del Agua"
-  },
   {
    "fieldname": "multa",
    "fieldtype": "Currency",
    "label": "Valor Multa"
+  },
+  {
+   "fieldname": "producto",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Producto para la facturaci\u00f3n ",
+   "options": "Productos",
+   "reqd": 1
+  },
+  {
+   "fieldname": "listaprecio",
+   "fieldtype": "Link",
+   "label": "Precio del Agua",
+   "options": "Lista de Precios",
+   "reqd": 1
+  },
+  {
+   "fieldname": "almacen",
+   "fieldtype": "Link",
+   "label": "SRI-Establecimiento",
+   "options": "Almacenes",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "almacen.puntoemision",
+   "fieldname": "puntoemision",
+   "fieldtype": "Data",
+   "label": "SRI-Punto Emisi\u00f3n",
+   "read_only": 1
   }
  ],
  "issingle": 1,
- "modified": "2020-08-24 08:25:58.097812",
+ "modified": "2020-09-06 12:27:41.911158",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Parametros Agua",

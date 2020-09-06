@@ -1,12 +1,14 @@
 {
  "allow_import": 1,
- "autoname": "format:{anio}-{mes}",
+ "autoname": "format:{anio}-{mes}-{zona}",
  "creation": "2020-08-17 15:35:27.299667",
  "doctype": "DocType",
+ "document_type": "Document",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "anio",
+  "zona",
   "col1",
   "mes",
   "sec",
@@ -38,10 +40,12 @@
    "read_only": 1
   },
   {
+   "default": "2020",
    "fieldname": "anio",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "in_list_view": 1,
    "label": "A\u00f1o",
+   "options": "2018\n2019\n2020\n2021\n2022\n2023\n2024\n2025\n2026\n2027\n2028\n2029\n2031\n2032\n2033\n2034\n2035",
    "reqd": 1
   },
   {
@@ -51,10 +55,18 @@
    "label": "Mes",
    "options": "Enero\nFebrero\nMarzo\nAbril\nMayo\nJunio\nJulio\nAgosto\nSeptiembre\nOctubre\nNoviembre\nDiciembre",
    "reqd": 1
+  },
+  {
+   "fieldname": "zona",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Zona",
+   "options": "Zonas",
+   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2020-08-27 14:44:47.951521",
+ "modified": "2020-09-06 11:53:21.518740",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Registro de Lecturas",

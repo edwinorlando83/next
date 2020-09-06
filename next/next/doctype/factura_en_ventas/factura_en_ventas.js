@@ -198,8 +198,7 @@ function calculaPrecioTotalxLinea(doc, cdt, cdn) {
   var iva_total = 0;
 
 
-  $.each(frmVentas.doc["detalles_facventas"], function(i, row) {
-    
+  $.each(frmVentas.doc["detalles_facventas"], function(i, row) {    
     totalDescuentos += row.descuento;
     totalSinImpuestos += row.preciototalsinimpuesto;
     ImporteTotal += row.totallinea;  

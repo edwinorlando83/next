@@ -2,6 +2,7 @@
  "autoname": "field:medidor",
  "creation": "2020-08-25 06:51:42.463512",
  "doctype": "DocType",
+ "document_type": "Document",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
@@ -44,7 +45,7 @@
    "options": "Zonas"
   }
  ],
- "modified": "2020-09-02 11:33:18.765207",
+ "modified": "2020-09-05 17:53:09.683712",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Asignar Medidor de Agua",

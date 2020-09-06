@@ -2,6 +2,7 @@
  "autoname": "field:numero",
  "creation": "2020-08-24 14:50:49.739061",
  "doctype": "DocType",
+ "document_type": "Document",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
@@ -23,7 +24,7 @@
    "label": "Descripci\u00f3n"
   }
  ],
- "modified": "2020-08-24 18:06:33.931254",
+ "modified": "2020-09-05 17:52:52.867037",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Medidor",
