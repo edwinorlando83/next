@@ -17,7 +17,8 @@
   "telefonoc",
   "fechacumpleanios",
   "secmedidores",
-  "medidores"
+  "medidores",
+  "amended_from"
  ],
  "fields": [
   {
@@ -87,9 +88,18 @@
    "fieldtype": "Table",
    "options": "Asignar Medidor de Agua",
    "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Usuarios de Agua",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
- "modified": "2020-09-05 17:39:30.536550",
+ "modified": "2020-09-06 16:06:35.348206",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Usuarios de Agua",

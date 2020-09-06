@@ -219,11 +219,12 @@ def generarnumfac(doc):
         sqlnumfac="SELECT case when max(secuencial) is null then 1 else max(secuencial) + 1 end    FROM `tabFactura en Ventas` where sri_ambiente='{0}' and sri_establecimiento='{1}' and ptoemi='{2}' ".format(sri_ambiente, doc.sri_establecimiento,doc.ptoemi)
          
         objnumerofac =  frappe.db.sql(sqlnumfac)
-        numerofac = str (int(objnumerofac[0][0]))
+        numerofac = str (int(objnumerofac[0][0]))     
 
         doc.secuencial= numerofac
         numerofac = numerofac.zfill(9)
-        numfac_completo = doc.sri_establecimiento +doc.ptoemi+'-'+numerofac
+ 
+        numfac_completo = doc.sri_establecimiento + doc.ptoemi +'-'+numerofac
         serie = doc.sri_establecimiento + doc.ptoemi
       
         doc.num_fac =documento_inicial+numfac_completo

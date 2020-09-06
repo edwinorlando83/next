@@ -21,10 +21,66 @@ class RegistrodeLecturas(Document):
 		obj  = frappe.db.sql(""" SELECT  medidor from tabUsuarioMedidor where parent =%s """,inusuario)
 		return obj
 
-def comprobarLecturas(doc):
-	
+def comprobarLecturas(doc):	
 	sql="""select count(*)   as count  from  tablectura_usuarios where zona='{0}' and parent = '{1}' and lectura = 0""".format(doc.zona, doc.name)
 	contar = frappe.db.sql( sql,  as_dict=0)[0][0]
 	if contar > 1 :
     		frappe.throw("No ha Registrado la lectura(s) de : "+ str(contar) + " Usuario(s)")
-	
+	else:
+    		generarFatura(doc)
+
+def generarFatura(doc):
+		parms = frappe.get_doc('Parametros Agua')
+		if not parms.listaprecio:
+			frappe.throw("Debe definir una lista de precios para la facturación, revisé los parámetros")
+		if not parms.producto:
+			frappe.throw("Debe definir una producto por defecto , revisé los parámetros")
+		if not parms.almacen:
+			frappe.throw("Debe definir el establecimiento (SRI) , revisé los parámetros")
+		
+		sql="""select precio, iva  from tablistaprecios_productos where parent='{0}' and  productos ='{1}'""".format( parms.listaprecio,parms.producto)
+		retorno = frappe.db.sql( sql,  as_dict=0) 
+		precio = retorno[0][0]
+		iva = retorno[0][1]
+		
+		pro = frappe.get_doc('Productos',parms.producto)
+		
+		perido = doc.anio + '  ' + doc.mes
+
+		for lect in doc.lectura_usuarios:
+			factura = frappe.new_doc("Factura en Ventas")
+			factura.estab = parms.almacen
+			factura.ptoemi = parms.puntoemision
+			factura.formapago = '01-SIN UTILIZACION DEL SISTEMA FINANCIERO'
+			factura.cliente = lect.usuario
+			factura.listaprecios = parms.listaprecio
+			factura.bajarstock = 0
+			subtotal= lect.lectura * precio
+			ivavalor =( subtotal * iva) /100
+			total =  subtotal + ivavalor
+			factura.append('detalles_facventas', {
+                    "producto":  parms.producto,
+                    "codigoprincipal":pro.codigo ,
+                    "codigoauxiliar":pro.codigo ,
+                    "descripcion": pro.descripcion,
+                    "cantidad":lect.lectura ,
+                    "preciounitario":precio,
+                    "descuento":0 ,
+                    "preciototalsinimpuesto": subtotal,
+                    "tarifa_iva": iva,
+                    "iva_valor": ivavalor,
+                    "totallinea":subtotal + ivavalor
+                })
+			factura.append('infoadicional',{
+				"nombre":"Periodo",
+				"valor":perido,
+			})
+			factura.append('infoadicional',{
+				"nombre":"Consumo",
+				"valor":lect.lectura,
+			})
+			factura.importetotal = total
+			factura.Saldo = total
+			factura.totalsinimpuestos = subtotal
+			factura.insert();
+
