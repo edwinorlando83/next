@@ -79,8 +79,7 @@ def generarFatura(doc):
 				"nombre":"Consumo",
 				"valor":lect.lectura,
 			})
-			factura.importetotal = total
-			factura.Saldo = total
+			factura.importetotal = total			 
 			factura.totalsinimpuestos = subtotal
 			factura.insert();
 
