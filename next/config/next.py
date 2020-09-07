@@ -61,6 +61,7 @@ def get_data():
                 {
                     "type": "doctype",
                             "name": "Registro de Cobros"
+                            "label": "Registro de Cobros  (Caja General)"
                 },
 
 

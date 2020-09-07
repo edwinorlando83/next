@@ -121,6 +121,9 @@ class FacturaenVentas(Document):
             if self.pagoefectivo == 1:
                 registarCobro(self)
                 self.saldo=0.0
+            
+                
+
 
       #  else:
         #  generarnumfac (self)
@@ -129,6 +132,7 @@ class FacturaenVentas(Document):
 
     def before_insert (doc):
         generarnumfac (doc)
+        doc.saldo=doc.importetotal
 
         
         

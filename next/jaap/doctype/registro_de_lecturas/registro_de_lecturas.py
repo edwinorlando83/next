@@ -5,7 +5,7 @@
 from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
-
+import datetime
 class RegistrodeLecturas(Document):
 	def after_insert(self):
 		medidores = frappe.db.sql(""" select name,zona from `tabAsignar Medidor de Agua`  where zona=%s""" ,(self.zona) )
@@ -79,7 +79,34 @@ def generarFatura(doc):
 				"nombre":"Consumo",
 				"valor":lect.lectura,
 			})
-			factura.importetotal = total			 
+
+			factura.append('infoadicional',{
+				"nombre":"Número de Medidor",
+				"valor":lect.medidor,
+			})
+			factura.observacion = perido + ' M:' + lect.medidor 
+			factura.importetotal = total				 
 			factura.totalsinimpuestos = subtotal
 			factura.insert();
+
+@frappe.whitelist()  
+def registarCobro(num_fac):
+		fac = frappe.get_doc('Factura en Ventas',num_fac)
+		rc = frappe.new_doc("Registro de Cobros")
+		rc.fecha = datetime.datetime.now()
+		rc.descripcion ="Pago en EFECTIVO de la factura: " + fac.num_fac
+		rc.clientes =  fac.cliente
+		rc.docstatus = 1
+		rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad": fac.importetotal  })
+		rc.append("detallepago_fac_ventas", {"factura": num_fac ,
+            "totalfactura": fac.importetotal ,
+            "cantidad": fac.importetotal })
+
+        
+		rc.insert()
+		fac.registrocobro = rc.name		
+		fac.saldo = 0;
+		fac.pagoefectivo = 1
+		fac.save()
+		return "ok"
 
