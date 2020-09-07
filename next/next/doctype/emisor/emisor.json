@@ -1,4 +1,5 @@
 {
+ "allow_rename": 1,
  "autoname": "field:ruc",
  "creation": "2019-04-19 11:25:06.765612",
  "doctype": "DocType",
@@ -170,7 +171,7 @@
   }
  ],
  "image_field": "logo",
- "modified": "2020-03-22 06:03:32.704936",
+ "modified": "2020-09-07 11:18:22.007682",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",

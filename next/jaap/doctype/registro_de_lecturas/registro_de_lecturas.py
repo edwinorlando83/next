@@ -87,6 +87,7 @@ def generarFatura(doc):
 			factura.observacion = perido + ' M:' + lect.medidor 
 			factura.importetotal = total				 
 			factura.totalsinimpuestos = subtotal
+			factura.docstatus = 1
 			factura.insert();
 
 @frappe.whitelist()  

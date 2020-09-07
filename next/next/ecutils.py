@@ -62,6 +62,7 @@ def generarClaveAcesso(fecha,tipoComprobante,ruc,ambiente,serie,secuencial):
     return claveAcceso
 
 def genenarXmlFacturas(clave_acceso):
+    
     #ruta = os.path.dirname(__file__)
     #ruta = frappe.local.site
     ruta = os.path.abspath(frappe.get_site_path("public", "files"))
@@ -107,8 +108,9 @@ def genenarXmlFacturas(clave_acceso):
     fechaEmision.text = femi
 
     dirEstablecimiento = ET.SubElement(infoFactura, "dirEstablecimiento")
+    
     dirEstablecimiento.text = getdirEstablecimiento(clave_acceso[24:-22])
-
+    
     objespecial = getEspecial(ruc)
     if not objespecial:
         contribuyenteEspecial = ET.SubElement(infoFactura,
@@ -454,15 +456,16 @@ def getNombreComercial(ruc):
 def getdirMatriz(ruc):
     obj_rm = frappe.db.sql("""SELECT direccion_establecimiento FROM   tabEmisor""")
     if not obj_rm:
-        frappe.throw("No se ha establecido la dirMatriz")
+        frappe.throw("No se ha establecido la dirección Matriz")
     sri_rm = obj_rm[0][0]
     return sri_rm
 
 def getdirEstablecimiento(estab):
     sqldirest = "SELECT direccion  FROM   tabAlmacenes where establecimiento='{0}'".format(estab)
+    
     obj_direst = frappe.db.sql(sqldirest )
     if not obj_direst:
-        frappe.throw("No se ha la direccion del Almacen o establecimiento "+estab )
+        frappe.throw("No se ha establecido la dirección del Almacén o establecimiento " + estab )
     sri_direst = obj_direst[0][0]
     return sri_direst
 
