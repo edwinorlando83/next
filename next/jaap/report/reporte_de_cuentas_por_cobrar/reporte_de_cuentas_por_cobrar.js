@@ -25,6 +25,17 @@ function consoleerp_hi(data) {
                         indicator: 'green',
                         message:r.message
                       });       
+                       var w = window.open(
+                        frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
+                        +"doctype="+encodeURIComponent('Factura en Ventas')
+                        +"&name="+encodeURIComponent(data)
+                        +"&format="+encodeURIComponent('Recibo de Pago de Agua')
+                        +"&no_letterhead=0"));
+                    if(!w) {
+                        frappe.msgprint(__("Please enable pop-ups")); return;
+                    }
+
+                      frappe.query_report.refresh();
                 }
               });
         }

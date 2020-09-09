@@ -6,7 +6,7 @@ frappe.ui.form.on('Registro de Cobros', {
 		frm.set_query('factura','detallepago_fac_ventas', function(doc) {
 			return {
 				query: "next.next.doctype.registro_de_cobros.registro_de_cobros.getFacturasPendientesdePago",
-				filters: {"cliente": frm.doc.cliente}  
+				filters: {"cliente": frm.doc.clientes}  
 			};
 		});
 	}

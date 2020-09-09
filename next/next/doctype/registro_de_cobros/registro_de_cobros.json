@@ -58,24 +58,22 @@
   },
   {
    "fieldname": "sec004",
-   "fieldtype": "Section Break",
-   "label": "Formas de Pago"
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "detalle_pagos",
    "fieldtype": "Table",
-   "label": "Forma de Pago",
+   "label": "Formas de Pago",
    "options": "detalle_pagos"
   },
   {
    "fieldname": "sec002",
-   "fieldtype": "Section Break",
-   "label": "FACTURAS"
+   "fieldtype": "Section Break"
   },
   {
    "fieldname": "detallepago_fac_ventas",
    "fieldtype": "Table",
-   "label": "detallepago_fac_ventas",
+   "label": "FACTURAS",
    "options": "detallepago_fac_ventas"
   },
   {
@@ -89,7 +87,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2020-04-04 18:21:32.098794",
+ "modified": "2020-09-09 17:36:58.036438",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Registro de Cobros",

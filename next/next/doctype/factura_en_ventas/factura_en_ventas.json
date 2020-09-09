@@ -53,6 +53,7 @@
   "sri_ambiente",
   "estado",
   "ride",
+  "mensaje_sri",
   "sec011",
   "registrocobro",
   "user",
@@ -388,11 +389,16 @@
   {
    "fieldname": "secproduc",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "mensaje_sri",
+   "fieldtype": "Data",
+   "label": "Mensaje SRI"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
- "modified": "2020-09-07 05:54:46.035797",
+ "modified": "2020-09-09 09:59:36.520630",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Factura en Ventas",

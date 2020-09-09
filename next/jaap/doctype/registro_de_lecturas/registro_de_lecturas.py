@@ -112,9 +112,12 @@ def registarCobro(num_fac):
 
         
 		rc.insert()
-		fac.registrocobro = rc.name		
-		fac.saldo = 0;
-		fac.pagoefectivo = 1
-		fac.save()
+		 
+		sql="""UPDATE `tabFactura en Ventas` SET saldo =0.0,pagoefectivo=1,registrocobro='{0}'  where name='{1}' """.format( rc.name ,num_fac)
+		retorno = frappe.db.sql( sql,  as_dict=0) 
+		#fac.registrocobro = rc.name		
+		#fac.saldo = 0;
+		#fac.pagoefectivo = 1
+		#fac.save()
 		return "ok"
 
