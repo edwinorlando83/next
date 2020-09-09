@@ -20,7 +20,7 @@ class RegistrodeCobros(Document):
 @frappe.whitelist()
 def getFacturasPendientesdePago(doctype, txt, searchfield, start, page_len, filters):
 	cliente= filters.get('cliente')
-	sql = "select   name from  `tabFactura en Ventas` where cliente ='{0}' and estado ='AUTORIZADO' and saldo <> 0 ".format(cliente)
+	sql = "select   name,importetotal,saldo  from  `tabFactura en Ventas` where cliente ='{0}' and estado ='AUTORIZADO' and saldo <> 0 ".format(cliente)
 	return frappe.db.sql(sql)
 
 def getTotalCobro(namecobro):

@@ -64,7 +64,8 @@
    "fieldname": "detalle_pagos",
    "fieldtype": "Table",
    "label": "Formas de Pago",
-   "options": "detalle_pagos"
+   "options": "detalle_pagos",
+   "reqd": 1
   },
   {
    "fieldname": "sec002",
@@ -74,7 +75,8 @@
    "fieldname": "detallepago_fac_ventas",
    "fieldtype": "Table",
    "label": "FACTURAS",
-   "options": "detallepago_fac_ventas"
+   "options": "detallepago_fac_ventas",
+   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -87,7 +89,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2020-09-09 17:36:58.036438",
+ "modified": "2020-09-09 18:32:35.349716",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Registro de Cobros",
