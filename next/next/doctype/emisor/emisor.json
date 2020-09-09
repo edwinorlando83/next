@@ -21,6 +21,7 @@
   "sec00102",
   "mail_server",
   "mail_userid",
+  "mail_asunto",
   "mail_authmethod",
   "col10001",
   "mail_port",
@@ -168,10 +169,15 @@
    "fieldname": "inincr",
    "fieldtype": "Int",
    "label": "Secuencia Inicial NOTAS DE CR\u00c9DITO"
+  },
+  {
+   "fieldname": "mail_asunto",
+   "fieldtype": "Data",
+   "label": "Asunto"
   }
  ],
  "image_field": "logo",
- "modified": "2020-09-07 11:18:22.007682",
+ "modified": "2020-09-08 14:01:51.506328",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",

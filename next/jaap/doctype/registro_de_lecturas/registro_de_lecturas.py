@@ -48,6 +48,7 @@ def generarFatura(doc):
 		perido = doc.anio + '  ' + doc.mes
 
 		for lect in doc.lectura_usuarios:
+			cliente = frappe.get_doc("Clientes",lect.usuario);
 			factura = frappe.new_doc("Factura en Ventas")
 			factura.estab = parms.almacen
 			factura.ptoemi = parms.puntoemision
@@ -84,6 +85,12 @@ def generarFatura(doc):
 				"nombre":"Número de Medidor",
 				"valor":lect.medidor,
 			})
+			factura.append('infoadicional',{
+				"nombre":"Correo",
+				"valor":cliente.correo,
+			})
+			
+
 			factura.observacion = perido + ' M:' + lect.medidor 
 			factura.importetotal = total				 
 			factura.totalsinimpuestos = subtotal
