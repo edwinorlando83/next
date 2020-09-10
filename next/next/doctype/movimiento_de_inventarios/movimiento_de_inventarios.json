@@ -8,7 +8,9 @@
   "naming_series",
   "fecha",
   "almacenes_o",
+  "col001",
   "almacenes_d",
+  "sec001",
   "detmovimientoinventario"
  ],
  "fields": [
@@ -16,7 +18,8 @@
    "fieldname": "naming_series",
    "fieldtype": "Data",
    "label": "C\u00f3digo",
-   "options": "MOVIN-"
+   "options": "MOVIN-",
+   "read_only": 1
   },
   {
    "fieldname": "fecha",
@@ -46,9 +49,17 @@
    "fieldtype": "Table",
    "label": "Detalle Productos",
    "options": "detmovimientoinventario"
+  },
+  {
+   "fieldname": "col001",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sec001",
+   "fieldtype": "Section Break"
   }
  ],
- "modified": "2020-06-01 06:03:47.683620",
+ "modified": "2020-09-10 06:38:14.906761",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Movimiento de Inventarios",
@@ -79,7 +90,6 @@
    "write": 1
   }
  ],
- "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "track_changes": 1

@@ -5,22 +5,27 @@
  "engine": "InnoDB",
  "field_order": [
   "producto",
-  "cantidad_del_movimiento"
+  "cantidad"
  ],
  "fields": [
   {
    "fieldname": "producto",
-   "fieldtype": "Data",
-   "label": "Producto"
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Producto",
+   "options": "Productos",
+   "reqd": 1
   },
   {
-   "fieldname": "cantidad_del_movimiento",
+   "fieldname": "cantidad",
    "fieldtype": "Data",
-   "label": "Cantidad del Movimiento"
+   "in_list_view": 1,
+   "label": "Cantidad del Movimiento",
+   "reqd": 1
   }
  ],
  "istable": 1,
- "modified": "2020-04-26 14:41:05.344734",
+ "modified": "2020-09-10 06:41:26.929155",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "detmovimientoinventario",

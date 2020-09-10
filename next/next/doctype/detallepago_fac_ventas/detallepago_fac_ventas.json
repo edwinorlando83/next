@@ -6,6 +6,7 @@
  "field_order": [
   "factura",
   "totalfactura",
+  "saldo",
   "cantidad"
  ],
  "fields": [
@@ -28,12 +29,19 @@
    "fieldname": "cantidad",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Cantidad",
+   "label": "Valor",
    "reqd": 1
+  },
+  {
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Saldo",
+   "read_only": 1
   }
  ],
  "istable": 1,
- "modified": "2020-09-09 18:00:46.194228",
+ "modified": "2020-09-10 05:50:12.433942",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "detallepago_fac_ventas",

@@ -3,20 +3,58 @@
 
 frappe.ui.form.on('Registro de Cobros', {
 	onload: function (frm) {
-		frm.set_query('factura','detallepago_fac_ventas', function(doc) {
+		frm.set_query('factura', 'detallepago_fac_ventas', function (doc) {
 			return {
 				query: "next.next.doctype.registro_de_cobros.registro_de_cobros.getFacturasPendientesdePago",
-				filters: {"cliente": frm.doc.clientes}  
+				filters: { "cliente": frm.doc.clientes }
 			};
 		});
+	} 
+	 
+ 
+});
+frappe.ui.form.on('detallepago_fac_ventas', {
+	factura: function (frm, cdt, cdn) {
+		const doc = frappe.get_doc(cdt, cdn);
+		if (doc !== undefined && doc !== null) {
+			getdatosFactura(frm, doc, cdt, cdn);
+		}
+	},
+	cantidad: function (frm, cdt, cdn) {
+		const doc = frappe.get_doc(cdt, cdn);
+		if (doc !== undefined && doc !== null) {
+			verificarCantidad(frm, doc, cdt, cdn);
+		}
 	}
 });
+function verificarCantidad(frm, doc, cdt, cdn) {
+	 if( doc.cantidad> doc.saldo ){
+		frappe.show_alert({message:__("La cantidad a pagar es mayor que el saldo."), indicator:'red'});
+		doc.cantidad = doc.saldo;
+	 }
+	   
+}
+function getdatosFactura(frm, doc, cdt, cdn) {
+	
+	if (doc.factura !== undefined && doc.factura !== null) {
+		frappe.call({
+			doc: frm.doc,
+			method: "getdatosFactura",
+			args: { name: doc.factura },
+			callback: r => { 
+				 
+			   frappe.model.set_value(cdt, cdn, "totalfactura", r.message.importetotal);
+			   frappe.model.set_value(cdt, cdn, "saldo", r.message.saldo);
+				//  frappe.model.set_value(cdt, cdn, "preciounitario", r.message[0]);
+				//  frappe.model.set_value(cdt, cdn, "esservicio", r.message[2]);
 
- 
-
+			}
+		});
+	}
+}
 
 frappe.ui.form.on('detalle_pagos', {
-	
+
 	refresh: function (frm) {
 
 	}, tipo: function (frm, cdt, cdn) {
@@ -36,7 +74,7 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.ret_iva.reqd = 0;
 			fm.ret_renta.reqd = 0;
 			fm.ret_fecha.reqd = 0;
-	 
+
 			fm.ret_numero.read_only = 1;
 			fm.ret_iva.read_only = 1;
 			fm.ret_renta.read_only = 1;
@@ -57,7 +95,7 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.cheque_fecha.read_only = 0;
 		}
 		if (doc.tipo == 'TARJETA') {
- 
+
 			fm.voucher.reqd = 1;
 			fm.voucher.read_only = 0;
 
@@ -73,7 +111,7 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.ret_iva.reqd = 0;
 			fm.ret_renta.reqd = 0;
 			fm.ret_fecha.reqd = 0;
-	 
+
 			fm.ret_numero.read_only = 1;
 			fm.ret_iva.read_only = 1;
 			fm.ret_renta.read_only = 1;
@@ -81,10 +119,10 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.ret_observacion.read_only = 1;
 
 		}
-		
-	
-		if (doc.tipo == 'DEPOSITO BANCARIO'|| doc.tipo ==  'TRANSFERENCIA BANCARIA') {
- 
+
+
+		if (doc.tipo == 'DEPOSITO BANCARIO' || doc.tipo == 'TRANSFERENCIA BANCARIA') {
+
 			fm.dep_cuenta.read_only = 0;
 			fm.dep_numero.read_only = 0;
 			fm.dep_cuenta.reqd = 1;
@@ -96,13 +134,13 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.cheque.reqd = 0;
 			fm.cheque_fecha.reqd = 0;
 			fm.banco.read_only = 1;
-			fm.cheque.read_only = 1;		
+			fm.cheque.read_only = 1;
 			fm.cheque_fecha.read_only = 1;
 			fm.ret_numero.reqd = 0;
 			fm.ret_iva.reqd = 0;
 			fm.ret_renta.reqd = 0;
 			fm.ret_fecha.reqd = 0;
-	 
+
 			fm.ret_numero.read_only = 1;
 			fm.ret_iva.read_only = 1;
 			fm.ret_renta.read_only = 1;
@@ -110,15 +148,15 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.ret_observacion.read_only = 1;
 
 		}
-		
-		if (doc.tipo == 'RETENCIONES') {
- 
 
-			fm.ret_numero.reqd =1;
+		if (doc.tipo == 'RETENCIONES') {
+
+
+			fm.ret_numero.reqd = 1;
 			fm.ret_iva.reqd = 1;
 			fm.ret_renta.reqd = 1;
 			fm.ret_fecha.reqd = 1;
-	 
+
 			fm.ret_numero.read_only = 0;
 			fm.ret_iva.read_only = 0;
 			fm.ret_renta.read_only = 0;
@@ -136,8 +174,8 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.dep_numero.read_only = 1;
 			fm.cheque_fecha.read_only = 1;
 		}
-		
-	
+
+
 		frm.refresh_fields();
 
 
