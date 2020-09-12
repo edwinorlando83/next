@@ -39,7 +39,7 @@
    "label": "Descripci\u00f3n"
   }
  ],
- "modified": "2020-08-17 05:12:30.042379",
+ "modified": "2020-09-10 07:22:44.632098",
  "modified_by": "Administrator",
  "module": "Contabilidad",
  "name": "Periodo Contable",
@@ -58,7 +58,6 @@
    "write": 1
   }
  ],
- "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "track_changes": 1

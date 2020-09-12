@@ -11,12 +11,14 @@
   "rgt",
   "is_group",
   "old_parent",
-  "parent_plan_de_cuentas"
+  "parent_plan_de_cuentas",
+  "tipo"
  ],
  "fields": [
   {
    "fieldname": "codigo",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Codigo Contable"
   },
   {
@@ -45,7 +47,7 @@
    "default": "0",
    "fieldname": "is_group",
    "fieldtype": "Check",
-   "label": "Is Group"
+   "label": "Es grupo"
   },
   {
    "fieldname": "old_parent",
@@ -58,10 +60,17 @@
    "fieldtype": "Link",
    "label": "Parent Plan de Cuentas",
    "options": "Plan de Cuentas"
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Clases",
+   "options": "ACTIVO\nPASIVO\nPATRIMONIO\nINGRESOS\nGASTOS\nCOSTO DE VENTAS\nCOSTOS DE PRODUCCI\u00d3N O DE OPERACI\u00d3N"
   }
  ],
  "is_tree": 1,
- "modified": "2020-08-17 17:04:44.090948",
+ "modified": "2020-09-10 17:12:16.571358",
  "modified_by": "Administrator",
  "module": "Contabilidad",
  "name": "Plan de Cuentas",

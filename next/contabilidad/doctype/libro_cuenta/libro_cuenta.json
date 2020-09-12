@@ -11,13 +11,14 @@
  "fields": [
   {
    "fieldname": "cuenta",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Cuenta",
-   "options": "Plan de Cuentas ",
+   "options": "Plan de Cuentas",
    "reqd": 1
   },
   {
+   "default": "0",
    "fieldname": "debe",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -25,6 +26,7 @@
    "reqd": 1
   },
   {
+   "default": "0",
    "fieldname": "haber",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -33,7 +35,7 @@
   }
  ],
  "istable": 1,
- "modified": "2020-08-17 20:08:11.898645",
+ "modified": "2020-09-11 19:14:55.662038",
  "modified_by": "Administrator",
  "module": "Contabilidad",
  "name": "libro_cuenta",

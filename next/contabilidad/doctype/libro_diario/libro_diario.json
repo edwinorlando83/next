@@ -10,8 +10,8 @@
   "saldo",
   "column_break_4",
   "naming_series",
-  "haber",
   "esasientoinicial",
+  "haber",
   "sec0",
   "detalle",
   "sec1",
@@ -22,7 +22,8 @@
    "fieldname": "naming_series",
    "fieldtype": "Data",
    "label": "C\u00f3digo",
-   "options": "LD-"
+   "options": "LD-",
+   "read_only": 1
   },
   {
    "fieldname": "fecha",
@@ -34,17 +35,20 @@
   {
    "fieldname": "debe",
    "fieldtype": "Currency",
-   "label": "Debe"
+   "label": "Debe",
+   "read_only": 1
   },
   {
    "fieldname": "haber",
    "fieldtype": "Currency",
-   "label": "Haber"
+   "label": "Haber",
+   "read_only": 1
   },
   {
    "fieldname": "saldo",
    "fieldtype": "Currency",
-   "label": "Saldo"
+   "label": "Saldo",
+   "read_only": 1
   },
   {
    "default": "0",
@@ -77,7 +81,7 @@
    "fieldtype": "Section Break"
   }
  ],
- "modified": "2020-08-17 20:25:49.142671",
+ "modified": "2020-09-11 19:11:28.334393",
  "modified_by": "Administrator",
  "module": "Contabilidad",
  "name": "Libro Diario",
