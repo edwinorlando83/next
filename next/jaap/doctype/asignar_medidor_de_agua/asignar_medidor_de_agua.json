@@ -7,6 +7,7 @@
  "engine": "InnoDB",
  "field_order": [
   "medidor",
+  "fecha",
   "cuenta",
   "usuario",
   "zona"
@@ -39,13 +40,18 @@
   },
   {
    "fieldname": "zona",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Zona",
    "options": "Zonas"
+  },
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "label": "Fecha"
   }
  ],
- "modified": "2020-09-05 17:53:09.683712",
+ "modified": "2020-09-11 21:35:34.142769",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Asignar Medidor de Agua",

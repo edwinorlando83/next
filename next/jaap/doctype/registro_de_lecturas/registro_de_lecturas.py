@@ -18,8 +18,8 @@ class RegistrodeLecturas(Document):
     				comprobarLecturas(self)  
 
 	def getMedidores(self, inusuario):
-		obj  = frappe.db.sql(""" SELECT  medidor from tabUsuarioMedidor where parent =%s """,inusuario)
-		return obj
+			obj  = frappe.db.sql(""" SELECT  medidor from tabUsuarioMedidor where parent =%s """,inusuario)
+			return obj
 
 def comprobarLecturas(doc):	
 	sql="""select count(*)   as count  from  tablectura_usuarios where zona='{0}' and parent = '{1}' and lectura = 0""".format(doc.zona, doc.name)
