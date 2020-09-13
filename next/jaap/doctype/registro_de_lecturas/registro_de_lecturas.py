@@ -8,7 +8,7 @@ from frappe.model.document import Document
 import datetime
 class RegistrodeLecturas(Document):
 	def after_insert(self):
-		medidores = frappe.db.sql(""" select name,zona from `tabAsignar Medidor de Agua`  where zona=%s""" ,(self.zona) )
+		medidores = frappe.db.sql(""" select name,zona from `tabAsignar Medidor de Agua`  """  )
 		for m  in medidores:
 			self.append("lectura_usuarios", {"medidor":m[0] ,"lectura":0 })
 		self.save()

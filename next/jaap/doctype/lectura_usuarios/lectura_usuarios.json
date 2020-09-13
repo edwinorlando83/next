@@ -4,15 +4,11 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "fecha",
   "medidor",
+  "lectura_a",
   "lectura",
   "observacion",
-  "pagado",
-  "apagar",
-  "multa",
-  "interes",
-  "fecha",
-  "fechadepago",
   "usuario",
   "zona"
  ],
@@ -23,40 +19,9 @@
    "label": "Observaci\u00f3n"
   },
   {
-   "default": "0",
-   "fieldname": "pagado",
-   "fieldtype": "Check",
-   "label": "Pagado",
-   "read_only": 1
-  },
-  {
-   "fieldname": "apagar",
-   "fieldtype": "Currency",
-   "label": "Valor a Pagar",
-   "read_only": 1
-  },
-  {
-   "fieldname": "multa",
-   "fieldtype": "Currency",
-   "label": "Valor multa",
-   "read_only": 1
-  },
-  {
-   "fieldname": "interes",
-   "fieldtype": "Currency",
-   "label": "Valor Interes",
-   "read_only": 1
-  },
-  {
    "fieldname": "fecha",
    "fieldtype": "Date",
    "label": "Fecha",
-   "read_only": 1
-  },
-  {
-   "fieldname": "fechadepago",
-   "fieldtype": "Date",
-   "label": "Fecha de Pago",
    "read_only": 1
   },
   {
@@ -92,10 +57,18 @@
    "in_list_view": 1,
    "label": "Lectura ",
    "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "lectura_a",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Lectura Anterior",
+   "read_only": 1
   }
  ],
  "istable": 1,
- "modified": "2020-09-05 18:28:15.896048",
+ "modified": "2020-09-12 19:53:31.937507",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "lectura_usuarios",

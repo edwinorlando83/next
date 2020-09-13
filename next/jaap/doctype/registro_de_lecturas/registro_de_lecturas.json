@@ -1,6 +1,6 @@
 {
  "allow_import": 1,
- "autoname": "format:{anio}-{mes}-{zona}",
+ "autoname": "format:{anio}-{mes}",
  "creation": "2020-08-17 15:35:27.299667",
  "doctype": "DocType",
  "document_type": "Document",
@@ -8,7 +8,6 @@
  "engine": "InnoDB",
  "field_order": [
   "anio",
-  "zona",
   "col1",
   "mes",
   "sec",
@@ -55,18 +54,10 @@
    "label": "Mes",
    "options": "Enero\nFebrero\nMarzo\nAbril\nMayo\nJunio\nJulio\nAgosto\nSeptiembre\nOctubre\nNoviembre\nDiciembre",
    "reqd": 1
-  },
-  {
-   "fieldname": "zona",
-   "fieldtype": "Link",
-   "in_list_view": 1,
-   "label": "Zona",
-   "options": "Zonas",
-   "reqd": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2020-09-06 11:53:21.518740",
+ "modified": "2020-09-12 20:02:12.875414",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Registro de Lecturas",
