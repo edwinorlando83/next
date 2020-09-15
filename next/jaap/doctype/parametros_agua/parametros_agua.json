@@ -5,31 +5,25 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "sec0",
   "listaprecio",
-  "multa",
   "producto",
+  "producto2",
+  "sec00",
   "almacen",
-  "puntoemision"
+  "puntoemision",
+  "sec1",
+  "tarifaresidencial",
+  "tarifacomercial",
+  "tarificaindustrial"
  ],
  "fields": [
-  {
-   "fieldname": "multa",
-   "fieldtype": "Currency",
-   "label": "Valor Multa"
-  },
   {
    "fieldname": "producto",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Producto para la facturaci\u00f3n ",
+   "label": "Consumo de Agua",
    "options": "Productos",
-   "reqd": 1
-  },
-  {
-   "fieldname": "listaprecio",
-   "fieldtype": "Link",
-   "label": "Precio del Agua",
-   "options": "Lista de Precios",
    "reqd": 1
   },
   {
@@ -45,10 +39,59 @@
    "fieldtype": "Data",
    "label": "SRI-Punto Emisi\u00f3n",
    "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec1",
+   "fieldtype": "Section Break",
+   "label": "TARIFAS DE AGUA"
+  },
+  {
+   "fieldname": "tarifaresidencial",
+   "fieldtype": "Table",
+   "label": "Tarifa Residencial",
+   "options": "tarifa_residencial"
+  },
+  {
+   "fieldname": "tarifacomercial",
+   "fieldtype": "Table",
+   "label": "Tarifa Comerial",
+   "options": "tarifa_comercial"
+  },
+  {
+   "fieldname": "tarificaindustrial",
+   "fieldtype": "Table",
+   "label": "Tarifa Industrial",
+   "options": "tarifa_industrial"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec0",
+   "fieldtype": "Section Break",
+   "label": "Concepto de consumo"
+  },
+  {
+   "fieldname": "producto2",
+   "fieldtype": "Link",
+   "label": "Mantenimiento ",
+   "options": "Productos"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec00",
+   "fieldtype": "Section Break",
+   "label": "Configuraci\u00f3n para facturaci\u00f3n electr\u00f3nica"
+  },
+  {
+   "fieldname": "listaprecio",
+   "fieldtype": "Link",
+   "label": "Lista de Precios",
+   "options": "Lista de Precios",
+   "reqd": 1
   }
  ],
  "issingle": 1,
- "modified": "2020-09-06 12:27:41.911158",
+ "modified": "2020-09-15 05:40:18.216782",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Parametros Agua",

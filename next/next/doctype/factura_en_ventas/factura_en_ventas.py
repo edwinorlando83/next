@@ -15,7 +15,7 @@ class FacturaenVentas(Document):
         if obj_precio_lista:
             precio = obj_precio_lista[0][0]
         else:
-            obj_precio_producto= frappe.db.sql(""" SELECT precio_venta FROM  tabProductos where name=%s """,inproducto)
+            obj_precio_producto= frappe.db.sql(""" SELECT precio FROM  tabProductos where name=%s """,inproducto)
             if obj_precio_producto:
                 precio = obj_precio_producto[0][0]
 
@@ -138,10 +138,9 @@ class FacturaenVentas(Document):
         
 @frappe.whitelist()     
 def get_productos( doctype, txt, searchfield, start, page_len, filters):
-        cond = ''
-        if filters and filters.get('nombre'):
-            
-            cond = "and nombre   LIKE '%s'" % filters.get('nombre')
+    cond = ''
+    if filters and filters.get('nombre'):
+        cond = "and nombre   LIKE '%s'" % filters.get('nombre')
         #return frappe.db.sql(""" select  p.name, nombre, codigo, unidad , pa.cantidad, pa.almacen, lp.precio, lp.incluyeiva, lp.ivaporcentaje
         return frappe.db.sql(""" 	select  nombre, codigo 
             from tabProductos p 
@@ -178,7 +177,7 @@ def getPrecioEiva( inproducto,listaPrecio ):
             precio = obj_precio_lista[0][0]
             
         else:
-            obj_precio_producto= frappe.db.sql(""" SELECT precio_venta, cantidad  FROM  tabProductos where name=%s """,inproducto)
+            obj_precio_producto= frappe.db.sql(""" SELECT precio , cantidad  FROM  tabProductos where name=%s """,inproducto)
             if obj_precio_producto:
                 precio = obj_precio_producto[0][0]
                 cantidad = obj_precio_lista[0][1]

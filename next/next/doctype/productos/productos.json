@@ -34,7 +34,7 @@
    "default": "0",
    "fieldname": "esservicio",
    "fieldtype": "Check",
-   "label": "Es un Servicio 2"
+   "label": "Es un Servicio "
   },
   {
    "fieldname": "imagen",
@@ -172,7 +172,7 @@
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
- "modified": "2020-08-31 18:55:36.048965",
+ "modified": "2020-09-15 04:39:04.716159",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Productos",

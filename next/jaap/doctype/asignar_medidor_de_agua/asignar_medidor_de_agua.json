@@ -10,7 +10,8 @@
   "fecha",
   "cuenta",
   "usuario",
-  "zona"
+  "zona",
+  "tarifa"
  ],
  "fields": [
   {
@@ -49,9 +50,16 @@
    "fieldname": "fecha",
    "fieldtype": "Date",
    "label": "Fecha"
+  },
+  {
+   "fieldname": "tarifa",
+   "fieldtype": "Select",
+   "label": "Tipo de Tarifa",
+   "options": "RESIDENCIAL\nCOMERCIAL\nINDUSTRIAL",
+   "reqd": 1
   }
  ],
- "modified": "2020-09-11 21:35:34.142769",
+ "modified": "2020-09-13 16:19:09.812294",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Asignar Medidor de Agua",

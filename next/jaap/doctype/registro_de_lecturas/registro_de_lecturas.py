@@ -43,8 +43,14 @@ def generarFatura(doc):
 		precio = retorno[0][0]
 		iva = retorno[0][1]
 		
-		pro = frappe.get_doc('Productos',parms.producto)
+		sql2="""select precio, iva  from tablistaprecios_productos where parent='{0}' and  productos ='{1}'""".format( parms.listaprecio,parms.producto2)
+		retorno2 = frappe.db.sql( sql2,  as_dict=0) 
+		precio2 = retorno2[0][0]
+		iva2 = retorno2[0][1]
 		
+		pro = frappe.get_doc('Productos',parms.producto)
+		pro2 = frappe.get_doc('Productos',parms.producto2)
+
 		perido = doc.anio + '  ' + doc.mes
 
 		for lect in doc.lectura_usuarios:
@@ -59,6 +65,8 @@ def generarFatura(doc):
 			subtotal= lect.lectura * precio
 			ivavalor =( subtotal * iva) /100
 			total =  subtotal + ivavalor
+
+		 
 			factura.append('detalles_facventas', {
                     "producto":  parms.producto,
                     "codigoprincipal":pro.codigo ,
@@ -72,6 +80,21 @@ def generarFatura(doc):
                     "iva_valor": ivavalor,
                     "totallinea":subtotal + ivavalor
                 })
+			factura.append('detalles_facventas', {
+                    "producto":  parms.producto2,
+                    "codigoprincipal":pro2.codigo ,
+                    "codigoauxiliar":pro2.codigo ,
+                    "descripcion": pro2.descripcion,\
+                    "cantidad":1,
+                    "preciounitario":pro2.precio,
+                    "descuento":0 ,
+                    "preciototalsinimpuesto": subtotal,
+                    "tarifa_iva": iva,
+                    "iva_valor": ivavalor,
+                    "totallinea":pro2.precio
+                })
+
+			
 			factura.append('infoadicional',{
 				"nombre":"Periodo",
 				"valor":perido,
