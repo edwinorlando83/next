@@ -196,8 +196,8 @@ def get_data():
                 {
                     "type": "report",
                     "is_query_report": True,
-                    "name": "Kardex",
-                    "label": "Kardex"
+                    "name": "Reporte de Kardex",
+                    "label": "Reporte de Kardex"
                 }
             ]
         }, {
