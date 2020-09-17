@@ -8,6 +8,7 @@
  "engine": "InnoDB",
  "field_order": [
   "anio",
+  "fecha",
   "col1",
   "mes",
   "sec",
@@ -54,10 +55,16 @@
    "label": "Mes",
    "options": "Enero\nFebrero\nMarzo\nAbril\nMayo\nJunio\nJulio\nAgosto\nSeptiembre\nOctubre\nNoviembre\nDiciembre",
    "reqd": 1
+  },
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "label": "Fecha",
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2020-09-12 20:02:12.875414",
+ "modified": "2020-09-17 11:34:44.243140",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Registro de Lecturas",

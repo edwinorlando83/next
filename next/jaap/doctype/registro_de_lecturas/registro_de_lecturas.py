@@ -6,12 +6,58 @@ from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
 import datetime
+import calendar
 class RegistrodeLecturas(Document):
 	def after_insert(self):
+		 
+		mesnombre = self.mes
+		mes=0
+
+		if mesnombre == 'Enero':
+    			mes=2
+		if mesnombre == 'Febrero':
+    			mes=3
+		if mesnombre == 'Marzo':
+    			mes=4
+		if mesnombre == 'Abril':
+    			mes=5
+		if mesnombre == 'Mayo':
+    			mes=6
+		if mesnombre == 'Junio':
+    			mes=7
+		if mesnombre == 'Julio':
+    			mes=8
+		if mesnombre == 'Agosto':
+    			mes=9
+		if mesnombre == 'Septiembre':
+    			mes=10
+		if mesnombre == 'Octubre':
+    			mes=11
+		if mesnombre == 'Noviembre':
+    			mes=12
+		if mesnombre == 'Diciembre':
+    			mes=1
+	 
+		fecha = datetime.date(int(self.anio), mes, 1) - datetime.timedelta(days=1)
+
+		self.fecha = fecha
 		medidores = frappe.db.sql(""" select name,zona from `tabAsignar Medidor de Agua`  """  )
 		for m  in medidores:
-			self.append("lectura_usuarios", {"medidor":m[0] ,"lectura":0 })
+			self.append("lectura_usuarios", {"medidor":m[0] ,"lectura":0,"fecha": fecha})
 		self.save()
+		
+		if mes > 1:
+			fechaant = datetime.date(int(self.anio), mes-1, 1) - datetime.timedelta(days=1)
+		else:
+			fechaant = datetime.date(int(self.anio), mes, 1) - datetime.timedelta(days=1)
+		
+		sqlUpdate1 =""" update tablectura_usuarios a set lectura_a  =  (  select b.lectura from tablectura_usuarios b where  b.fecha ='{0}' and a.medidor = b.medidor) where   a.fecha ='{1}' """.format(fechaant,fecha)
+		frappe.db.sql( sqlUpdate1,  as_dict=0)
+
+		sqlUpdate2 ="""update tablectura_usuarios a set lectura   =   lectura_a where   a.fecha ='{0}'  """.format(fecha)
+		frappe.db.sql( sqlUpdate2,  as_dict=0)
+		
+		 
 		
 	def on_update(self):
     		if self.docstatus==1:
@@ -22,7 +68,7 @@ class RegistrodeLecturas(Document):
 			return obj
 
 def comprobarLecturas(doc):	
-	sql="""select count(*)   as count  from  tablectura_usuarios where zona='{0}' and parent = '{1}' and lectura = 0""".format(doc.zona, doc.name)
+	sql="""select count(*)   as count  from  tablectura_usuarios where    parent = '{0}' and lectura = 0""".format(  doc.name)
 	contar = frappe.db.sql( sql,  as_dict=0)[0][0]
 	if contar > 1 :
     		frappe.throw("No ha Registrado la lectura(s) de : "+ str(contar) + " Usuario(s)")

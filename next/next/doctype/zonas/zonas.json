@@ -1,4 +1,5 @@
 {
+ "allow_rename": 1,
  "autoname": "field:nombre",
  "creation": "2020-01-05 04:11:49.642317",
  "doctype": "DocType",
@@ -23,7 +24,7 @@
    "label": "Descripci\u00f3n"
   }
  ],
- "modified": "2020-04-04 18:23:39.633807",
+ "modified": "2020-09-17 10:52:35.200320",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Zonas",

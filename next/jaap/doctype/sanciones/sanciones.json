@@ -12,7 +12,8 @@
   "multa",
   "valor",
   "observacion",
-  "facturado"
+  "facturado",
+  "amended_from"
  ],
  "fields": [
   {
@@ -63,9 +64,19 @@
    "fieldtype": "Check",
    "label": "Facturado",
    "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Sanciones",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
- "modified": "2020-09-15 05:14:57.992152",
+ "is_submittable": 1,
+ "modified": "2020-09-17 10:46:25.498201",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Sanciones",

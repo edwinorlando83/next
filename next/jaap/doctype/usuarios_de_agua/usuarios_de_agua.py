@@ -23,6 +23,7 @@ class UsuariosdeAgua(Document):
     			clie = frappe.new_doc("Clientes")
 		else:
 				clie = frappe.get_doc('Clientes',self.name)
+				
 		clie.tipo_identificacion = self.tipo_identificacion
 		clie.ruc = self.ruc
 		clie.nombres = self.nombres
