@@ -117,7 +117,10 @@ class FacturaenVentas(Document):
             ComprobarStock(self)           
             updateStock(self)
             RegistarSalidaProductos(self)
-            ec.genenarXmlFacturas(self.clavedeacceso)
+            if self.eslectronica == 1:
+                ec.genenarXmlFacturas(self.clavedeacceso)
+   
+                
             if self.pagoefectivo == 1:
                 registarCobro(self)
                 self.saldo=0.0
@@ -131,7 +134,11 @@ class FacturaenVentas(Document):
 
 
     def before_insert (doc):
-        generarnumfac (doc)
+        if doc.eslectronica == 1:
+            generarnumfac (doc)
+        else:
+            generarnumfacNoElectronica(doc)
+
         doc.saldo=doc.importetotal
 
         
@@ -139,22 +146,25 @@ class FacturaenVentas(Document):
 @frappe.whitelist()     
 def get_productos( doctype, txt, searchfield, start, page_len, filters):
     cond = ''
-    if filters and filters.get('nombre'):
-        cond = "and nombre   LIKE '%s'" % filters.get('nombre')
-        #return frappe.db.sql(""" select  p.name, nombre, codigo, unidad , pa.cantidad, pa.almacen, lp.precio, lp.incluyeiva, lp.ivaporcentaje
-        return frappe.db.sql(""" 	select  nombre, codigo 
+    if  txt:
+        cond = " and p.nombre   LIKE '%{0}%'".format(txt) 
+        
+           
+    sql = """ 	select  nombre, codigo 
             from tabProductos p 
             inner join tabproducto_almacen pa on  ( p.name = pa.parent  )
             inner join tablistaprecios_productos lp on ( lp.productos = p.name  )
-           where lp.parent = %s   and  pa.almacen = %s             
+           where lp.parent = '{0}'   and  pa.almacen = '{1}'   {2}        
 			union all         
           select p.nombre, p.codigo  
             from tabProductos p        
             inner join tablistaprecios_productos lp on ( lp.productos = p.name  )
             inner join `tabLista de Precios` pre on ( pre.name = lp.parent  )
             where  p.esservicio = 1
-            and pre.almacen = %s   
-            order by 1 """,( filters.get('listaprecio') ,filters.get('almacen'),filters.get('almacen') ))
+            and pre.almacen = '{1}'     {2} 
+            order by 1 """.format(filters.get('listaprecio'),filters.get('almacen'),cond)
+    
+    return frappe.db.sql(sql)
 
 @frappe.whitelist()
 def getIvaTarifa (inproducto):
@@ -242,6 +252,30 @@ def generarnumfac(doc):
         #ruta = frappe.local.site
         # ruta = os.path.abspath(frappe.get_site_path("public", "files"))
         #frappe.throw(ruta)
+
+def generarnumfacNoElectronica(doc):
+
+        obj_estab = frappe.db.sql("""SELECT establecimiento FROM  tabAlmacenes where name = %s """,doc.estab)
+
+        if not obj_estab:
+            frappe.throw("EL establecimiento no se ha establecido en el Almacen")
+        doc.sri_establecimiento = obj_estab[0][0]
+        documento_inicial='O-'
+        sqlnumfac="SELECT case when max(secuencial2) is null then 1 else max(secuencial2) + 1 end    FROM `tabFactura en Ventas` where  sri_establecimiento='{0}' and ptoemi='{1}' ".format( doc.sri_establecimiento,doc.ptoemi)
+         
+        objnumerofac =  frappe.db.sql(sqlnumfac)
+        numerofac = str (int(objnumerofac[0][0]))     
+
+        doc.secuencial2= numerofac
+        numerofac = numerofac.zfill(9)
+ 
+        numfac_completo = doc.sri_establecimiento + doc.ptoemi +'-'+numerofac
+        serie = doc.sri_establecimiento + doc.ptoemi
+      
+        doc.num_fac =documento_inicial+numfac_completo
+       
+         
+
 
 def registarCobro(doc):
     if doc.pagoefectivo == 1:

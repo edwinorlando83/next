@@ -9,12 +9,13 @@
   "num_fac",
   "col1",
   "ptoemi",
+  "colsecc",
+  "eslectronica",
   "sec001",
   "fechaemision",
   "cliente",
   "pagoefectivo",
   "col2",
-  "secuencial",
   "propina",
   "formapago",
   "listaprecios",
@@ -33,6 +34,7 @@
   "salto008",
   "totaldescuento",
   "totalsinimpuestos",
+  "secuencial",
   "iva_total",
   "col009",
   "importetotal",
@@ -58,7 +60,9 @@
   "registrocobro",
   "user",
   "sec1001",
-  "notascredito"
+  "notascredito",
+  "seceselec",
+  "secuencial2"
  ],
  "fields": [
   {
@@ -393,12 +397,33 @@
   {
    "fieldname": "mensaje_sri",
    "fieldtype": "Data",
-   "label": "Mensaje SRI"
+   "label": "Mensaje SRI",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "eslectronica",
+   "fieldtype": "Check",
+   "label": "Es Electr\u00f3nica"
+  },
+  {
+   "fieldname": "seceselec",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "secuencial2",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Secuencial 2"
+  },
+  {
+   "fieldname": "colsecc",
+   "fieldtype": "Column Break"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
- "modified": "2020-09-09 09:59:36.520630",
+ "modified": "2020-09-17 07:14:39.484830",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Factura en Ventas",

@@ -2,6 +2,8 @@
 // For license information, please see license.txt
 var frmVentas;
 frappe.ui.form.on("Factura en Ventas", {
+
+ 
   onload: function(frm) {
     frm.set_query("producto", "detalles_facventas", function(doc, cdt, cdn) {
       //const row = locals[cdt][cdn];
@@ -27,6 +29,19 @@ frappe.ui.form.on("Factura en Ventas", {
 
  
   },
+  insert: function(frm){
+    frappe.confirm(
+      __('Desea generar esta factura como Electrónica ?'),
+      function() {
+        frm.eslectronica=1
+      },
+      function() {
+        frm.eslectronica=0
+      },
+  ); 
+		 
+
+	},
   refresh: function(frm) {
     frmVentas = frm;
   },
