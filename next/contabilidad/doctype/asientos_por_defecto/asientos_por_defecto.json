@@ -1,0 +1,116 @@
+{
+ "creation": "2020-09-26 11:54:11.606573",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sec001",
+  "cxcclientes",
+  "cxcanticipo",
+  "sec002",
+  "cxpproveedor",
+  "cxpanticipo",
+  "sec003",
+  "inventario",
+  "ajustarcosto",
+  "descuentorecibido",
+  "costogasto",
+  "descuentoconcedido"
+ ],
+ "fields": [
+  {
+   "fieldname": "cxcclientes",
+   "fieldtype": "Link",
+   "label": "CxC de Clientes",
+   "options": "Plan de Cuentas"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec001",
+   "fieldtype": "Section Break",
+   "label": "Contabilidad Cliente"
+  },
+  {
+   "fieldname": "cxcanticipo",
+   "fieldtype": "Link",
+   "label": "Pago Anticipado de Clientes",
+   "options": "Plan de Cuentas"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec002",
+   "fieldtype": "Section Break",
+   "label": "Contabilidad Proveedor"
+  },
+  {
+   "fieldname": "cxpproveedor",
+   "fieldtype": "Link",
+   "label": "CxP del Proveedor",
+   "options": "Plan de Cuentas"
+  },
+  {
+   "fieldname": "cxpanticipo",
+   "fieldtype": "Link",
+   "label": "Anticipo del proveedor",
+   "options": "Plan de Cuentas"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "sec003",
+   "fieldtype": "Section Break",
+   "label": "Contabilidad Productos"
+  },
+  {
+   "fieldname": "inventario",
+   "fieldtype": "Link",
+   "label": "Inventario de Producto",
+   "options": "Plan de Cuentas"
+  },
+  {
+   "fieldname": "ajustarcosto",
+   "fieldtype": "Link",
+   "label": "Ajustar Costo",
+   "options": "Plan de Cuentas"
+  },
+  {
+   "fieldname": "descuentorecibido",
+   "fieldtype": "Link",
+   "label": "Descuento Comercial Recibido",
+   "options": "Plan de Cuentas"
+  },
+  {
+   "fieldname": "costogasto",
+   "fieldtype": "Link",
+   "label": "Costos o Gastos Producto",
+   "options": "Plan de Cuentas"
+  },
+  {
+   "fieldname": "descuentoconcedido",
+   "fieldtype": "Link",
+   "label": "Descuento Comercial Concedido",
+   "options": "Plan de Cuentas"
+  }
+ ],
+ "issingle": 1,
+ "modified": "2020-09-26 12:34:58.009714",
+ "modified_by": "Administrator",
+ "module": "Contabilidad",
+ "name": "Asientos por defecto",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
