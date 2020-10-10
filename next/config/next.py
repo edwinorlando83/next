@@ -114,7 +114,12 @@ def get_data():
                     "name": "Saldos Iniciales CXP",
                     "label": "Saldos Iniciales de Cuentas por Pagar"
                 }
-
+,
+                {
+                    "type": "doctype",
+                    "name": "Retenciones",
+                    "label": "Comprobantes de Retención"
+                }
 
             ]
         }, {
@@ -172,13 +177,26 @@ def get_data():
                 }
             ]
         }, {
-            "label": _("Otros"),
+            "label": _("Bancos"),
             "items": [
                 {
                     "type": "doctype",
                             "name": "BANCOS",
                                     "label": "Bancos"
-                },
+                } ,
+                {
+                    "type": "doctype",
+                    "name": "Cuentas Bancarias",
+                    "label": "Cuentas Bancarias"
+                } 
+               
+
+            ]
+        }, 
+        {
+            "label": _("Otros"),
+            "items": [
+                
                 {
                     "type": "doctype",
                             "name": "Cargos",
@@ -190,7 +208,8 @@ def get_data():
                                     "label": "Zonas"
                 }
             ]
-        }, {
+        }, 
+        {
             "label": _("Standard Reports"),
             "items": [
                 {

@@ -12,7 +12,8 @@
   "is_group",
   "old_parent",
   "parent_plan_de_cuentas",
-  "tipo"
+  "tipo",
+  "tiposaldo"
  ],
  "fields": [
   {
@@ -52,13 +53,14 @@
   {
    "fieldname": "old_parent",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Old Parent",
    "options": "Plan de Cuentas"
   },
   {
    "fieldname": "parent_plan_de_cuentas",
    "fieldtype": "Link",
-   "label": "Parent Plan de Cuentas",
+   "label": "Plan de Cuentas Padre",
    "options": "Plan de Cuentas"
   },
   {
@@ -67,10 +69,16 @@
    "in_list_view": 1,
    "label": "Clases",
    "options": "ACTIVO\nPASIVO\nPATRIMONIO\nINGRESOS\nGASTOS\nCOSTO DE VENTAS\nCOSTOS DE PRODUCCI\u00d3N O DE OPERACI\u00d3N"
+  },
+  {
+   "fieldname": "tiposaldo",
+   "fieldtype": "Select",
+   "label": "Tipo de Saldo",
+   "options": "DEUDOR\nACREEDOR"
   }
  ],
  "is_tree": 1,
- "modified": "2020-09-10 17:12:16.571358",
+ "modified": "2020-10-03 21:20:39.314556",
  "modified_by": "Administrator",
  "module": "Contabilidad",
  "name": "Plan de Cuentas",

@@ -1,0 +1,147 @@
+{
+ "creation": "2020-09-27 17:01:11.587154",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ambiente",
+  "tipoemision",
+  "razonsocial",
+  "nombrecomercial",
+  "ruc",
+  "claveacceso",
+  "coddoc",
+  "estab",
+  "ptoemi",
+  "secuencial",
+  "dirmatriz",
+  "fechaemision",
+  "direstablecimiento",
+  "contribuyenteespecial",
+  "obligadocontabilidad",
+  "tipoidentificacionsujetoretenido",
+  "razonsocialsujetoretenido",
+  "identificacionsujetoretenido",
+  "periodofiscal"
+ ],
+ "fields": [
+  {
+   "fieldname": "ambiente",
+   "fieldtype": "Data",
+   "label": "ambiente"
+  },
+  {
+   "fieldname": "tipoemision",
+   "fieldtype": "Data",
+   "label": "tipoEmision"
+  },
+  {
+   "fieldname": "razonsocial",
+   "fieldtype": "Data",
+   "label": "razonSocial"
+  },
+  {
+   "fieldname": "nombrecomercial",
+   "fieldtype": "Data",
+   "label": "nombrecomercial"
+  },
+  {
+   "fieldname": "ruc",
+   "fieldtype": "Data",
+   "label": "ruc"
+  },
+  {
+   "fieldname": "claveacceso",
+   "fieldtype": "Data",
+   "label": "claveacceso"
+  },
+  {
+   "fieldname": "coddoc",
+   "fieldtype": "Data",
+   "label": "coddoc"
+  },
+  {
+   "fieldname": "estab",
+   "fieldtype": "Data",
+   "label": "estab"
+  },
+  {
+   "fieldname": "ptoemi",
+   "fieldtype": "Data",
+   "label": "ptoemi"
+  },
+  {
+   "fieldname": "secuencial",
+   "fieldtype": "Data",
+   "label": "secuencial"
+  },
+  {
+   "fieldname": "dirmatriz",
+   "fieldtype": "Data",
+   "label": "dirmatriz"
+  },
+  {
+   "fieldname": "fechaemision",
+   "fieldtype": "Data",
+   "label": "fechaemision"
+  },
+  {
+   "fieldname": "direstablecimiento",
+   "fieldtype": "Data",
+   "label": "direstablecimiento"
+  },
+  {
+   "fieldname": "contribuyenteespecial",
+   "fieldtype": "Data",
+   "label": "contribuyenteespecial"
+  },
+  {
+   "fieldname": "obligadocontabilidad",
+   "fieldtype": "Data",
+   "label": "obligadocontabilidad"
+  },
+  {
+   "fieldname": "tipoidentificacionsujetoretenido",
+   "fieldtype": "Data",
+   "label": "tipoidentificacionsujetoretenido"
+  },
+  {
+   "fieldname": "razonsocialsujetoretenido",
+   "fieldtype": "Data",
+   "label": "razonsocialsujetoretenido"
+  },
+  {
+   "fieldname": "identificacionsujetoretenido",
+   "fieldtype": "Data",
+   "label": "identificacionsujetoretenido"
+  },
+  {
+   "fieldname": "periodofiscal",
+   "fieldtype": "Data",
+   "label": "periodofiscal"
+  }
+ ],
+ "modified": "2020-09-27 17:02:02.570645",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Retenciones",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

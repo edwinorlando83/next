@@ -25,7 +25,8 @@ def get_data():
                 ,
                 {
                     "type": "doctype",
-                     "name": "Libro Diario"
+                     "name": "LibroDiario",
+                     "label": "Libro Diario"
                 }
             ]
         } 

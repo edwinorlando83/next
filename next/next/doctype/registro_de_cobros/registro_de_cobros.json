@@ -7,10 +7,12 @@
   "naming_series",
   "fecha",
   "descripcion",
+  "esanticipo",
   "col001",
   "clientes",
   "totalcobro",
   "sec004",
+  "cargo",
   "detallepago_fac_ventas",
   "sec002",
   "detalle_pagos",
@@ -72,6 +74,7 @@
    "fieldtype": "Section Break"
   },
   {
+   "depends_on": "eval:doc.esanticipo===0",
    "fieldname": "detallepago_fac_ventas",
    "fieldtype": "Table",
    "label": "FACTURAS",
@@ -86,10 +89,23 @@
    "options": "Registro de Cobros",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "esanticipo",
+   "fieldtype": "Check",
+   "label": "Es un Anticipo"
+  },
+  {
+   "depends_on": "eval:doc.esanticipo===1",
+   "fieldname": "cargo",
+   "fieldtype": "Link",
+   "label": "Cargo",
+   "options": "Cargos"
   }
  ],
  "is_submittable": 1,
- "modified": "2020-09-10 04:40:28.564582",
+ "modified": "2020-10-09 18:20:00.719369",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Registro de Cobros",

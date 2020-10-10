@@ -1,36 +1,39 @@
 {
  "autoname": "naming_series:",
- "creation": "2020-08-17 17:04:18.277304",
+ "creation": "2020-10-03 21:58:45.100934",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "fecha",
+  "naming_series",
   "debe",
   "saldo",
-  "column_break_4",
-  "naming_series",
-  "esasientoinicial",
-  "haber",
-  "sec0",
+  "col1",
   "detalle",
+  "haber",
+  "esasientoinicial",
   "sec1",
   "libro_cuenta"
  ],
  "fields": [
   {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "label": "fecha"
+  },
+  {
    "fieldname": "naming_series",
    "fieldtype": "Data",
-   "label": "C\u00f3digo",
+   "label": "Codigo",
    "options": "LD-",
    "read_only": 1
   },
   {
-   "fieldname": "fecha",
-   "fieldtype": "Date",
-   "in_list_view": 1,
-   "label": "Fecha",
-   "reqd": 1
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "label": "Saldo",
+   "read_only": 1
   },
   {
    "fieldname": "debe",
@@ -45,10 +48,14 @@
    "read_only": 1
   },
   {
-   "fieldname": "saldo",
-   "fieldtype": "Currency",
-   "label": "Saldo",
-   "read_only": 1
+   "fieldname": "libro_cuenta",
+   "fieldtype": "Table",
+   "label": "Cuentas",
+   "options": "libro_cuenta"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
   },
   {
    "default": "0",
@@ -57,34 +64,19 @@
    "label": "Asiento Inicial"
   },
   {
-   "fieldname": "detalle",
-   "fieldtype": "Data",
-   "label": "Detalle"
-  },
-  {
-   "fieldname": "libro_cuenta",
-   "fieldtype": "Table",
-   "label": "Cuentas",
-   "options": "libro_cuenta",
-   "reqd": 1
-  },
-  {
-   "fieldname": "column_break_4",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "sec1",
    "fieldtype": "Section Break"
   },
   {
-   "fieldname": "sec0",
-   "fieldtype": "Section Break"
+   "fieldname": "detalle",
+   "fieldtype": "Data",
+   "label": "Detalle"
   }
  ],
- "modified": "2020-09-11 19:11:28.334393",
+ "modified": "2020-10-04 14:44:53.924391",
  "modified_by": "Administrator",
  "module": "Contabilidad",
- "name": "Libro Diario",
+ "name": "LibroDiario",
  "owner": "Administrator",
  "permissions": [
   {

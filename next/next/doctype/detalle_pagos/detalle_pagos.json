@@ -35,13 +35,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "banco",
-   "fieldtype": "Link",
-   "label": "Banco",
-   "options": "BANCOS",
-   "read_only": 1
-  },
-  {
    "fieldname": "cheque",
    "fieldtype": "Data",
    "label": "#Cheque",
@@ -106,10 +99,17 @@
    "fieldtype": "Data",
    "label": "Observaci\u00f3n",
    "read_only": 1
+  },
+  {
+   "fieldname": "banco",
+   "fieldtype": "Link",
+   "label": " Cuentas Bancarias",
+   "options": "Cuentas Bancarias",
+   "read_only": 1
   }
  ],
  "istable": 1,
- "modified": "2020-09-09 18:01:36.570594",
+ "modified": "2020-10-09 18:41:48.993575",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "detalle_pagos",

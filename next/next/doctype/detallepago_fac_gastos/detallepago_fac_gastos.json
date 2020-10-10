@@ -1,0 +1,54 @@
+{
+ "creation": "2020-10-10 17:04:30.380039",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "factura",
+  "totalfactura",
+  "saldo",
+  "cantidad"
+ ],
+ "fields": [
+  {
+   "fieldname": "factura",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Factura",
+   "options": "Factura Compras Gastos",
+   "reqd": 1
+  },
+  {
+   "fieldname": "totalfactura",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Factura",
+   "read_only": 1
+  },
+  {
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Saldo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cantidad",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "modified": "2020-10-10 17:06:06.262379",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "detallepago_fac_gastos",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}
