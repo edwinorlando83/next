@@ -16,8 +16,12 @@
   "col1",
   "cantidad",
   "cheque_fecha",
+  "tarjeta",
+  "beneficiario",
   "ret_fecha",
-  "ret_observacion"
+  "ret_observacion",
+  "cheque_fecha_cobro",
+  "protestado"
  ],
  "fields": [
   {
@@ -43,6 +47,7 @@
   {
    "fieldname": "dep_cuenta",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "# Cuenta",
    "read_only": 1
   },
@@ -103,13 +108,38 @@
   {
    "fieldname": "banco",
    "fieldtype": "Link",
-   "label": " Cuentas Bancarias",
+   "label": " Cuenta Bancaria",
    "options": "Cuentas Bancarias",
    "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.tipo==='CHEQUE'",
+   "fieldname": "beneficiario",
+   "fieldtype": "Data",
+   "label": "Beneficiario"
+  },
+  {
+   "depends_on": "eval:doc.tipo==='TARJETA'",
+   "fieldname": "tarjeta",
+   "fieldtype": "Select",
+   "label": "Tarjeta",
+   "options": "VISA\nMASTECARD"
+  },
+  {
+   "fieldname": "cheque_fecha_cobro",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "cheque_fecha_cobro"
+  },
+  {
+   "default": "0",
+   "fieldname": "protestado",
+   "fieldtype": "Check",
+   "label": "Protestado"
   }
  ],
  "istable": 1,
- "modified": "2020-10-09 18:41:48.993575",
+ "modified": "2020-10-11 18:23:31.956279",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "detalle_pagos",

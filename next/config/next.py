@@ -188,8 +188,12 @@ def get_data():
                     "type": "doctype",
                     "name": "Cuentas Bancarias",
                     "label": "Cuentas Bancarias"
-                } 
+                } ,{
                
+                    "type": "doctype",
+                    "name": "Movimientos Bancarios",
+                    "label": "Movimientos Bancarios"
+                } 
 
             ]
         }, 
@@ -217,7 +221,14 @@ def get_data():
                     "is_query_report": True,
                     "name": "Reporte de Kardex",
                     "label": "Reporte de Kardex"
+                },
+                 {
+                    "type": "report",
+                    "is_query_report": True,
+                    "name": "Cheques Emitidos",
+                    "label": "Cheques Emitidos"
                 }
+
             ]
         }, {
             "label": _("Créditos"),

@@ -31,14 +31,14 @@ frappe.ui.form.on('detalle_pagos', {
 	}, tipo: function (frm, cdt, cdn) {
 		var fm = frm.fields_dict['detalle_pagos'].grid.fields_map;
 		var doc = locals[cdt][cdn];
-		if (doc.tipo == 'EFECTIVO') {
+ 	if (doc.tipo == 'EFECTIVO') {
 
 			fm.banco.reqd = 0;
 			fm.cheque.reqd = 0;
 			fm.cheque_fecha.reqd = 0;
 			fm.banco.read_only = 1;
 			fm.cheque.read_only = 1;
-			fm.dep_cuenta.read_only = 1;
+			//fm.dep_cuenta.read_only = 1;
 			fm.dep_numero.read_only = 1;
 			fm.cheque_fecha.read_only = 1;
 			fm.ret_numero.reqd = 0;
@@ -46,7 +46,8 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.ret_renta.reqd = 0;
 			fm.ret_fecha.reqd = 0;
 
-			
+			fm.banco.hidden  = 1
+
 			fm.ret_numero.read_only = 1;
 			fm.ret_iva.read_only = 1;
 			fm.ret_renta.read_only = 1;
@@ -58,13 +59,14 @@ frappe.ui.form.on('detalle_pagos', {
 		}
 		if (doc.tipo == 'CHEQUE') {
 
-		 
+			fm.banco.hidden  = 0;
 			fm.banco.reqd = 1;
 			fm.cheque.reqd = 1;
 			fm.cheque_fecha.reqd = 1;
 			fm.banco.read_only = 0;
 			fm.cheque.read_only = 0;
 			fm.cheque_fecha.read_only = 0;
+			fm.beneficiario.reqd = 1;
 		}
 		if (doc.tipo == 'TARJETA') {
 
@@ -76,7 +78,7 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.cheque_fecha.reqd = 0;
 			fm.banco.read_only = 1;
 			fm.cheque.read_only = 1;
-			fm.dep_cuenta.read_only = 1;
+		//	fm.dep_cuenta.read_only = 1;
 			fm.dep_numero.read_only = 1;
 			fm.cheque_fecha.read_only = 1;
 			fm.ret_numero.reqd = 0;
@@ -95,11 +97,11 @@ frappe.ui.form.on('detalle_pagos', {
 
 		if (doc.tipo == 'DEPOSITO BANCARIO' || doc.tipo == 'TRANSFERENCIA BANCARIA') {
 
-			fm.dep_cuenta.read_only = 0;
+		//	fm.dep_cuenta.read_only = 0;
 			fm.dep_numero.read_only = 0;
-			fm.dep_cuenta.reqd = 1;
+		//	fm.dep_cuenta.reqd = 1;
 			fm.dep_numero.reqd = 1;
-
+			fm.banco.hidden  = 0;
 			fm.voucher.reqd = 0;
 			fm.voucher.read_only = 1;
 			fm.banco.reqd = 0;
@@ -142,7 +144,7 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.cheque_fecha.reqd = 0;
 			fm.banco.read_only = 1;
 			fm.cheque.read_only = 1;
-			fm.dep_cuenta.read_only = 1;
+		//	fm.dep_cuenta.read_only = 1;
 			fm.dep_numero.read_only = 1;
 			fm.cheque_fecha.read_only = 1;
 		}
@@ -150,7 +152,7 @@ frappe.ui.form.on('detalle_pagos', {
 
 		frm.refresh_fields();
 
-
+ 
 
 	}
 });

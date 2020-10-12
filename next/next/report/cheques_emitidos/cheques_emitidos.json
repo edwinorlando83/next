@@ -1,0 +1,25 @@
+{
+ "add_total_row": 1,
+ "creation": "2020-10-12 09:53:55.060537",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2020-10-12 10:05:03.300237",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Cheques Emitidos",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "select \r\nparent  as \"Registro de Pago:Link/Registro de Pagos:150\", \r\nbanco as \"Cuenta Bancaria:Link/Cuentas Bancarias:200\",  \r\ncheque   as \"#Cheque:Text:100\", \r\ncantidad as \"Cantidad:Currency:100\", \r\ncheque_fecha as \"Fecha:Date:100\",  \r\nbeneficiario as \"beneficiario :Text:180\", \r\ncheque_fecha_cobro as \"Fecha Cobro:Date:100\",   \r\nprotestado  as \"Protestado:Check:100\" \r\nfrom tabdetalle_pagos tp \r\nwhere tp.tipo='CHEQUE' AND parentfield ='detalle_pagos'\r\n",
+ "ref_doctype": "detalle_pagos",
+ "report_name": "Cheques Emitidos",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ]
+}
