@@ -8,3 +8,9 @@ from frappe.model.document import Document
 
 class Productos(Document):
 	pass
+
+@frappe.whitelist()     
+def movil_get_productos(  ):      
+    sql = """ select d.productos , d.precio , d.iva , d.subtotal , p.imagen from  nextdb.tablistaprecios_productos d inner join nextdb.`tabLista de Precios` l on ( d.parent  = l.name) inner join nextdb.tabProductos p on ( d.productos  = p.name  ) where preciomovil = 1"""     
+    return frappe.db.sql(sql)
+

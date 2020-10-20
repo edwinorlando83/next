@@ -26,4 +26,12 @@ def get_data():
 			"type": "module",
 			"label": "Administración de Agua"
 		} 
+		 ,
+        {
+			"module_name": "movil",
+			"color": "grey",
+			"icon": "octicon octicon-file-directory",
+			"type": "module",
+			"label": "Pedidos Móviles"
+		} 
 	]

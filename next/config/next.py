@@ -23,7 +23,7 @@ def get_data():
                 {
                     "type": "doctype",
                             "name": "Productos",
-                                    "label": "Productos y Servicos"
+                                    "label": "Productos y Servicios"
                 },
                 {
                     "type": "doctype",

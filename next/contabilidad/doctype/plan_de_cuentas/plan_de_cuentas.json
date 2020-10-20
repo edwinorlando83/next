@@ -1,4 +1,5 @@
 {
+ "allow_rename": 1,
  "autoname": "field:nombre",
  "creation": "2020-08-16 17:48:08.890810",
  "doctype": "DocType",
@@ -20,7 +21,7 @@
    "fieldname": "codigo",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Codigo Contable"
+   "label": "C\u00f3digo Contable"
   },
   {
    "fieldname": "nombre",
@@ -60,6 +61,7 @@
   {
    "fieldname": "parent_plan_de_cuentas",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Plan de Cuentas Padre",
    "options": "Plan de Cuentas"
   },
@@ -78,7 +80,7 @@
   }
  ],
  "is_tree": 1,
- "modified": "2020-10-03 21:20:39.314556",
+ "modified": "2020-10-18 11:35:39.390842",
  "modified_by": "Administrator",
  "module": "Contabilidad",
  "name": "Plan de Cuentas",
@@ -99,7 +101,7 @@
   }
  ],
  "quick_entry": 1,
- "sort_field": "modified",
+ "sort_field": "codigo",
  "sort_order": "DESC",
  "track_changes": 1
 }

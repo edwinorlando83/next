@@ -27,7 +27,8 @@
   "secmobil",
   "vermovil",
   "precioapp",
-  "texto"
+  "texto",
+  "esdestacado"
  ],
  "fields": [
   {
@@ -168,11 +169,17 @@
    "fieldname": "descripcion",
    "fieldtype": "Small Text",
    "label": "Descripci\u00f3n "
+  },
+  {
+   "default": "0",
+   "fieldname": "esdestacado",
+   "fieldtype": "Check",
+   "label": "Es un Producto Destacado"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
- "modified": "2020-09-15 04:39:04.716159",
+ "modified": "2020-10-12 18:11:20.426547",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Productos",
