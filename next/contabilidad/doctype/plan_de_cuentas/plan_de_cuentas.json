@@ -54,7 +54,6 @@
   {
    "fieldname": "old_parent",
    "fieldtype": "Link",
-   "hidden": 1,
    "label": "Old Parent",
    "options": "Plan de Cuentas"
   },
@@ -80,7 +79,7 @@
   }
  ],
  "is_tree": 1,
- "modified": "2020-10-18 11:35:39.390842",
+ "modified": "2020-10-21 10:13:23.900598",
  "modified_by": "Administrator",
  "module": "Contabilidad",
  "name": "Plan de Cuentas",
