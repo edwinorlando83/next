@@ -114,9 +114,9 @@ class FacturaenVentas(Document):
     def on_update(self):
 
         if doc.eslectronica == 1:
-            generarnumfac (doc)
+            generarnumfac (self)
         else:
-            generarnumfacNoElectronica(doc)
+            generarnumfacNoElectronica(self)
 
         if self.docstatus==1:
             ComprobarStock(self)           

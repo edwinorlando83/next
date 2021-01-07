@@ -5,4 +5,8 @@ frappe.ui.form.on('Plan de Cuentas', {
 	// refresh: function(frm) {
 
 	// }
+	setup: function(frm) {
+ 
+		frm.add_fetch('parent_plan_de_cuentas', 'root_type', 'root_type');
+	},
 });

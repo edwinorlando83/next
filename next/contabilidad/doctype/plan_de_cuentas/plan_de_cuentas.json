@@ -8,13 +8,14 @@
  "field_order": [
   "codigo",
   "nombre",
+  "parent_plan_de_cuentas",
+  "tipo",
+  "tiposaldo",
+  "column_break_3",
   "lft",
   "rgt",
   "is_group",
-  "old_parent",
-  "parent_plan_de_cuentas",
-  "tipo",
-  "tiposaldo"
+  "old_parent"
  ],
  "fields": [
   {
@@ -49,11 +50,13 @@
    "default": "0",
    "fieldname": "is_group",
    "fieldtype": "Check",
-   "label": "Es grupo"
+   "label": "Es grupo",
+   "read_only": 1
   },
   {
    "fieldname": "old_parent",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Old Parent",
    "options": "Plan de Cuentas"
   },
@@ -61,13 +64,14 @@
    "fieldname": "parent_plan_de_cuentas",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Plan de Cuentas Padre",
+   "label": "Suma A",
    "options": "Plan de Cuentas"
   },
   {
    "fieldname": "tipo",
    "fieldtype": "Select",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Clases",
    "options": "ACTIVO\nPASIVO\nPATRIMONIO\nINGRESOS\nGASTOS\nCOSTO DE VENTAS\nCOSTOS DE PRODUCCI\u00d3N O DE OPERACI\u00d3N"
   },
@@ -76,10 +80,14 @@
    "fieldtype": "Select",
    "label": "Tipo de Saldo",
    "options": "DEUDOR\nACREEDOR"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
   }
  ],
  "is_tree": 1,
- "modified": "2020-10-21 10:13:23.900598",
+ "modified": "2021-01-01 18:21:27.791235",
  "modified_by": "Administrator",
  "module": "Contabilidad",
  "name": "Plan de Cuentas",
@@ -100,7 +108,8 @@
   }
  ],
  "quick_entry": 1,
+ "search_fields": "codigo",
  "sort_field": "codigo",
- "sort_order": "DESC",
+ "sort_order": "ASC",
  "track_changes": 1
 }
