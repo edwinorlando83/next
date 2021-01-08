@@ -328,7 +328,7 @@ def ComprobarStock(doc):
 	FROM  tabdetalles_facventas d
     inner join  tabProductos p on ( d.producto = p.name) 
     inner join tabproducto_almacen prodal  on ( prodal.parent = p.name and    prodal.almacen  = %s )    
-     where prodal.cantidad  >  p.cantidad and p.esservicio = 0
+     where prodal.cantidad  <  d.cantidad and p.esservicio = 0
      and  d.parent  =  ( select name from `tabFactura en Ventas`  where clavedeacceso =%s) """,(doc.estab,doc.clavedeacceso))
     
     if len(productos) > 0:
