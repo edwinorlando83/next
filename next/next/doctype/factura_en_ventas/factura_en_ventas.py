@@ -111,15 +111,19 @@ class FacturaenVentas(Document):
             datosCliente =  frappe.db.sql(""" SELECT correo,telefono FROM  tabClientes where nombres=%s""",nombre)[0]
         return datosCliente
 
-    def on_update(self):
-
+    def validate(self):
         if self.eslectronica == 1:
             generarnumfac (self)
         else:
             generarnumfacNoElectronica(self)
 
-        if self.docstatus==1:
-            ComprobarStock(self)           
+      
+                  
+ 
+
+    def on_update(self):
+        ComprobarStock(self) 
+        if self.docstatus==1:                      
             updateStock(self)
             RegistarSalidaProductos(self)
             if self.eslectronica == 1:
@@ -214,6 +218,10 @@ def generarnumfac(doc):
         if not obj_ruc:
             frappe.throw("EL ruc no se ha establecido en el Emisor")
         sri_ruc = obj_ruc[0][0]
+
+        if len(sri_ruc ) < 13 :
+            frappe.throw("EL ruc del Emisor no tiene 13 dígitos ")
+
 
         obj_estab = frappe.db.sql("""SELECT establecimiento FROM  tabAlmacenes where name = %s """,doc.estab)
 
@@ -320,9 +328,10 @@ def ComprobarStock(doc):
 	FROM  tabdetalles_facventas d
     inner join  tabProductos p on ( d.producto = p.name) 
     inner join tabproducto_almacen prodal  on ( prodal.parent = p.name and    prodal.almacen  = %s )    
-     where prodal.cantidad  >  p.cantidad
+     where prodal.cantidad  >  p.cantidad and p.esservicio = 0
      and  d.parent  =  ( select name from `tabFactura en Ventas`  where clavedeacceso =%s) """,(doc.estab,doc.clavedeacceso))
-    if len(productos) < 0:
+    
+    if len(productos) > 0:
         msg = "No existe stock disponible de: \n"
         for p in productos:
             msg =  msg + p[0] + "   Solicitado: " + str(p[1]) + "   Actual: " + str(p[2])
