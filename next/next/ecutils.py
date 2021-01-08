@@ -441,7 +441,7 @@ def genenarXmlNC(clave_acceso,docnc):
 def getRazonSocial(ruc):
     obj_rz = frappe.db.sql("""SELECT rzon_social FROM   tabEmisor""" )
     if not obj_rz:
-        frappe.throw("No se ha establecido la Razon Social")
+        frappe.throw("No se ha establecido la Razon Social ")
     sri_rz = obj_rz[0][0]
     return sri_rz
 

@@ -10,6 +10,7 @@ class FacturaComprasGastos(Document):
 	pass
 @frappe.whitelist()     
 def get_cargos( incargo):
-        cargos = frappe.db.sql(""" SELECT  tarifa,c.nombre,c.name FROM  tabCargos c inner join  `tabImpuestos Venta` i on ( c.impuesto = i.name ) where activo=1  and c.name =%s""",incargo)
-        arr = [cargos[0][0],cargos[0][1]]
-        return arr
+        if incargo :
+                cargos = frappe.db.sql(""" SELECT  tarifa,c.nombre,c.name FROM  tabCargos c inner join  `tabImpuestos Venta` i on ( c.impuesto = i.name ) where activo=1  and c.name =%s""",incargo)
+                arr = [cargos[0][0],cargos[0][1]]
+                return arr

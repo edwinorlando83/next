@@ -220,7 +220,7 @@ def generarnumfac(doc):
         sri_ruc = obj_ruc[0][0]
 
         if len(sri_ruc ) < 13 :
-            frappe.throw("EL ruc del Emisor no tiene 13 dígitos ")
+            frappe.throw("El ruc para la firma electrónica no tiene 13 dígitos, Por favor diríjase al módulo de facturación,en la sección SRI y emisor para configurarlo correctamente")
 
 
         obj_estab = frappe.db.sql("""SELECT establecimiento FROM  tabAlmacenes where name = %s """,doc.estab)

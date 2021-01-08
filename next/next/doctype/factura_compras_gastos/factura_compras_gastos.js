@@ -45,9 +45,8 @@ function calculaPrecioTotalxLinea(doc, cdt, cdn) {
   var descuento = doc.descuento;
   var tarifa_iva = doc.tarifa_iva;
  
- console.log('tarifa_iva');
- console.log(tarifa_iva);
   var iva_valor = ((preciounitario - descuento) * cantidad * tarifa_iva) / 100;
+  iva_valor =  roundNumber(iva_valor,2);
   var preciototalsinimpuesto = (preciounitario - descuento) * cantidad;
   var totallinea = preciototalsinimpuesto + iva_valor;
 
@@ -69,18 +68,21 @@ function calculaPrecioTotalxLinea(doc, cdt, cdn) {
     totalSinImpuestos += row.preciototalsinimpuesto;
     ImporteTotal += row.totallinea;
     iva_total += iva_valor;
+
+
+
   });
 
   frmCompras.doc.totaldescuento = totalDescuentos;
   frmCompras.doc.totalsinimpuestos = totalSinImpuestos;
   frmCompras.doc.iva_total = iva_total;
-  frmCompras.doc.importetotal = ImporteTotal;
-  frmCompras.doc.saldo = ImporteTotal;
+  frmCompras.doc.importetotal =  ImporteTotal ;
+  frmCompras.doc.saldo =    ImporteTotal ;
   frmCompras.refresh_fields();
 }
 
 function getPrecioEiva(frm, inproducto, cdt, cdn) {
-   
+ if( inproducto !== undefined) { 
   frappe.call({
     method:
       "next.next.doctype.factura_compras_gastos.factura_compras_gastos.get_cargos",
@@ -93,6 +95,7 @@ function getPrecioEiva(frm, inproducto, cdt, cdn) {
       frappe.model.set_value(cdt, cdn, "tarifa_iva", r.message[0]);
     }
   });
+}
 }
 function validadNumerofactura(num_fac){
 	var res = validarNumeroFactura(num_fac);
