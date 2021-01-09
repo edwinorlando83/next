@@ -39,7 +39,7 @@ def registarPago(doc):
         rc = frappe.new_doc("Registro de Pagos")
         rc.fecha = datetime.datetime.now()
         rc.descripcion ="Pago en EFECTIVO de la factura: " + doc.num_fac
-        rc.clientes = doc.cliente
+        rc.proveedores = doc.proveedor
         rc.docstatus = 1
         rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad":doc.importetotal  })
         rc.append("detallepago_fac_compras", {"factura":doc.name ,"totalfactura":doc.importetotal , "cantidad":doc.importetotal })

@@ -1,7 +1,6 @@
 {
  "creation": "2019-04-25 19:53:47.374497",
  "doctype": "DocType",
- "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "tipo",
@@ -10,11 +9,13 @@
   "cheque",
   "dep_cuenta",
   "dep_numero",
+  "fecha_deposito",
   "ret_numero",
   "ret_iva",
   "ret_renta",
   "col1",
   "cantidad",
+  "banco_deposito",
   "cheque_fecha",
   "tarjeta",
   "beneficiario",
@@ -55,7 +56,7 @@
    "default": " ",
    "fieldname": "dep_numero",
    "fieldtype": "Data",
-   "label": "# Deposito",
+   "label": "# Deposito/ Transacci\u00f3n",
    "read_only": 1
   },
   {
@@ -135,11 +136,25 @@
    "default": "0",
    "fieldname": "protestado",
    "fieldtype": "Check",
+   "hidden": 1,
    "label": "Protestado"
+  },
+  {
+   "depends_on": "eval:doc.tipo == 'DEPOSITO BANCARIO' || doc.tipo == 'TRANSFERENCIA BANCARIA'",
+   "fieldname": "banco_deposito",
+   "fieldtype": "Link",
+   "label": "Banco",
+   "options": "BANCOS"
+  },
+  {
+   "depends_on": "eval:doc.tipo == 'DEPOSITO BANCARIO' || doc.tipo == 'TRANSFERENCIA BANCARIA'",
+   "fieldname": "fecha_deposito",
+   "fieldtype": "Date",
+   "label": "Fecha  "
   }
  ],
  "istable": 1,
- "modified": "2020-10-11 18:23:31.956279",
+ "modified": "2021-01-08 16:58:49.785060",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "detalle_pagos",
