@@ -5,6 +5,8 @@ frappe.ui.form.on('Registro de Consumo de Agua', {
 	// refresh: function(frm) {
 
 	// }
-
+	  lectura(frm) {
+ 
+	  }
  
 });

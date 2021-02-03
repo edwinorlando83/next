@@ -5,6 +5,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "activo",
   "activafacelc",
   "ruc",
   "rzon_social",
@@ -37,6 +38,7 @@
    "default": "0",
    "fieldname": "activafacelc",
    "fieldtype": "Check",
+   "hidden": 1,
    "label": "ACTIVAR FAC ELEC"
   },
   {
@@ -174,10 +176,16 @@
    "fieldname": "mail_asunto",
    "fieldtype": "Data",
    "label": "Asunto"
+  },
+  {
+   "default": "0",
+   "fieldname": "activo",
+   "fieldtype": "Check",
+   "label": "Activo"
   }
  ],
  "image_field": "logo",
- "modified": "2020-09-08 14:01:51.506328",
+ "modified": "2021-02-03 16:49:53.082476",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",

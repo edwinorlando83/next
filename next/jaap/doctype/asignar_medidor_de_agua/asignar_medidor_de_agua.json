@@ -11,7 +11,8 @@
   "cuenta",
   "usuario",
   "zona",
-  "tarifa"
+  "tarifa",
+  "activo"
  ],
  "fields": [
   {
@@ -57,9 +58,15 @@
    "label": "Tipo de Tarifa",
    "options": "RESIDENCIAL\nCOMERCIAL\nINDUSTRIAL",
    "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "activo",
+   "fieldtype": "Check",
+   "label": "Activo"
   }
  ],
- "modified": "2020-09-13 16:19:09.812294",
+ "modified": "2021-01-29 06:53:11.082153",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Asignar Medidor de Agua",

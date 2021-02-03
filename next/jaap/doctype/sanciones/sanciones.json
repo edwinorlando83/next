@@ -11,6 +11,7 @@
   "usuario",
   "multa",
   "valor",
+  "medidor",
   "observacion",
   "facturado",
   "amended_from"
@@ -31,7 +32,6 @@
    "reqd": 1
   },
   {
-   "fetch_from": "multa.precio",
    "fieldname": "valor",
    "fieldtype": "Currency",
    "in_list_view": 1,
@@ -40,7 +40,7 @@
   },
   {
    "fieldname": "observacion",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "label": "Observaci\u00f3n "
   },
   {
@@ -66,6 +66,13 @@
    "read_only": 1
   },
   {
+   "fieldname": "medidor",
+   "fieldtype": "Link",
+   "label": "Medidor",
+   "options": "Medidor",
+   "read_only": 1
+  },
+  {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
@@ -76,7 +83,7 @@
   }
  ],
  "is_submittable": 1,
- "modified": "2020-09-17 10:46:25.498201",
+ "modified": "2021-01-28 20:38:48.970804",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Sanciones",

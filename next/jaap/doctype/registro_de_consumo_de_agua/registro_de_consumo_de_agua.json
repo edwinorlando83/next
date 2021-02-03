@@ -9,13 +9,20 @@
   "anio",
   "medidor",
   "lectura",
+  "consumo",
   "zona",
   "column_break_5",
   "mes",
   "fecha",
   "lectura_a",
   "usuario",
-  "amended_from"
+  "amended_from",
+  "sec_val",
+  "valorconsumo",
+  "mantenimiento",
+  "multas",
+  "detallemultas",
+  "tarifa"
  ],
  "fields": [
   {
@@ -44,8 +51,10 @@
   {
    "fetch_from": "medidor.zona",
    "fieldname": "zona",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Zona",
+   "options": "Zonas",
    "read_only": 1
   },
   {
@@ -89,10 +98,55 @@
    "options": "Registro de Consumo de Agua",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "consumo",
+   "fieldtype": "Int",
+   "label": "Consumo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_val",
+   "fieldtype": "Section Break",
+   "label": "VALORES A PAGAR"
+  },
+  {
+   "default": "0",
+   "fieldname": "valorconsumo",
+   "fieldtype": "Currency",
+   "label": "Consumo",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "mantenimiento",
+   "fieldtype": "Currency",
+   "label": "Mantenimiento",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "multas",
+   "fieldtype": "Currency",
+   "label": "Multas / Sanciones",
+   "read_only": 1
+  },
+  {
+   "fieldname": "detallemultas",
+   "fieldtype": "Data",
+   "label": "Detalle multas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tarifa",
+   "fieldtype": "Data",
+   "label": "Tarifa seg\u00fan consumo",
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2021-01-03 17:49:52.547255",
+ "modified": "2021-01-30 06:31:00.028145",
  "modified_by": "Administrator",
  "module": "jaap",
  "name": "Registro de Consumo de Agua",
