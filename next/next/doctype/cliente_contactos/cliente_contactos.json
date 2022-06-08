@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "creation": "2020-01-05 04:08:21.002966",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -13,17 +14,23 @@
   {
    "fieldname": "nombre",
    "fieldtype": "Data",
-   "label": "Nombre"
+   "in_list_view": 1,
+   "label": "Nombre",
+   "reqd": 1
   },
   {
    "fieldname": "telefono",
    "fieldtype": "Data",
-   "label": "Tel\u00e9fono"
+   "in_list_view": 1,
+   "label": "Tel\u00e9fono",
+   "reqd": 1
   },
   {
    "fieldname": "direccion",
    "fieldtype": "Small Text",
-   "label": "Direcci\u00f3n "
+   "in_list_view": 1,
+   "label": "Direcci\u00f3n ",
+   "reqd": 1
   },
   {
    "fieldname": "observacion",
@@ -32,7 +39,8 @@
   }
  ],
  "istable": 1,
- "modified": "2020-01-05 04:08:21.002966",
+ "links": [],
+ "modified": "2022-06-08 13:00:22.760064",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "cliente_contactos",

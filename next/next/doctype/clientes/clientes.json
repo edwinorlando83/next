@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "allow_rename": 1,
  "autoname": "field:nombres",
  "creation": "2019-04-19 12:02:19.639173",
@@ -9,6 +10,8 @@
   "tipo_identificacion",
   "ruc",
   "nombres",
+  "nombre_comercial",
+  "column_break_5",
   "correo",
   "telefono",
   "telefonoc",
@@ -29,7 +32,7 @@
    "fieldname": "tipo_identificacion",
    "fieldtype": "Select",
    "label": "Tipo de identificaci\u00f3n",
-   "options": "RUC-04\nCEDULA-05\nPASAPORTE-06\nVENTA A CONSUMIDOR FINAL*-07\nIDENTIFICACION DELEXTERIOR*-08\nPLACA-09",
+   "options": "CEDULA-05\nRUC-04\nPASAPORTE-06\nVENTA A CONSUMIDOR FINAL*-07\nIDENTIFICACION DELEXTERIOR*-08\nPLACA-09",
    "reqd": 1
   },
   {
@@ -134,10 +137,21 @@
    "fieldtype": "Link",
    "label": "Cuenta Contable",
    "options": "Plan de Cuentas"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.tipo_identificacion=='RUC-04'",
+   "fieldname": "nombre_comercial",
+   "fieldtype": "Data",
+   "label": "Nombre Comercial"
   }
  ],
  "image_field": "foto",
- "modified": "2020-08-18 06:28:57.783189",
+ "links": [],
+ "modified": "2022-06-08 12:59:05.603246",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Clientes",

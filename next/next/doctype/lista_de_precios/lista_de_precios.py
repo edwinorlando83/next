@@ -8,6 +8,7 @@ from frappe.model.document import Document
 
 class ListadePrecios(Document):
 
-	    def getIvaPorcentaje(self, inproducto):
-        	obj_tarifa = frappe.db.sql(""" SELECT tarifa FROM  `tabImpuestos Venta` where nombre = (SELECT impuesto FROM  tabProductos where name =%s) """,inproducto)
-        	return obj_tarifa[0][0]
+		@frappe.whitelist()
+		def getIvaPorcentaje(self, inproducto):
+			obj_tarifa = frappe.db.sql(""" SELECT tarifa FROM  `tabImpuestos Venta` where nombre = (SELECT impuesto FROM  tabProductos where name =%s) """,inproducto)
+			return obj_tarifa[0][0]

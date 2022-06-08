@@ -1,0 +1,82 @@
+{
+ "category": "Modules",
+ "charts": [],
+ "creation": "2022-06-08 13:03:58.103620",
+ "developer_mode_only": 0,
+ "disable_user_customization": 0,
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "extends_another_page": 0,
+ "hide_custom": 0,
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "label": "Ventas",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de Clientes",
+   "link_to": "Clientes",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de Facturas",
+   "link_to": "Factura en Ventas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cobros",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Registro de Cobros",
+   "link_to": "Registro de Cobros",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Solicitudes de Cr\u00e9dito",
+   "link_to": "Solicitud",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2022-06-08 15:12:45.157688",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Ventas",
+ "owner": "Administrator",
+ "pin_to_bottom": 0,
+ "pin_to_top": 0,
+ "shortcuts": [
+  {
+   "doc_view": "New",
+   "label": "Clientes",
+   "link_to": "Clientes",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "New",
+   "label": "Facturas de Ventas",
+   "link_to": "Factura en Ventas",
+   "type": "DocType"
+  }
+ ]
+}

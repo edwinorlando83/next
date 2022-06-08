@@ -9,6 +9,8 @@ import next.next.ecutils as ec
 import random
 import datetime
 class FacturaenVentas(Document):
+    
+    @frappe.whitelist()
     def getPrecio(self, inproducto):
         precio = 0.0
         obj_precio_lista = frappe.db.sql(""" SELECT precio  FROM tablistaprecios_productos where productos=%s and parent ='Precios 1' """,inproducto)
@@ -20,6 +22,8 @@ class FacturaenVentas(Document):
                 precio = obj_precio_producto[0][0]
 
         return precio
+    
+    @frappe.whitelist()
     def getIvaTarifa(self, inproducto):
         if inproducto:
          getIvaTarifa(inproducto)
@@ -99,13 +103,16 @@ class FacturaenVentas(Document):
         return notac.name
           
 
+    @frappe.whitelist()
     def getPrecioEiva(self, inproducto,listaPrecio):
         if inproducto and listaPrecio :
          return getPrecioEiva( inproducto,listaPrecio)
-
+    
+    @frappe.whitelist()
     def getPuntoEmision(self,almacen):
         return getPuntoEmision(almacen)
 
+    @frappe.whitelist()
     def getDatosCliente(self,nombre):        
         if self and nombre:
             datosCliente =  frappe.db.sql(""" SELECT correo,telefono FROM  tabClientes where nombres=%s""",nombre)[0]
