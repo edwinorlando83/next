@@ -116,7 +116,7 @@ class FacturaenVentas(Document):
     def getDatosCliente(self,nombre):        
         if self and nombre:
             datosCliente =  frappe.db.sql(""" SELECT correo,telefono FROM  tabClientes where nombres=%s""",nombre)[0]
-        return datosCliente
+            return datosCliente
 
     def validate(self):
         if self.eslectronica == 1:

@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "allow_rename": 1,
  "autoname": "field:nombre",
  "creation": "2019-04-19 12:26:29.014537",
@@ -46,6 +47,7 @@
   {
    "fieldname": "sec001",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "Solo pueden acceder a este almac\u00e9n los usuarios"
   },
   {
@@ -55,7 +57,8 @@
    "options": "user_almacen"
   }
  ],
- "modified": "2020-10-12 15:14:52.107601",
+ "links": [],
+ "modified": "2022-06-08 16:13:37.727375",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Almacenes",
