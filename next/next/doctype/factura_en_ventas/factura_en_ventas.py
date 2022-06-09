@@ -334,11 +334,15 @@ def ComprobarStock(doc):
     msg=""
     for pro in doc.detalles_facventas:
         prodc = frappe.get_doc("Productos", pro.producto)
+        existe = False
         for pa in prodc.producto_almacen:
             if pa.almacen == doc.estab:
+                existe = True
                 if pa.cantidad < pro.cantidad:
                     msg = "El stock del producto: " + pro.producto + " es insuficiente, " + "Existen: " + str(pa.cantidad) + " Solicitados: " + str(pro.cantidad)
                     frappe.throw(msg)
+        if not existe:
+            frappe.throw("El producto: " + pro.producto + " no tiene un stock en el almacen: " + doc.estab)
 
     
 
