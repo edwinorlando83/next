@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "allow_rename": 1,
  "autoname": "field:ruc",
  "creation": "2019-04-19 11:25:06.765612",
@@ -19,17 +20,10 @@
   "logo",
   "tipo_ambiente",
   "tipo_emision",
-  "sec00102",
-  "mail_server",
-  "mail_userid",
-  "mail_asunto",
-  "mail_authmethod",
+  "sec003",
   "col10001",
-  "mail_port",
-  "mail_password",
   "rutaxml",
   "rutafiles",
-  "sec003",
   "inifac",
   "inincr"
  ],
@@ -107,40 +101,8 @@
    "options": "1"
   },
   {
-   "collapsible": 1,
-   "fieldname": "sec00102",
-   "fieldtype": "Section Break",
-   "label": "DATOS PARA ENVI\u00d3 DE CORREO ELECTRONICO"
-  },
-  {
-   "fieldname": "mail_server",
-   "fieldtype": "Data",
-   "label": "Servidor "
-  },
-  {
-   "fieldname": "mail_userid",
-   "fieldtype": "Data",
-   "label": "Usuario"
-  },
-  {
-   "fieldname": "mail_authmethod",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Tipo Autentificacion"
-  },
-  {
    "fieldname": "col10001",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "mail_port",
-   "fieldtype": "Data",
-   "label": "Puerto"
-  },
-  {
-   "fieldname": "mail_password",
-   "fieldtype": "Data",
-   "label": "Password"
   },
   {
    "fieldname": "rutaxml",
@@ -173,11 +135,6 @@
    "label": "Secuencia Inicial NOTAS DE CR\u00c9DITO"
   },
   {
-   "fieldname": "mail_asunto",
-   "fieldtype": "Data",
-   "label": "Asunto"
-  },
-  {
    "default": "0",
    "fieldname": "activo",
    "fieldtype": "Check",
@@ -185,7 +142,8 @@
   }
  ],
  "image_field": "logo",
- "modified": "2021-02-03 16:49:53.082476",
+ "links": [],
+ "modified": "2022-06-09 05:51:04.319639",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",

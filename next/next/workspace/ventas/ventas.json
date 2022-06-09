@@ -34,6 +34,15 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Solicitudes de Cr\u00e9dito",
+   "link_to": "Solicitud",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Cobros",
    "link_type": "DocType",
    "onboard": 0,
@@ -47,18 +56,9 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Solicitudes de Cr\u00e9dito",
-   "link_to": "Solicitud",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
   }
  ],
- "modified": "2022-06-08 15:12:45.157688",
+ "modified": "2022-06-09 06:18:05.831232",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Ventas",

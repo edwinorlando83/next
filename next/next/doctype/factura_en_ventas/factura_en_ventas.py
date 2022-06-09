@@ -167,13 +167,13 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
         cond = " and p.nombre   LIKE '%{0}%'".format(txt) 
         
            
-    sql = """ 	select  nombre, codigo 
+    sql = """ 	select  nombre, codigo , p.impuesto ,pa.cantidad 
             from tabProductos p 
             inner join tabproducto_almacen pa on  ( p.name = pa.parent  )
             inner join tablistaprecios_productos lp on ( lp.productos = p.name  )
            where lp.parent = '{0}'   and  pa.almacen = '{1}'   {2}        
 			union all         
-          select p.nombre, p.codigo  
+          select p.nombre, p.codigo  , p.impuesto , 0
             from tabProductos p        
             inner join tablistaprecios_productos lp on ( lp.productos = p.name  )
             inner join `tabLista de Precios` pre on ( pre.name = lp.parent  )
@@ -341,7 +341,7 @@ def ComprobarStock(doc):
                 if pa.cantidad < pro.cantidad:
                     msg = "El stock del producto: " + pro.producto + " es insuficiente, " + "Existen: " + str(pa.cantidad) + " Solicitados: " + str(pro.cantidad)
                     frappe.throw(msg)
-        if not existe:
+        if not existe and pro.esservicio == 0:
             frappe.throw("El producto: " + pro.producto + " no tiene un stock en el almacen: " + doc.estab)
 
     

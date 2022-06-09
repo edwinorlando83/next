@@ -6,7 +6,7 @@ frappe.ui.form.on("Factura de Compras", {
     frmCompras = frm;
   },
   num_fac: function(frm) {
-    validadNumerofactura(frm.doc.num_fac);
+   // validadNumerofactura(frm.doc.num_fac);
   },
   validate: function(frm) {
     validadNumerofactura(frm.doc.num_fac);

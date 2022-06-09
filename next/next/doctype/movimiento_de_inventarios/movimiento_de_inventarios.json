@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "autoname": "naming_series:",
  "creation": "2020-04-26 14:46:23.099997",
  "doctype": "DocType",
@@ -16,12 +17,13 @@
  "fields": [
   {
    "fieldname": "naming_series",
-   "fieldtype": "Data",
+   "fieldtype": "Code",
    "label": "C\u00f3digo",
    "options": "MOVIN-",
    "read_only": 1
   },
   {
+   "default": "Today",
    "fieldname": "fecha",
    "fieldtype": "Date",
    "in_list_view": 1,
@@ -59,7 +61,8 @@
    "fieldtype": "Section Break"
   }
  ],
- "modified": "2020-09-10 06:38:14.906761",
+ "links": [],
+ "modified": "2022-06-09 06:15:09.047628",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Movimiento de Inventarios",

@@ -184,7 +184,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-08 21:07:53.466511",
+ "modified": "2022-06-09 05:15:00.097258",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Productos",
@@ -224,7 +224,7 @@
    "write": 1
   }
  ],
- "search_fields": "codigo",
+ "search_fields": "codigo,impuesto,unidad",
  "sort_field": "modified",
  "sort_order": "ASC",
  "track_changes": 1
