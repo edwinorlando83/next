@@ -6,8 +6,7 @@ frappe.ui.form.on("Factura en Ventas", {
  
   onload: function(frm) {
     frm.set_query("producto", "detalles_facventas", function(doc, cdt, cdn) {
-      //const row = locals[cdt][cdn];
-      return {
+       return {
         query:
           "next.next.doctype.factura_en_ventas.factura_en_ventas.get_productos",
         filters: {
@@ -184,7 +183,7 @@ function getPrecioEiva(frm, doc, cdt, cdn) {
         frappe.model.set_value(cdt, cdn, "tarifa_iva", r.message[1]);
         frappe.model.set_value(cdt, cdn, "preciounitario", r.message[0]);
         frappe.model.set_value(cdt, cdn, "esservicio", r.message[2]);
-        
+        calculaPrecioTotalxLinea(doc, cdt, cdn);
       }
     });
   }
@@ -237,8 +236,7 @@ function getPuntosEmision(frm) {
     doc: frm.doc,
     method: "getPuntoEmision",
     args: { almacen: frm.get_field("estab").value },
-    callback: r => {
-      console.log(r.message);
+    callback: r => {      
       frm.doc.ptoemi = r.message;
       frm.refresh_fields();
     }
@@ -252,19 +250,8 @@ function getDatosCliente(frm) {
       method: "getDatosCliente",
       args: { nombre: frm.get_field("cliente").value },
       callback: r => {
-        var info_row = frm.fields_dict.infoadicional.grid.add_new_row();
-        frappe.model.set_value(
-          info_row.doctype,
-          info_row.name,
-          "nombre",
-          "Correo"
-        );
-        frappe.model.set_value(
-          info_row.doctype,
-          info_row.name,
-          "valor",
-          r.message[0]
-        );
+        frm.clear_table("infoadicional");
+        frm.add_child('infoadicional', { nombre: 'Correo', valor: r.message[0]  }); 
       }
     });
 }

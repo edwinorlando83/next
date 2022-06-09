@@ -119,6 +119,7 @@ class FacturaenVentas(Document):
             return datosCliente
 
     def validate(self):
+        ComprobarStock(self)
         if self.eslectronica == 1:
             generarnumfac (self)
         else:
@@ -129,7 +130,7 @@ class FacturaenVentas(Document):
  
 
     def on_update(self):
-        ComprobarStock(self) 
+        
         if self.docstatus==1:                      
             updateStock(self)
             RegistarSalidaProductos(self)
@@ -331,21 +332,15 @@ def RegistarSalidaProductos(doc):
 
 def ComprobarStock(doc):
     msg=""
-    productos = frappe.db.sql(""" SELECT d.producto,d.cantidad as CantidadSolicitada, prodal.cantidad
-	FROM  tabdetalles_facventas d
-    inner join  tabProductos p on ( d.producto = p.name) 
-    inner join tabproducto_almacen prodal  on ( prodal.parent = p.name and    prodal.almacen  = %s )    
-     where prodal.cantidad  <  d.cantidad and p.esservicio = 0
-     and  d.parent  =  ( select name from `tabFactura en Ventas`  where clavedeacceso =%s) """,(doc.estab,doc.clavedeacceso))
+    for pro in doc.detalles_facventas:
+        prodc = frappe.get_doc("Productos", pro.producto)
+        for pa in prodc.producto_almacen:
+            if pa.almacen == doc.estab:
+                if pa.cantidad < pro.cantidad:
+                    msg = "El stock del producto: " + pro.producto + " es insuficiente, " + "Existen: " + str(pa.cantidad) + " Solicitados: " + str(pro.cantidad)
+                    frappe.throw(msg)
+
     
-    if len(productos) > 0:
-        msg = "No existe stock disponible de: \n"
-        for p in productos:
-            msg =  msg + p[0] + "   Solicitado: " + str(p[1]) + "   Actual: " + str(p[2])
-
-        frappe.throw(msg)
-
-    return msg
 
 def updateStock(doc):
     if doc.bajarstock == 1:
