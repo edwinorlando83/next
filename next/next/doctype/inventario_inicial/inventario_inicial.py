@@ -8,21 +8,21 @@ from frappe.model.document import Document
 import datetime
 class InventarioInicial(Document):
 
-    def after_insert(self):
-        obj_tarifa = frappe.db.sql(""" SELECT  sum( precio_valorado * cantidad) FROM  tabii_producto where parent =%s """,
-            self.name)
-        self.costototal= obj_tarifa[0][0]
-        self.save()
+    def validate(self):
+        sumtotal = 0
+        for pro in self.ii_producto:
+            sumtotal += pro.precio_valorado * pro.cantidad
+        self.costototal= sumtotal
 
     def on_update (doc):
+ 
         if doc.docstatus == 1:
             #sqlup="update tabProductos p inner join  tabii_producto t on (  t.parent = '"+self.name+"' and t.producto = p.name )  set p.cantidad = p.cantidad +  t.cantidad"
             #frappe.db.sql(sqlup)
             for pro in doc.ii_producto:                                
                 producto = frappe.get_doc("Productos", pro.producto) 
                 contar = 0
-                for proalmacen in producto.producto_almacen:
-                     
+                for proalmacen in producto.producto_almacen:                     
                     if proalmacen.almacen == doc.almacen:
                         contar = contar +1 
                         proalmacenExiste = frappe.get_doc("producto_almacen",proalmacen.name )

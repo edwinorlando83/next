@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "allow_rename": 1,
  "autoname": "field:nombre",
  "creation": "2019-04-19 11:41:34.313202",
@@ -10,6 +11,7 @@
   "codigo",
   "nombre",
   "impuesto",
+  "deshabilitado",
   "salto1",
   "grupo_productos",
   "codigoaux",
@@ -23,7 +25,6 @@
   "sec002",
   "producto_almacen",
   "cantidad",
-  "activo",
   "secmobil",
   "vermovil",
   "precioapp",
@@ -77,7 +78,8 @@
    "fieldname": "unidad",
    "fieldtype": "Link",
    "label": "Unidad de Medida",
-   "options": "Unidad de Medida"
+   "options": "Unidad de Medida",
+   "reqd": 1
   },
   {
    "fieldname": "sec001",
@@ -123,12 +125,6 @@
    "read_only": 1
   },
   {
-   "default": "1",
-   "fieldname": "activo",
-   "fieldtype": "Check",
-   "label": "Activo"
-  },
-  {
    "fieldname": "grupo_productos",
    "fieldtype": "Link",
    "label": "Grupo de Productos",
@@ -138,12 +134,14 @@
    "collapsible": 1,
    "fieldname": "secmobil",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "Mostrar en la aplicaci\u00f3n m\u00f3vil "
   },
   {
    "default": "0",
    "fieldname": "vermovil",
    "fieldtype": "Check",
+   "hidden": 1,
    "label": "Mostrar en la aplicaci\u00f3n m\u00f3vil "
   },
   {
@@ -175,11 +173,18 @@
    "fieldname": "esdestacado",
    "fieldtype": "Check",
    "label": "Es un Producto Destacado"
+  },
+  {
+   "default": "0",
+   "fieldname": "deshabilitado",
+   "fieldtype": "Check",
+   "label": "Deshabilitado"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
- "modified": "2020-10-12 18:11:20.426547",
+ "links": [],
+ "modified": "2022-06-08 21:07:53.466511",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Productos",

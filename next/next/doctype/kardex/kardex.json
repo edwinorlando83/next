@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "allow_copy": 1,
  "autoname": "naming_series:",
  "creation": "2019-05-02 11:47:33.400124",
@@ -9,8 +10,9 @@
   "almacen",
   "productos",
   "detalle",
-  "valoru",
+  "column_break_5",
   "cantidad",
+  "valoru",
   "total",
   "factura_venta",
   "naming_series",
@@ -77,10 +79,10 @@
   },
   {
    "fieldname": "naming_series",
-   "fieldtype": "Data",
+   "fieldtype": "Code",
    "hidden": 1,
    "label": "naming_series",
-   "options": "K-"
+   "options": "KARDEX-"
   },
   {
    "fieldname": "inventarioinicial",
@@ -102,10 +104,16 @@
    "fieldtype": "Link",
    "label": "factura Compra",
    "options": "Factura de Compras"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
   }
  ],
+ "in_create": 1,
  "is_submittable": 1,
- "modified": "2020-04-26 11:24:38.780584",
+ "links": [],
+ "modified": "2022-06-08 21:13:00.944505",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Kardex",
