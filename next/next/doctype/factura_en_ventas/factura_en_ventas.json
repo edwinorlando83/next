@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "allow_rename": 1,
  "autoname": "field:num_fac",
  "creation": "2019-04-19 22:15:47.823285",
@@ -268,6 +269,7 @@
    "read_only": 1
   },
   {
+   "depends_on": "eval:doc.eslectronica=='1'",
    "fieldname": "salto010",
    "fieldtype": "Section Break",
    "label": "SRI - Estado de Facturaci\u00f3n electr\u00f3nica  "
@@ -401,7 +403,7 @@
    "read_only": 1
   },
   {
-   "default": "1",
+   "default": "0",
    "fieldname": "eslectronica",
    "fieldtype": "Check",
    "label": "Es Electr\u00f3nica"
@@ -423,7 +425,8 @@
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
- "modified": "2020-09-17 07:14:39.484830",
+ "links": [],
+ "modified": "2022-06-08 21:43:39.739411",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Factura en Ventas",
