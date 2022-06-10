@@ -1,4 +1,5 @@
 {
+ "actions": [],
  "allow_rename": 1,
  "autoname": "field:nombre",
  "creation": "2019-12-28 10:25:16.932644",
@@ -7,12 +8,12 @@
  "field_order": [
   "imagen",
   "codigo",
-  "codigoaux",
   "nombre",
   "impuesto",
   "activo",
   "sec001",
-  "ncdescuento"
+  "ncdescuento",
+  "codigoaux"
  ],
  "fields": [
   {
@@ -24,10 +25,11 @@
   },
   {
    "fieldname": "codigo",
-   "fieldtype": "Data",
+   "fieldtype": "Code",
    "in_list_view": 1,
    "label": "C\u00f3digo",
-   "reqd": 1
+   "options": "CARGO-",
+   "read_only": 1
   },
   {
    "fieldname": "codigoaux",
@@ -47,8 +49,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Tarifa del Impuesto ",
-   "options": "Impuestos Venta",
-   "reqd": 1
+   "options": "Impuestos Venta"
   },
   {
    "default": "1",
@@ -70,7 +71,8 @@
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
- "modified": "2020-04-04 18:24:12.937326",
+ "links": [],
+ "modified": "2022-06-09 21:15:18.168659",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Cargos",

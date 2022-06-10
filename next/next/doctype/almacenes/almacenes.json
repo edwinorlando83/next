@@ -7,11 +7,13 @@
  "engine": "InnoDB",
  "field_order": [
   "nombre",
-  "establecimiento",
   "direccion",
-  "puntoemision",
   "sec001",
-  "user_almacen"
+  "user_almacen",
+  "datos_sri_section",
+  "establecimiento",
+  "column_break_7",
+  "puntoemision"
  ],
  "fields": [
   {
@@ -23,6 +25,7 @@
    "unique": 1
   },
   {
+   "default": "001",
    "fieldname": "establecimiento",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -38,6 +41,7 @@
    "reqd": 1
   },
   {
+   "default": "001",
    "fieldname": "puntoemision",
    "fieldtype": "Data",
    "label": "Punto de Emisi\u00f3n (C\u00f3digo SRI)",
@@ -55,10 +59,20 @@
    "fieldtype": "Table",
    "label": "Usuarios",
    "options": "user_almacen"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "datos_sri_section",
+   "fieldtype": "Section Break",
+   "label": "DATOS SRI"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
   }
  ],
  "links": [],
- "modified": "2022-06-08 16:13:37.727375",
+ "modified": "2022-06-09 20:46:58.778233",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Almacenes",

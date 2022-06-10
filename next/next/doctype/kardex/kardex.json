@@ -18,7 +18,8 @@
   "naming_series",
   "inventarioinicial",
   "amended_from",
-  "factura_compra"
+  "factura_compra",
+  "solicitud"
  ],
  "fields": [
   {
@@ -108,12 +109,18 @@
   {
    "fieldname": "column_break_5",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "solicitud",
+   "fieldtype": "Link",
+   "label": "Solicitud",
+   "options": "Solicitud"
   }
  ],
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-08 21:13:00.944505",
+ "modified": "2022-06-10 05:48:23.358566",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Kardex",

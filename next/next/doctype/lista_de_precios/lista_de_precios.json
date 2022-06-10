@@ -1,4 +1,6 @@
 {
+ "actions": [],
+ "allow_rename": 1,
  "autoname": "field:nombre",
  "creation": "2019-04-25 17:08:06.039781",
  "doctype": "DocType",
@@ -63,7 +65,8 @@
    "label": "Lista de precio para la aplicaci\u00f3n m\u00f3vil"
   }
  ],
- "modified": "2020-04-23 06:18:19.659360",
+ "links": [],
+ "modified": "2022-06-09 21:31:00.904624",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Lista de Precios",

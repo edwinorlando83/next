@@ -1,7 +1,7 @@
 {
  "category": "Modules",
  "charts": [],
- "creation": "2022-06-08 13:03:58.103620",
+ "creation": "2022-06-09 20:58:18.495654",
  "developer_mode_only": 0,
  "disable_user_customization": 0,
  "docstatus": 0,
@@ -11,13 +11,13 @@
  "idx": 0,
  "is_default": 0,
  "is_standard": 1,
- "label": "Ventas",
+ "label": "INGRESOS",
  "links": [
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Lista de Clientes",
-   "link_to": "Clientes",
+   "label": "Lista de Proveedores",
+   "link_to": "Proveedores",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -25,8 +25,8 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Lista de Facturas",
-   "link_to": "Factura en Ventas",
+   "label": "Lista de Documentos de Ingreso",
+   "link_to": "Factura de Compras",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -34,8 +34,8 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Solicitudes de Cr\u00e9dito",
-   "link_to": "Solicitud",
+   "label": "Lista de Factura de gastos",
+   "link_to": "Factura Compras Gastos",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -43,7 +43,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Cobros",
+   "label": "Pagos",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -51,32 +51,33 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Registro de Cobros",
-   "link_to": "Registro de Cobros",
+   "label": "Pagos",
+   "link_to": "Registro de Pagos",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2022-06-09 06:18:05.831232",
+ "modified": "2022-06-09 20:58:18.495654",
  "modified_by": "Administrator",
  "module": "Next",
- "name": "Ventas",
+ "name": "INGRESOS",
  "owner": "Administrator",
  "pin_to_bottom": 0,
  "pin_to_top": 0,
  "shortcuts": [
   {
    "doc_view": "New",
-   "label": "Clientes",
-   "link_to": "Clientes",
+   "label": "Proveedor",
+   "link_to": "Proveedores",
    "type": "DocType"
   },
   {
    "doc_view": "New",
-   "label": "Facturas de Ventas",
-   "link_to": "Factura en Ventas",
+   "label": "Documentos de Ingreso",
+   "link_to": "Factura de Compras",
    "type": "DocType"
   }
- ]
+ ],
+ "shortcuts_label": "Crear"
 }

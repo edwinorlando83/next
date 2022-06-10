@@ -6,6 +6,8 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "tipo",
+  "column_break_2",
   "naming_series",
   "estab",
   "num_fac",
@@ -36,6 +38,7 @@
   "recivo",
   "col3",
   "entrada",
+  "column_break_33",
   "extra",
   "sec04",
   "btngenerar",
@@ -188,6 +191,7 @@
    "read_only": 1
   },
   {
+   "depends_on": "eval:doc.tipo=='SOLICITUD DE CREDITO'",
    "fieldname": "secc101",
    "fieldtype": "Section Break",
    "label": "Datos de Cr\u00e9dito"
@@ -204,11 +208,13 @@
    "label": "# Recivo"
   },
   {
+   "default": "0",
    "fieldname": "entrada",
    "fieldtype": "Currency",
    "label": "Entrada"
   },
   {
+   "default": "0",
    "fieldname": "extra",
    "fieldtype": "Currency",
    "label": "Extra"
@@ -226,10 +232,11 @@
    "fieldname": "naming_series",
    "fieldtype": "Code",
    "label": "C\u00f3digo",
-   "options": "SOLCRED-",
+   "options": "O-EGRESOS-",
    "read_only": 1
   },
   {
+   "depends_on": "eval:doc.tipo=='SOLICITUD DE CREDITO'",
    "fieldname": "sec04",
    "fieldtype": "Section Break",
    "label": "Datos de Coutas"
@@ -244,18 +251,32 @@
    "read_only": 1
   },
   {
-   "allow_bulk_edit": 1,
    "fieldname": "detalle_solicitudcred",
    "fieldtype": "Table",
    "label": "Productos",
    "options": "detalle_solicitudcred",
    "reqd": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "SOLICITUD DE CREDITO\nOTROS",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_33",
+   "fieldtype": "Column Break"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-09 06:23:45.324542",
+ "modified": "2022-06-10 03:57:05.879677",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Solicitud",

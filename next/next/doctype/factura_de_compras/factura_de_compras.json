@@ -6,6 +6,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "documento",
   "estab",
   "naming_series",
   "proveedor",
@@ -14,7 +15,6 @@
   "fechaemision",
   "num_fac",
   "eselectronica",
-  "col2",
   "secuencial",
   "propina",
   "s001",
@@ -45,14 +45,13 @@
    "fieldname": "naming_series",
    "fieldtype": "Code",
    "label": "C\u00f3digo",
-   "options": "FAC-COM-INV-",
+   "options": "DOC-ING-",
    "read_only": 1
   },
   {
-   "description": "000-000-000000000",
    "fieldname": "num_fac",
    "fieldtype": "Data",
-   "label": "N\u00famero de Factura",
+   "label": "N\u00famero de Documento",
    "reqd": 1
   },
   {
@@ -81,10 +80,6 @@
    "options": "Proveedores",
    "reqd": 1,
    "width": "100"
-  },
-  {
-   "fieldname": "col2",
-   "fieldtype": "Column Break"
   },
   {
    "fieldname": "secuencial",
@@ -195,12 +190,19 @@
    "fieldname": "eselectronica",
    "fieldtype": "Check",
    "label": "Es Electr\u00f3nica"
+  },
+  {
+   "fieldname": "documento",
+   "fieldtype": "Select",
+   "label": "Documento",
+   "options": "FACTURA\nNOTA DE VENTA\nOTROS\nTALLER",
+   "reqd": 1
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-09 05:58:21.558618",
+ "modified": "2022-06-09 20:53:06.601537",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Factura de Compras",

@@ -1,9 +1,11 @@
 {
+ "actions": [],
  "autoname": "naming_series:",
  "creation": "2019-04-25 19:49:15.429748",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "tipo",
   "naming_series",
   "fecha",
   "descripcion",
@@ -21,7 +23,7 @@
  "fields": [
   {
    "fieldname": "naming_series",
-   "fieldtype": "Data",
+   "fieldtype": "Code",
    "label": "Numero",
    "options": "CO-",
    "read_only": 1
@@ -102,10 +104,17 @@
    "fieldtype": "Link",
    "label": "Cargo",
    "options": "Cargos"
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "ANTICIPO\nFACTURA\nCUOTAS"
   }
  ],
  "is_submittable": 1,
- "modified": "2020-10-09 18:20:00.719369",
+ "links": [],
+ "modified": "2022-06-09 21:19:16.727319",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Registro de Cobros",

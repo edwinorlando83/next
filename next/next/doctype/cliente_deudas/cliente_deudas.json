@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:codigo",
+ "creation": "2022-06-10 05:00:12.010686",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cliente",
+  "cuota_numero",
+  "cuota_valor",
+  "fecha",
+  "solicitud",
+  "fecha_pago",
+  "saldo",
+  "codigo"
+ ],
+ "fields": [
+  {
+   "fieldname": "cliente",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cliente",
+   "options": "Clientes",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "fecha_pago",
+   "fieldtype": "Date",
+   "label": "Fecha de Pago",
+   "read_only": 1
+  },
+  {
+   "fieldname": "solicitud",
+   "fieldtype": "Link",
+   "label": "Solicitud",
+   "options": "Solicitud",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "label": "Saldo",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "cuota_valor",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor Cuota",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "cuota_numero",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "# Cuota ",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "codigo",
+   "fieldtype": "Data",
+   "label": "Codigo",
+   "unique": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-06-10 05:29:38.206953",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "cliente_deudas",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

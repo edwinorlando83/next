@@ -48,11 +48,12 @@ frappe.ui.form.on('Solicitud', {
 				label: __('# Cuotas'),
 				fieldtype: 'Int',
 				reqd: 1,
+				default: 12
 			}
 
 		], (data) => {
 
-
+			generarCuotas(data.fecha_inicio, data.numeroc);
 
 		});
 	},
@@ -61,6 +62,33 @@ frappe.ui.form.on('Solicitud', {
 	}
 
 });
+function generarCuotas(fecha_inicio, cuotas) {
+
+	let suma = 0;
+	cur_frm.clear_table("solicitud_coutas");
+	let cuota = roundNumber(cur_frm.doc.saldo / cuotas,2);	 
+	var fec1  =  fecha_inicio ;  
+	for (var i = 1; i < cuotas  ; i++) {		
+        cur_frm.add_child('solicitud_coutas', { numero: i, fecha:fec1, valor:  cuota  });   
+		fec1 =  frappe.datetime.add_months(fec1, 1) ;
+		suma += cuota;  
+	}
+	if ( suma < cur_frm.doc.saldo )
+	cuota = roundNumber(cur_frm.doc.saldo ,2) - roundNumber(suma,2);
+	else
+	cuota =  roundNumber(suma,2) -  roundNumber(cur_frm.doc.saldo ,2) ;
+
+	//fec1 =  frappe.datetime.add_months(fec1, 1) ;
+	cur_frm.add_child('solicitud_coutas', { numero: i , fecha:fec1, valor:  cuota  });
+	cur_frm.refresh_field("solicitud_coutas");
+}
+
+function add_months(dt, n) 
+ {
+
+   return new Date(dt.setMonth(dt.getMonth() + n));      
+ }
+
 function getPuntosEmision(frm) {
 	frappe.call({
 
@@ -76,12 +104,11 @@ function getPuntosEmision(frm) {
 
 frappe.ui.form.on("detalle_solicitudcred", {
 	cantidad: function (frm, cdt, cdn) {
-		const doc = frappe.get_doc(cdt, cdn);
-		calculaPrecioTotalxLinea(doc, cdt, cdn);
+		calculosTotales();
 	},
 	desporcentaje: function (frm, cdt, cdn) {
 		const doc = frappe.get_doc(cdt, cdn);
-		calculaPrecioTotalxLinea(doc, cdt, cdn);
+		calculosTotales();
 	},
 
 	producto: function (frm, cdt, cdn) {
@@ -91,56 +118,40 @@ frappe.ui.form.on("detalle_solicitudcred", {
 		}
 	}
 });
-function calculosTotales(){
+function calculosTotales() {
 	var t_total = 0;
-    $.each(cur_frm.doc.detalle_solicitudcred, function (i, row) {
-		var valordescuento = (row.preciounitario * row.desporcentaje) / 100;
-		row.descuento   = roundNumber(valordescuento, 4);
-		var iva_valor = ((row.preciounitario - row.valordescuento) * row.cantidad * row.tarifa_iva) / 100;
-		row.iva_valor  = roundNumber(iva_valor, 4);
-
-    });
-    cur_frm.doc.total_inventario = t_total;
-    cur_frm.refresh_field('mercaderia');
-    cur_frm.refresh_field('total_inventario');
-    cur_frm.refresh_field('total_inventario_html');
-
-	
-}
-
-function calculaPrecioTotalxLinea(doc, cdt, cdn) {
-	var cantidad = doc.cantidad;
-	var preciounitario = doc.preciounitario;
-	var valordescuento = (preciounitario * doc.desporcentaje) / 100;
-	valordescuento = roundNumber(valordescuento, 4);
-	doc.descuento = valordescuento;
-	var tarifa_iva = doc.tarifa_iva;
-	var iva_valor = ((preciounitario - valordescuento) * cantidad * tarifa_iva) / 100;
-	var preciototalsinimpuesto = (preciounitario - valordescuento) * cantidad;
-	var totallinea = preciototalsinimpuesto + iva_valor;
-	iva_valor = roundNumber(iva_valor, 4);
-	totallinea = roundNumber(totallinea, 4);
-	frappe.model.set_value(cdt, cdn, "totallinea", totallinea);
-	frappe.model.set_value(cdt, cdn, "iva_valor", iva_valor);
-	frappe.model.set_value(cdt,cdn,	"preciototalsinimpuesto",preciototalsinimpuesto	);
-	var totalDescuentos = 0;
-	var totalSinImpuestos = 0;
-	var ImporteTotal = 0;
-	var iva_total = 0;
-	$.each(frmVentas.doc["detalle_solicitudcred"], function (i, row) {
-		totalDescuentos += row.descuento;
-		totalSinImpuestos += row.preciototalsinimpuesto;
-		ImporteTotal += row.totallinea;
-		iva_total += row.iva_valor;
+	var _totaldescuento = 0;
+	var _totalsinimpuestos = 0;
+	var _iva_total = 0;
+	var _importetotal = 0;
+	$.each(cur_frm.doc.detalle_solicitudcred, function (i, row) {
+		var valordescuento = 0;
+		if (row.desporcentaje)
+			valordescuento = (row.preciounitario * row.desporcentaje) / 100;
+		row.descuento = roundNumber(valordescuento, 4);
+		var ivavalor = ((row.preciounitario - valordescuento) * row.cantidad * row.tarifa_iva) / 100;
+		row.iva_valor = roundNumber(ivavalor, 4);
+		row.preciototalsinimpuesto = (row.preciounitario - valordescuento) * row.cantidad;
+		row.totallinea = row.preciototalsinimpuesto + row.iva_valor;
+		_totaldescuento += row.descuento;
+		_totalsinimpuestos += row.preciototalsinimpuesto;
+		_iva_total += row.iva_valor;
+		_importetotal += row.totallinea;
 	});
-	frmVentas.doc.totaldescuento = totalDescuentos;
-	frmVentas.doc.totalsinimpuestos = totalSinImpuestos;
-	frmVentas.doc.iva_total = iva_total;
-	frmVentas.doc.importetotal = ImporteTotal;
-	ImporteTotal = roundNumber(ImporteTotal, 2)
-	frmVentas.doc.saldo = ImporteTotal;
+	cur_frm.refresh_field('detalle_solicitudcred');
+	cur_frm.doc.totaldescuento = _totaldescuento;
+	cur_frm.doc.totalsinimpuestos = _totalsinimpuestos;
+	cur_frm.doc.iva_total = _iva_total;
+	cur_frm.doc.importetotal = _importetotal;
+	cur_frm.doc.saldo = _importetotal;
 
+	cur_frm.refresh_field('totaldescuento');
+	cur_frm.refresh_field('totalsinimpuestos');
+	cur_frm.refresh_field('iva_total');
+	cur_frm.refresh_field('importetotal');
+	cur_frm.refresh_field('saldo');
 }
+
 function getPrecioEiva(frm, doc, cdt, cdn) {
 	if (doc.producto !== undefined && doc.producto !== null) {
 		frappe.call({
@@ -150,7 +161,7 @@ function getPrecioEiva(frm, doc, cdt, cdn) {
 				frappe.model.set_value(cdt, cdn, "tarifa_iva", r.message[1]);
 				frappe.model.set_value(cdt, cdn, "preciounitario", r.message[0]);
 
-				calculaPrecioTotalxLinea(doc, cdt, cdn);
+				calculosTotales();
 			}
 		});
 	}

@@ -15,10 +15,13 @@
   "desporcentaje",
   "descuento",
   "preciototalsinimpuesto",
-  "tarifa_iva",
-  "iva_valor",
   "totallinea",
-  "stok_producto"
+  "stok_producto",
+  "impuestos_section",
+  "iva_valor",
+  "column_break_15",
+  "tarifa_iva",
+  "esservicio"
  ],
  "fields": [
   {
@@ -98,15 +101,14 @@
   {
    "fieldname": "tarifa_iva",
    "fieldtype": "Float",
-   "hidden": 1,
-   "label": "tarifa",
+   "label": "IVA %",
    "read_only": 1
   },
   {
    "columns": 1,
    "fieldname": "iva_valor",
    "fieldtype": "Float",
-   "label": "Iva Valor",
+   "label": "IVA Valor",
    "read_only": 1
   },
   {
@@ -122,11 +124,27 @@
    "fieldtype": "Float",
    "hidden": 1,
    "label": "stok_producto"
+  },
+  {
+   "fieldname": "impuestos_section",
+   "fieldtype": "Section Break",
+   "label": "Impuestos"
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fetch_from": "producto.esservicio",
+   "fieldname": "esservicio",
+   "fieldtype": "Check",
+   "label": "esservicio"
   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2022-06-09 06:20:31.504633",
+ "modified": "2022-06-10 05:55:03.295968",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "detalle_solicitudcred",
