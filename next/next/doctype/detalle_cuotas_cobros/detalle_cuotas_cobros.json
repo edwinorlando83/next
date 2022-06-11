@@ -1,7 +1,6 @@
 {
  "actions": [],
- "allow_rename": 1,
- "creation": "2022-06-10 21:39:24.814412",
+ "creation": "2022-06-11 06:22:04.045348",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -21,13 +20,6 @@
    "reqd": 1
   },
   {
-   "fieldname": "valor_pagado",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Valor Pagado",
-   "reqd": 1
-  },
-  {
    "fetch_from": "cliente_deudas.fecha",
    "fieldname": "fecha",
    "fieldtype": "Date",
@@ -41,15 +33,22 @@
    "fieldtype": "Currency",
    "in_list_view": 1,
    "label": "Valor"
+  },
+  {
+   "fieldname": "valor_pagado",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor Pagado",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2022-06-10 21:47:56.211315",
+ "modified": "2022-06-11 06:22:04.045348",
  "modified_by": "Administrator",
  "module": "Next",
- "name": "cobros_cuotas",
+ "name": "detalle_cuotas_cobros",
  "owner": "Administrator",
  "permissions": [],
  "sort_field": "modified",

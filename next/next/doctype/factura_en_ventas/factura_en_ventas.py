@@ -125,9 +125,7 @@ class FacturaenVentas(Document):
         else:
             generarnumfacNoElectronica(self)
 
-      
-                  
- 
+                 
 
     def on_update(self):
         
@@ -135,20 +133,11 @@ class FacturaenVentas(Document):
             updateStock(self)
             RegistarSalidaProductos(self)
             if self.eslectronica == 1:
-                ec.genenarXmlFacturas(self.clavedeacceso)
-   
+                ec.genenarXmlFacturas(self.clavedeacceso)   
                 
             if self.pagoefectivo == 1:
                 registarCobro(self)
-                self.saldo=0.0
-            
-                
-
-
-      #  else:
-        #  generarnumfac (self)
-         # frappe.throw("on_update")
-
+ 
 
     def before_insert (doc):
         if doc.eslectronica == 1:
@@ -301,18 +290,21 @@ def generarnumfacNoElectronica(doc):
 def registarCobro(doc):
     if doc.pagoefectivo == 1:
         rc = frappe.new_doc("Registro de Cobros")
+        rc.tipo = "FACTURA"
         rc.fecha = datetime.datetime.now()
         rc.descripcion ="Pago en EFECTIVO de la factura: " + doc.num_fac
         rc.clientes = doc.cliente
-        rc.docstatus = 1
+        
         rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad":doc.importetotal  })
         rc.append("detallepago_fac_ventas", {"factura":doc.name ,
             "totalfactura":doc.importetotal ,
             "cantidad":doc.importetotal })
-
-        #rc.save()
+      
         rc.insert()
-        doc.registrocobro = rc.name
+        rc.docstatus = 1
+        rc.save()
+        doc.saldo = 0
+       
 
 def RegistarSalidaProductos(doc):
     if doc.bajarstock == 1:

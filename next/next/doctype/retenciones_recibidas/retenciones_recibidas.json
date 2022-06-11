@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "creation": "2020-09-27 17:01:11.587154",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fecha",
+  "proveedor",
+  "column_break_3",
+  "numero",
+  "factura",
+  "section_break_6",
+  "concepto_renta",
+  "column_break_8",
+  "ejercicio_fiscal_renta",
+  "column_break_10",
+  "base_imponible_renta",
+  "column_break_12",
+  "porcentaje_renta",
+  "column_break_14",
+  "valor_renta",
+  "impuesto_iva_section",
+  "concepto_iva",
+  "column_break_18",
+  "ejercicio_fiscal_iva",
+  "column_break_20",
+  "base_imponible_iva",
+  "column_break_22",
+  "porcentaje_iva",
+  "column_break_24",
+  "valor_iva"
+ ],
+ "fields": [
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "proveedor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Proveedor",
+   "options": "Proveedores",
+   "reqd": 1
+  },
+  {
+   "fieldname": "factura",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Factura",
+   "options": "Factura en Ventas",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "numero",
+   "fieldtype": "Data",
+   "label": "Numero",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Impuesto Renta"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "concepto_renta",
+   "fieldtype": "Data",
+   "label": "Concepto"
+  },
+  {
+   "fieldname": "ejercicio_fiscal_renta",
+   "fieldtype": "Data",
+   "label": "Ejercicio Fiscal"
+  },
+  {
+   "fieldname": "base_imponible_renta",
+   "fieldtype": "Currency",
+   "label": "Base Imponible"
+  },
+  {
+   "fieldname": "porcentaje_renta",
+   "fieldtype": "Float",
+   "label": "% Ret"
+  },
+  {
+   "fieldname": "valor_renta",
+   "fieldtype": "Currency",
+   "label": "Valor Ret"
+  },
+  {
+   "fieldname": "impuesto_iva_section",
+   "fieldtype": "Section Break",
+   "label": "Impuesto IVA"
+  },
+  {
+   "fieldname": "concepto_iva",
+   "fieldtype": "Data",
+   "label": "Concepto"
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ejercicio_fiscal_iva",
+   "fieldtype": "Data",
+   "label": "Ejercicio Fiscal"
+  },
+  {
+   "fieldname": "column_break_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "base_imponible_iva",
+   "fieldtype": "Currency",
+   "label": "Base Imponible"
+  },
+  {
+   "fieldname": "column_break_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "porcentaje_iva",
+   "fieldtype": "Float",
+   "label": "% Ret"
+  },
+  {
+   "fieldname": "column_break_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valor_iva",
+   "fieldtype": "Currency",
+   "label": "Valor Ret"
+  }
+ ],
+ "links": [],
+ "modified": "2022-06-11 05:22:27.101143",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "Retenciones_recibidas",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

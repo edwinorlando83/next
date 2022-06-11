@@ -6,5 +6,5 @@ from __future__ import unicode_literals
 # import frappe
 from frappe.model.document import Document
 
-class Retenciones(Document):
+class Retenciones_recibidas(Document):
 	pass

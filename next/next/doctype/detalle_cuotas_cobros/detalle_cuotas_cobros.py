@@ -4,5 +4,5 @@
 # import frappe
 from frappe.model.document import Document
 
-class cobros_cuotascuotas(Document):
+class detalle_cuotas_cobros(Document):
 	pass

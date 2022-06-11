@@ -31,8 +31,6 @@
   "importetotal",
   "col009",
   "saldo",
-  "salto009",
-  "ret_iva",
   "sec011",
   "registrocobro",
   "secc101",
@@ -90,6 +88,7 @@
    "fieldname": "cliente",
    "fieldtype": "Link",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Cliente",
    "options": "Clientes",
    "reqd": 1
@@ -166,17 +165,6 @@
    "fieldname": "saldo",
    "fieldtype": "Currency",
    "label": "Saldo ",
-   "read_only": 1
-  },
-  {
-   "fieldname": "salto009",
-   "fieldtype": "Section Break",
-   "label": "Retenciones Aplicadas"
-  },
-  {
-   "fieldname": "ret_iva",
-   "fieldtype": "Currency",
-   "label": "Iva",
    "read_only": 1
   },
   {
@@ -281,7 +269,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-10 21:27:10.422633",
+ "modified": "2022-06-11 12:06:21.029428",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Solicitud",
@@ -325,6 +313,7 @@
    "write": 1
   }
  ],
+ "search_fields": "cliente,fechaemision",
  "sort_field": "modified",
  "sort_order": "ASC",
  "track_changes": 1

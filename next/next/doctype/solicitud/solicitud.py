@@ -13,11 +13,25 @@ class Solicitud(Document):
 		if self.docstatus==1:                      
 			updateStock(self)
 			RegistarSalidaProductos(self)
+			registarCobro(self)
 
 	def validate(self):
             ComprobarStock(self)
         
   
+def registarCobro(doc):
+	if doc.entrada >0 or doc.extra >0:
+		rc = frappe.new_doc("Registro de Cobros")
+		rc.tipo = "OTROS"
+		rc.fecha = datetime.datetime.now()
+		rc.descripcion ="Entrada:{0}  Extra:{1}   ".format(doc.entrada,doc.extra)
+		rc.clientes = doc.cliente
+		rc.solicitud = doc.name        
+		rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad":doc.importetotal  })      
+		rc.insert()
+		rc.docstatus = 1
+		rc.save()
+		doc.saldo = 0
 
 def ComprobarStock(doc):
     msg=""

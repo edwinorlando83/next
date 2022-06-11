@@ -9,7 +9,29 @@ frappe.ui.form.on('Registro de Cobros', {
 				filters: { "cliente": frm.doc.clientes }
 			};
 		});
+
+		frm.set_query('cliente_deudas', 'detalle_cuotas_cobros', function() {
+            return {
+                filters: [
+                    ['cliente', '=', frm.doc.clientes],
+					['saldo', '>', 0]
+                ]
+            }
+        });
+
 	} 
+	,validate:function(frm){
+		if (frm.doc.tipo=='ANTICIPO'){
+			frm.clear_table("detallepago_fac_ventas");
+			frm.clear_table("detalle_cuotas_cobros");
+
+		}
+		if (frm.doc.tipo=='FACTURA'){		 
+			frm.clear_table("detalle_cuotas_cobros");
+
+		}
+	}
+
 	 
  
 });
@@ -26,6 +48,7 @@ frappe.ui.form.on('detallepago_fac_ventas', {
 			verificarCantidad(frm, doc, cdt, cdn);
 		}
 	}
+ 
 });
 function verificarCantidad(frm, doc, cdt, cdn) {
 	 if( doc.cantidad> doc.saldo ){
@@ -45,6 +68,7 @@ function getdatosFactura(frm, doc, cdt, cdn) {
 				 
 			   frappe.model.set_value(cdt, cdn, "totalfactura", r.message.importetotal);
 			   frappe.model.set_value(cdt, cdn, "saldo", r.message.saldo);
+			   frappe.model.set_value(cdt, cdn, "cantidad", r.message.saldo);
 				//  frappe.model.set_value(cdt, cdn, "preciounitario", r.message[0]);
 				//  frappe.model.set_value(cdt, cdn, "esservicio", r.message[2]);
 
@@ -58,6 +82,6 @@ frappe.ui.form.on('detalle_pagos', {
 	refresh: function (frm) {
 
 	}, tipo: function (frm, cdt, cdn) {
-		 alert('sss');
+		 
 	}
 });

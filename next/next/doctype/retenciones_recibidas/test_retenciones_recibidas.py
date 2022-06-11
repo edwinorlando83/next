@@ -6,5 +6,5 @@ from __future__ import unicode_literals
 # import frappe
 import unittest
 
-class TestRetenciones(unittest.TestCase):
+class TestRetenciones_recibidas(unittest.TestCase):
 	pass

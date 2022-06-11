@@ -11,13 +11,14 @@
   "col001",
   "clientes",
   "descripcion",
-  "totalcobro",
   "sec004",
   "cargo",
   "detallepago_fac_ventas",
-  "cobros_cuotas",
+  "detalle_cuotas_cobros",
+  "solicitud",
   "sec002",
   "detalle_pagos",
+  "totalcobro",
   "amended_from"
  ],
  "fields": [
@@ -26,6 +27,7 @@
    "fieldtype": "Code",
    "label": "Numero",
    "options": "CO-",
+   "print_hide": 1,
    "read_only": 1
   },
   {
@@ -38,7 +40,8 @@
   {
    "fieldname": "descripcion",
    "fieldtype": "Small Text",
-   "label": "Descripci\u00f3n"
+   "label": "Descripci\u00f3n",
+   "mandatory_depends_on": "eval:doc.tipo=='ANTICIPO'"
   },
   {
    "fieldname": "col001",
@@ -57,7 +60,7 @@
    "fieldname": "totalcobro",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Total",
+   "label": "Total Cobro",
    "read_only": 1
   },
   {
@@ -80,17 +83,8 @@
    "fieldname": "detallepago_fac_ventas",
    "fieldtype": "Table",
    "label": "FACTURAS",
-   "options": "detallepago_fac_ventas",
-   "reqd": 1
-  },
-  {
-   "fieldname": "amended_from",
-   "fieldtype": "Link",
-   "label": "Amended From",
-   "no_copy": 1,
-   "options": "Registro de Cobros",
-   "print_hide": 1,
-   "read_only": 1
+   "mandatory_depends_on": "eval:doc.tipo=='FACTURA'",
+   "options": "detallepago_fac_ventas"
   },
   {
    "depends_on": "eval:doc.esanticipo===1",
@@ -103,19 +97,36 @@
    "fieldname": "tipo",
    "fieldtype": "Select",
    "label": "Tipo",
-   "options": "ANTICIPO\nFACTURA\nCUOTAS"
+   "options": "ANTICIPO\nFACTURA\nCUOTAS\nOTROS"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Registro de Cobros",
+   "print_hide": 1,
+   "read_only": 1
   },
   {
    "depends_on": "eval:doc.tipo=='CUOTAS'",
-   "fieldname": "cobros_cuotas",
+   "fieldname": "detalle_cuotas_cobros",
    "fieldtype": "Table",
-   "label": "Cuotas",
-   "options": "cobros_cuotas"
+   "label": "CUOTAS",
+   "mandatory_depends_on": "eval:doc.tipo=='CUOTAS'",
+   "options": "detalle_cuotas_cobros"
+  },
+  {
+   "depends_on": "eval:doc.tipo=='OTROS'",
+   "fieldname": "solicitud",
+   "fieldtype": "Link",
+   "label": "Otros Egresos",
+   "options": "Solicitud"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-10 21:44:27.308861",
+ "modified": "2022-06-11 12:04:20.305792",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Registro de Cobros",
