@@ -12,6 +12,7 @@
   "nombre",
   "impuesto",
   "deshabilitado",
+  "poseelistamat",
   "salto1",
   "grupo_productos",
   "codigoaux",
@@ -179,12 +180,18 @@
    "fieldname": "deshabilitado",
    "fieldtype": "Check",
    "label": "Deshabilitado"
+  },
+  {
+   "default": "0",
+   "fieldname": "poseelistamat",
+   "fieldtype": "Check",
+   "label": "Posee lista de materiales"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-09 05:15:00.097258",
+ "modified": "2022-06-11 16:03:47.367585",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Productos",

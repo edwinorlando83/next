@@ -24,10 +24,11 @@ def registarCobro(doc):
 		rc = frappe.new_doc("Registro de Cobros")
 		rc.tipo = "OTROS"
 		rc.fecha = datetime.datetime.now()
-		rc.descripcion ="Entrada:{0}  Extra:{1}   ".format(doc.entrada,doc.extra)
+		rc.descripcion ="Entrada:{0}  Extra:{1}  ".format(doc.entrada,doc.extra)
 		rc.clientes = doc.cliente
-		rc.solicitud = doc.name        
-		rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad":doc.importetotal  })      
+		rc.solicitud = doc.name 
+		total =  doc.entrada + doc.extra 
+		rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad":total  })      
 		rc.insert()
 		rc.docstatus = 1
 		rc.save()

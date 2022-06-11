@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2022-06-11 17:40:19.274950",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fecha",
+  "detalle",
+  "naming_series",
+  "bom_orden_detalle"
+ ],
+ "fields": [
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "label": "Fecha"
+  },
+  {
+   "fieldname": "detalle",
+   "fieldtype": "Data",
+   "label": "Detalle"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "codigo",
+   "options": "ORD-PROD-",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bom_orden_detalle",
+   "fieldtype": "Table",
+   "label": "bom_orden",
+   "options": "bom_orden_detalle"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-06-11 17:40:53.958162",
+ "modified_by": "Administrator",
+ "module": "mod_producion",
+ "name": "bom_orden",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
