@@ -8,14 +8,14 @@
   "tipo",
   "naming_series",
   "fecha",
-  "descripcion",
-  "esanticipo",
   "col001",
   "clientes",
+  "descripcion",
   "totalcobro",
   "sec004",
   "cargo",
   "detallepago_fac_ventas",
+  "cobros_cuotas",
   "sec002",
   "detalle_pagos",
   "amended_from"
@@ -37,7 +37,7 @@
   },
   {
    "fieldname": "descripcion",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "label": "Descripci\u00f3n"
   },
   {
@@ -76,7 +76,7 @@
    "fieldtype": "Section Break"
   },
   {
-   "depends_on": "eval:doc.esanticipo===0",
+   "depends_on": "eval:doc.tipo=='FACTURA'",
    "fieldname": "detallepago_fac_ventas",
    "fieldtype": "Table",
    "label": "FACTURAS",
@@ -93,12 +93,6 @@
    "read_only": 1
   },
   {
-   "default": "0",
-   "fieldname": "esanticipo",
-   "fieldtype": "Check",
-   "label": "Es un Anticipo"
-  },
-  {
    "depends_on": "eval:doc.esanticipo===1",
    "fieldname": "cargo",
    "fieldtype": "Link",
@@ -110,11 +104,18 @@
    "fieldtype": "Select",
    "label": "Tipo",
    "options": "ANTICIPO\nFACTURA\nCUOTAS"
+  },
+  {
+   "depends_on": "eval:doc.tipo=='CUOTAS'",
+   "fieldname": "cobros_cuotas",
+   "fieldtype": "Table",
+   "label": "Cuotas",
+   "options": "cobros_cuotas"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-09 21:19:16.727319",
+ "modified": "2022-06-10 21:44:27.308861",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Registro de Cobros",

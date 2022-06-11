@@ -25,10 +25,11 @@
   "s002",
   "salto008",
   "totaldescuento",
-  "totalsinimpuestos",
   "iva_total",
-  "col009",
+  "column_break_20",
+  "totalsinimpuestos",
   "importetotal",
+  "col009",
   "saldo",
   "salto009",
   "ret_iva",
@@ -271,12 +272,16 @@
   {
    "fieldname": "column_break_33",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_20",
+   "fieldtype": "Column Break"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-10 03:57:05.879677",
+ "modified": "2022-06-10 21:27:10.422633",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Solicitud",

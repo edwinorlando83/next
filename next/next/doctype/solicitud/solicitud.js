@@ -33,7 +33,18 @@ frappe.ui.form.on('Solicitud', {
 
 
 	},
+	entrada:function(frm){
+		saldo();
+	},
+	extra:function(frm){
+		saldo();
+	},
+	validate: function (frm) {
 
+		if( cur_frm.doc.saldo <0){
+			frappe.throw("El saldo no puede ser negativo");
+		}
+	},
 	btngenerar: function (frm) {
 		frappe.prompt([
 			{
@@ -62,6 +73,10 @@ frappe.ui.form.on('Solicitud', {
 	}
 
 });
+function saldo(){
+	cur_frm.doc.saldo = cur_frm.doc.importetotal - cur_frm.doc.extra - cur_frm.doc.entrada;
+	cur_frm.refresh_field("saldo");
+}
 function generarCuotas(fecha_inicio, cuotas) {
 
 	let suma = 0;
