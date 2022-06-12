@@ -162,26 +162,16 @@ frappe.ui.form.on('detallepago_fac_gastos', {
 
 	refresh: function (frm) {
 
-	},
-	factura: function (frm, cdt, cdn) {
-		const doc = frappe.get_doc(cdt, cdn);
-		if (doc !== undefined && doc !== null) {
-			getdatosFacturaGastos(frm, doc, cdt, cdn);
-		}
-	}
+	} 
+	 
 });
 
 frappe.ui.form.on('detallepago_fac_compras', {
 
 	refresh: function (frm) {
 
-	},
-	factura: function (frm, cdt, cdn) {
-		const doc = frappe.get_doc(cdt, cdn);
-		if (doc !== undefined && doc !== null) {
-			getdatosFacturaInventarios(frm, doc, cdt, cdn);
-		}
 	}
+	 
 });
 
 function getdatosFacturaGastos(frm, doc, cdt, cdn) {

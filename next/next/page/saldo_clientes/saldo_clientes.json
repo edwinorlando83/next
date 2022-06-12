@@ -1,0 +1,23 @@
+{
+ "content": null,
+ "creation": "2022-06-11 17:51:02.359016",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2022-06-11 17:51:02.359016",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "saldo_clientes",
+ "owner": "Administrator",
+ "page_name": "saldo_clientes",
+ "roles": [
+  {
+   "role": "EMPRESA - ADMINISTRADOR"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Saldo Clientes"
+}

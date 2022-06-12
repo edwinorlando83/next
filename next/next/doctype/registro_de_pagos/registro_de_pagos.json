@@ -1,16 +1,17 @@
 {
+ "actions": [],
  "autoname": "naming_series:",
  "creation": "2019-05-03 17:33:33.292321",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "tipo",
   "naming_series",
   "fecha",
-  "descripcion",
-  "esanticipo",
+  "cargos",
   "col001",
   "proveedores",
-  "cargos",
+  "descripcion",
   "sec004",
   "factura_de_compras",
   "sec010",
@@ -22,7 +23,7 @@
  "fields": [
   {
    "fieldname": "naming_series",
-   "fieldtype": "Data",
+   "fieldtype": "Code",
    "label": "Numero",
    "options": "PA-",
    "read_only": 1
@@ -35,7 +36,7 @@
   },
   {
    "fieldname": "descripcion",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "label": "Descripci\u00f3n"
   },
   {
@@ -50,7 +51,7 @@
   },
   {
    "collapsible": 1,
-   "depends_on": "eval:doc.esanticipo===0",
+   "depends_on": "eval:doc.tipo=='FACTURA-INVENTARIOS'",
    "fieldname": "sec004",
    "fieldtype": "Section Break",
    "label": "Facturas de Inventarios"
@@ -66,22 +67,13 @@
    "label": "Formas de Pago"
   },
   {
-   "fieldname": "amended_from",
-   "fieldtype": "Link",
-   "label": "Amended From",
-   "no_copy": 1,
-   "options": "Registro de Pagos",
-   "print_hide": 1,
-   "read_only": 1
-  },
-  {
    "fieldname": "factura_de_compras",
    "fieldtype": "Table",
    "options": "detallepago_fac_compras"
   },
   {
    "collapsible": 1,
-   "depends_on": "eval:doc.esanticipo===0",
+   "depends_on": "eval:doc.tipo=='FACTURA-GASTOS'",
    "fieldname": "sec010",
    "fieldtype": "Section Break",
    "label": "Facturas de Gastos"
@@ -92,21 +84,32 @@
    "options": "detallepago_fac_gastos"
   },
   {
-   "default": "0",
-   "fieldname": "esanticipo",
-   "fieldtype": "Check",
-   "label": "Es anticipo"
-  },
-  {
-   "depends_on": "eval:doc.esanticipo === 1",
+   "depends_on": "eval:doc.tipo=='ANTICIPO'",
    "fieldname": "cargos",
    "fieldtype": "Link",
    "label": "Cargos",
+   "mandatory_depends_on": "eval:doc.tipo=='ANTICIPO'",
    "options": "Cargos"
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "ANTICIPO\nFACTURA-INVENTARIOS\nFACTURA-GASTOS\nOTROS"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Registro de Pagos",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
- "modified": "2020-10-10 17:21:28.826301",
+ "links": [],
+ "modified": "2022-06-11 19:02:11.442049",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Registro de Pagos",
