@@ -1,0 +1,36 @@
+{
+ "category": "Modules",
+ "charts": [],
+ "creation": "2022-06-14 10:12:47.458645",
+ "developer_mode_only": 0,
+ "disable_user_customization": 0,
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "extends_another_page": 0,
+ "hide_custom": 0,
+ "icon": "money-coins-1",
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "label": "mod_bancos",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bancos",
+   "link_to": "BANCOS",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2022-06-14 10:12:51.121527",
+ "modified_by": "Administrator",
+ "module": "mod_bancos",
+ "name": "mod_bancos",
+ "onboarding": "",
+ "owner": "Administrator",
+ "pin_to_bottom": 0,
+ "pin_to_top": 0,
+ "shortcuts": []
+}
