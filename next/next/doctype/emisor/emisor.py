@@ -12,3 +12,14 @@ class Emisor(Document):
         directorio = ruta + "/xmls/"
         self.rutaxml = directorio
         self.rutafiles = ruta
+
+
+def setemisor():
+    sql = """ select parent from tabemisor_usuarios where usuario='{0}' """.format(frappe.session.user)
+    emisor = frappe.db.sql(sql )
+    if emisor:
+        #frappe.throw(str(emisor[0][0]))
+        objemisor = frappe.get_doc("Emsior",emisor)
+        frappe.defaults.set_user_default("emisor", emisor[0][0])
+        frappe.defaults.set_user_default("iniciales", objemisor.iniciales)
+       

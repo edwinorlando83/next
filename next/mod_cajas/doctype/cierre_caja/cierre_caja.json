@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2020-01-05 12:21:25.872538",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "fecha",
+  "fechai",
+  "fechaf",
+  "empleados",
+  "detallecierrecaja"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "Codigo",
+   "options": "CC-",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fechai",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha de Inicio",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fechaf",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha final",
+   "reqd": 1
+  },
+  {
+   "fieldname": "empleados",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Empleado",
+   "options": "Empleados",
+   "reqd": 1
+  },
+  {
+   "fieldname": "detallecierrecaja",
+   "fieldtype": "Table",
+   "label": "Detalle",
+   "options": "detalleCierreCaja"
+  }
+ ],
+ "links": [],
+ "modified": "2022-06-13 19:05:02.250806",
+ "modified_by": "Administrator",
+ "module": "mod_cajas",
+ "name": "Cierre Caja",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

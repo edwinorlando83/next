@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "autoname": "field:nombre",
+ "creation": "2019-04-19 21:28:39.819295",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nombre",
+  "tarifa",
+  "sri_iva"
+ ],
+ "fields": [
+  {
+   "fieldname": "nombre",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "tarifa",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Tarifa",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sri_iva",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "C\u00f3digo SRI",
+   "reqd": 1
+  }
+ ],
+ "links": [],
+ "modified": "2022-06-13 17:08:12.392081",
+ "modified_by": "Administrator",
+ "module": "mod_impuestos",
+ "name": "Impuestos Venta",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "tarifa",
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

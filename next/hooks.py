@@ -40,6 +40,7 @@ doctype_js ={"Clientes" : "public/js/utils.js",
 # Home Pages
 # ----------
 
+
 # application home page (will override Website Settings)
 # home_page = "login"
 
@@ -76,7 +77,12 @@ doctype_js ={"Clientes" : "public/js/utils.js",
 # permission_query_conditions = {
 # 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
 # }
-#
+
+#permission_query_conditions = {
+#	"Almacenes": "next.filtros.filtros.getpqc",	  
+#}
+
+
 # has_permission = {
 # 	"Event": "frappe.desk.doctype.event.event.has_permission",
 # }

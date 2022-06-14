@@ -6,26 +6,31 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "activo",
   "activafacelc",
   "ruc",
   "rzon_social",
+  "iniciales",
+  "usa_facelec",
+  "column_break_4",
   "nombre_comercial",
   "direccion_establecimiento",
+  "deshabilitado",
+  "firma_electr\u00f3nica_section",
   "firmaelectronica",
   "clave_firma",
-  "col101",
   "contribuyente",
+  "col101",
   "obligado",
   "logo",
   "tipo_ambiente",
   "tipo_emision",
-  "sec003",
   "col10001",
   "rutaxml",
   "rutafiles",
   "inifac",
-  "inincr"
+  "inincr",
+  "section_break_21",
+  "emisor_usuarios"
  ],
  "fields": [
   {
@@ -38,13 +43,16 @@
   {
    "fieldname": "ruc",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "N\u00famero de RUC ",
+   "reqd": 1,
    "unique": 1
   },
   {
    "fieldname": "rzon_social",
    "fieldtype": "Data",
-   "label": "Raz\u00f3n Social / Nombres o Apellidos "
+   "label": "Raz\u00f3n Social / Nombres o Apellidos ",
+   "reqd": 1
   },
   {
    "fieldname": "nombre_comercial",
@@ -54,7 +62,8 @@
   {
    "fieldname": "direccion_establecimiento",
    "fieldtype": "Data",
-   "label": "Direcci\u00f3n del Establecimiento Matriz "
+   "label": "Direcci\u00f3n del Establecimiento Matriz ",
+   "reqd": 1
   },
   {
    "fieldname": "firmaelectronica",
@@ -118,13 +127,6 @@
    "read_only": 1
   },
   {
-   "collapsible": 1,
-   "fieldname": "sec003",
-   "fieldtype": "Section Break",
-   "label": "Datos Documentos Electr\u00f3nicos",
-   "print_hide": 1
-  },
-  {
    "fieldname": "inifac",
    "fieldtype": "Int",
    "label": "Secuencia Inicial FACTURAS"
@@ -135,15 +137,48 @@
    "label": "Secuencia Inicial NOTAS DE CR\u00c9DITO"
   },
   {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "emisor_usuarios",
+   "fieldtype": "Table",
+   "label": "emisor_usuarios",
+   "options": "emisor_usuarios"
+  },
+  {
    "default": "0",
-   "fieldname": "activo",
+   "fieldname": "deshabilitado",
    "fieldtype": "Check",
-   "label": "Activo"
+   "label": "Deshabilitado"
+  },
+  {
+   "depends_on": "eval:doc.usa_facelec ==1",
+   "fieldname": "firma_electr\u00f3nica_section",
+   "fieldtype": "Section Break",
+   "label": "Datos Firma electr\u00f3nica"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "usa_facelec",
+   "fieldtype": "Check",
+   "label": "Usa facturaci\u00f3n electr\u00f3nica"
+  },
+  {
+   "fieldname": "iniciales",
+   "fieldtype": "Data",
+   "label": "Iniciales",
+   "reqd": 1,
+   "unique": 1
   }
  ],
  "image_field": "logo",
  "links": [],
- "modified": "2022-06-09 05:51:04.319639",
+ "modified": "2022-06-14 04:48:58.794064",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",

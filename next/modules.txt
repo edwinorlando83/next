@@ -1,7 +1,14 @@
 Next
-Educacion
 Contabilidad
 jaap
 Talento Humano
 movil
 mod_producion
+mod_compras
+mod_inventarios
+mod_ventas
+mod_impuestos
+mod_bancos
+mod_cajas
+mod_conta
+mod_credito

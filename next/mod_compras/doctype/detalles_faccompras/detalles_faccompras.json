@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "creation": "2019-05-03 17:23:15.063030",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "producto",
+  "codigoprincipal",
+  "descripcion",
+  "cantidad",
+  "preciounitario",
+  "col001",
+  "descuento",
+  "preciototalsinimpuesto",
+  "tarifa_iva",
+  "iva_valor",
+  "totallinea"
+ ],
+ "fields": [
+  {
+   "fieldname": "producto",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Producto",
+   "options": "Productos",
+   "reqd": 1
+  },
+  {
+   "fieldname": "codigoprincipal",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo Principal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Descripci\u00f3n"
+  },
+  {
+   "default": "1",
+   "fieldname": "cantidad",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Cantidad",
+   "reqd": 1
+  },
+  {
+   "fieldname": "preciounitario",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Precio Unitario",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col001",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "descuento",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Descuento",
+   "reqd": 1
+  },
+  {
+   "fieldname": "preciototalsinimpuesto",
+   "fieldtype": "Currency",
+   "label": "Subtotal Total ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tarifa_iva",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "tarifa",
+   "read_only": 1
+  },
+  {
+   "fieldname": "iva_valor",
+   "fieldtype": "Float",
+   "label": "Iva Valor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "totallinea",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Total",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2022-06-13 19:20:01.338967",
+ "modified_by": "Administrator",
+ "module": "mod_compras",
+ "name": "detalles_faccompras",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

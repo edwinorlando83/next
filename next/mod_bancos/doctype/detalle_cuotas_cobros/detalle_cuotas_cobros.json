@@ -1,0 +1,56 @@
+{
+ "actions": [],
+ "creation": "2022-06-11 06:22:04.045348",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cliente_deudas",
+  "fecha",
+  "valor",
+  "valor_pagado"
+ ],
+ "fields": [
+  {
+   "fieldname": "cliente_deudas",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "cliente_deudas",
+   "options": "cliente_deudas",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "cliente_deudas.fecha",
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "cliente_deudas.cuota_valor",
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor"
+  },
+  {
+   "fieldname": "valor_pagado",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor Pagado",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2022-06-13 19:30:01.031760",
+ "modified_by": "Administrator",
+ "module": "mod_bancos",
+ "name": "detalle_cuotas_cobros",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

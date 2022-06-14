@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "creation": "2020-04-26 14:41:05.344734",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "producto",
+  "cantidad"
+ ],
+ "fields": [
+  {
+   "fieldname": "producto",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Producto",
+   "options": "Productos",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cantidad",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cantidad del Movimiento",
+   "reqd": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2022-06-13 18:43:01.047937",
+ "modified_by": "Administrator",
+ "module": "mod_inventarios",
+ "name": "detmovimientoinventario",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

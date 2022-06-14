@@ -1,0 +1,246 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:nombre",
+ "creation": "2019-04-19 11:41:34.313202",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "emisor",
+  "esservicio",
+  "imagen",
+  "codigo",
+  "nombre",
+  "impuesto",
+  "deshabilitado",
+  "poseelistamat",
+  "salto1",
+  "grupo_productos",
+  "codigoaux",
+  "unidad",
+  "section_break_10",
+  "descripcion",
+  "sec001",
+  "precio_venta",
+  "precio_compra",
+  "codbarra",
+  "sec002",
+  "producto_almacen",
+  "cantidad",
+  "secmobil",
+  "vermovil",
+  "precioapp",
+  "texto",
+  "esdestacado"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "esservicio",
+   "fieldtype": "Check",
+   "label": "Es un Servicio "
+  },
+  {
+   "fieldname": "imagen",
+   "fieldtype": "Attach Image",
+   "hidden": 1,
+   "label": "Imagen",
+   "print_hide": 1
+  },
+  {
+   "fieldname": "codigo",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "C\u00f3digo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nombre",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre del Producto",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "impuesto",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Tarifa del Impuesto ",
+   "options": "Impuestos Venta",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "deshabilitado",
+   "fieldtype": "Check",
+   "label": "Deshabilitado"
+  },
+  {
+   "default": "0",
+   "fieldname": "poseelistamat",
+   "fieldtype": "Check",
+   "label": "Posee lista de materiales"
+  },
+  {
+   "fieldname": "salto1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "grupo_productos",
+   "fieldtype": "Link",
+   "label": "Grupo de Productos",
+   "options": "Grupo Productos"
+  },
+  {
+   "fieldname": "codigoaux",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo auxiliar"
+  },
+  {
+   "depends_on": "eval:doc.esservicio===0",
+   "fieldname": "unidad",
+   "fieldtype": "Link",
+   "label": "Unidad de Medida",
+   "options": "Unidad de Medida",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Small Text",
+   "label": "Descripci\u00f3n "
+  },
+  {
+   "fieldname": "sec001",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "precio_venta",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Precio de Venta"
+  },
+  {
+   "fieldname": "precio_compra",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Precio de Compra"
+  },
+  {
+   "depends_on": "eval:doc.esservicio===0",
+   "fieldname": "codbarra",
+   "fieldtype": "Barcode",
+   "label": "C\u00f3digo de Barras"
+  },
+  {
+   "depends_on": "eval:doc.esservicio===0",
+   "fieldname": "sec002",
+   "fieldtype": "Section Break",
+   "label": "Cantidad Existente"
+  },
+  {
+   "depends_on": "eval:doc.esservicio===0",
+   "fieldname": "producto_almacen",
+   "fieldtype": "Table",
+   "label": "Cantidad Existente",
+   "options": "producto_almacen",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cantidad",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "Cantidad ",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "secmobil",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Mostrar en la aplicaci\u00f3n m\u00f3vil "
+  },
+  {
+   "default": "0",
+   "fieldname": "vermovil",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Mostrar en la aplicaci\u00f3n m\u00f3vil "
+  },
+  {
+   "fieldname": "precioapp",
+   "fieldtype": "Currency",
+   "label": "Precio",
+   "read_only": 1
+  },
+  {
+   "fieldname": "texto",
+   "fieldtype": "Heading",
+   "label": "Para establecer los precios, se debe ir a Lista de precios, crear y marcar \u201cLista de precio para la aplicaci\u00f3n m\u00f3vil\u201d"
+  },
+  {
+   "default": "0",
+   "fieldname": "esdestacado",
+   "fieldtype": "Check",
+   "label": "Es un Producto Destacado"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "label": "Empresa",
+   "options": "Emisor",
+   "read_only": 1
+  }
+ ],
+ "icon": "fa fa-tag",
+ "image_field": "imagen",
+ "links": [],
+ "modified": "2022-06-13 19:55:53.132935",
+ "modified_by": "Administrator",
+ "module": "mod_inventarios",
+ "name": "Productos",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "codigo,impuesto,unidad",
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}
