@@ -5,7 +5,7 @@ frappe.ui.form.on('Registro de Cobros', {
 	onload: function (frm) {
 		frm.set_query('factura', 'detallepago_fac_ventas', function (doc) {
 			return {
-				query: "next.next.doctype.registro_de_cobros.registro_de_cobros.getFacturasPendientesdePago",
+				query: "next.mod_bancos.doctype.registro_de_cobros.registro_de_cobros.getFacturasPendientesdePago",
 				filters: { "cliente": frm.doc.clientes }
 			};
 		});
@@ -30,6 +30,9 @@ frappe.ui.form.on('Registro de Cobros', {
 			frm.clear_table("detalle_cuotas_cobros");
 
 		}
+	},
+	clientes: function (frm) {
+		
 	}
 
 	 

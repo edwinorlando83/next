@@ -22,9 +22,36 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Registro de Cobros",
+   "link_to": "Registro de Cobros",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Registro de Pagos",
+   "link_to": "Registro de Pagos",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "saldo_clientes",
+   "link_to": "saldo_clientes",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-06-14 10:12:51.121527",
+ "modified": "2022-06-18 15:23:04.700696",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "mod_bancos",

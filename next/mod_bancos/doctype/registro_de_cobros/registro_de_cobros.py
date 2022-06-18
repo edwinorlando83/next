@@ -13,13 +13,15 @@ class RegistrodeCobros(Document):
 
 		self.totalcobro = suma
 		self.total_fac = suma_fac
-		if self.totalcobro != self.total_fac:
+		if self.totalcobro != self.total_fac and self.detallepago_fac_ventas :
 			frappe.throw("El total de los pagos no coincide con el total de las facturas")
     		
 	def on_update(doc):
 		if doc.docstatus == 1:
 			if doc.tipo == "FACTURA": 			
 				updateSaldoFactura(doc)
+			if doc.tipo == "CUOTAS":
+				updateSaldoCuotas(doc)
 
 	@frappe.whitelist()
 	def getdatosFactura(self,name):
@@ -41,6 +43,9 @@ def updateSaldoFactura(doc):
         sqlup="UPDATE  `tabFactura en Ventas` T1  INNER JOIN   `tabdetallepago_fac_ventas` T2    ON T1.name = T2.factura SET T1.saldo= T1.saldo - T2.cantidad WHERE T2.parent =   '"+doc.name+"' "
         frappe.db.sql(sqlup)
 
-
- 
-
+def updateSaldoCuotas(self):
+	#obj = frappe.get_doc('Registro de Cobros',self.name)
+	for row in self.detalle_cuotas_cobros:
+		cd = frappe.get_doc("cliente_deudas", row.cliente_deudas)
+		cd.saldo = cd.saldo - row.valor_pagado
+		cd.save()
