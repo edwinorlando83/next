@@ -8,7 +8,7 @@ frappe.ui.form.on("Factura en Ventas", {
     frm.set_query("producto", "detalles_facventas", function(doc, cdt, cdn) {
        return {
         query:
-          "next.next.doctype.factura_en_ventas.factura_en_ventas.get_productos",
+          "next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.get_productos",
         filters: {
           listaprecio: frm.doc.listaprecios,
           almacen: frm.doc.estab

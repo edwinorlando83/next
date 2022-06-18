@@ -198,7 +198,7 @@ def getPrecioEiva( inproducto,listaPrecio ):
                 precio = obj_precio_producto[0][0]
                 cantidad = obj_precio_lista[0][1]
         obj_tarifa = frappe.db.sql(""" SELECT tarifa FROM  `tabImpuestos Venta` where nombre = (SELECT impuesto FROM  tabProductos where name =%s) """,inproducto)
-        esservicio = frappe.db.sql(""" SELECT esservicio FROM  tabProductos where name =%s """,inproducto)
+        esservicio = frappe.db.sql(""" SELECT esservicio   FROM  tabProductos where name =%s """,inproducto)
         arr = [precio, obj_tarifa[0][0],cantidad,esservicio[0][0]]
         return arr
 

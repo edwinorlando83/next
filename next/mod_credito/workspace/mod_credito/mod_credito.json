@@ -16,14 +16,14 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "solicitud",
+   "label": "Otras ventas",
    "link_to": "Solicitud",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2022-06-14 12:51:10.529397",
+ "modified": "2022-06-17 17:12:07.620285",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "mod_credito",

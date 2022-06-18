@@ -14,6 +14,7 @@
   "impuesto",
   "deshabilitado",
   "poseelistamat",
+  "precio",
   "salto1",
   "grupo_productos",
   "codigoaux",
@@ -194,12 +195,20 @@
    "label": "Empresa",
    "options": "Emisor",
    "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "SI establece AQU\u00cd el precio, no se necesita especiarlo en una lista de precios ",
+   "fieldname": "precio",
+   "fieldtype": "Currency",
+   "label": "Precio",
+   "precision": "2"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-13 19:55:53.132935",
+ "modified": "2022-06-17 17:24:49.655683",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

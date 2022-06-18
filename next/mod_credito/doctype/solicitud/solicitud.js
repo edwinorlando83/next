@@ -11,7 +11,7 @@ frappe.ui.form.on('Solicitud', {
 			//const row = locals[cdt][cdn];
 			return {
 				query:
-					"next.next.doctype.factura_en_ventas.factura_en_ventas.get_productos",
+					"next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.get_productos",
 				filters: {
 					listaprecio: frm.doc.listaprecios,
 					almacen: frm.doc.estab
@@ -107,7 +107,7 @@ function add_months(dt, n)
 function getPuntosEmision(frm) {
 	frappe.call({
 
-		method: "next.next.doctype.factura_en_ventas.factura_en_ventas.getPuntoEmision",
+		method: "next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.getPuntoEmision",
 		args: { almacen: frm.get_field("estab").value },
 		callback: r => {
 			console.log(r.message);
@@ -170,7 +170,7 @@ function calculosTotales() {
 function getPrecioEiva(frm, doc, cdt, cdn) {
 	if (doc.producto !== undefined && doc.producto !== null) {
 		frappe.call({
-			method: "next.next.doctype.factura_en_ventas.factura_en_ventas.getPrecioEiva",
+			method: "next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.getPrecioEiva",
 			args: { inproducto: doc.producto, listaPrecio: frm.doc.listaprecios },
 			callback: r => {
 				frappe.model.set_value(cdt, cdn, "tarifa_iva", r.message[1]);
