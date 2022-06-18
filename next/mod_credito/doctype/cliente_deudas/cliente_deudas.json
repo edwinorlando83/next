@@ -13,7 +13,8 @@
   "solicitud",
   "fecha_pago",
   "saldo",
-  "codigo"
+  "codigo",
+  "emisor"
  ],
  "fields": [
   {
@@ -75,12 +76,19 @@
    "fieldtype": "Data",
    "label": "Codigo",
    "unique": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-06-13 19:33:47.789766",
+ "modified": "2022-06-17 20:17:06.254469",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "cliente_deudas",

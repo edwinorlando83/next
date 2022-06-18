@@ -18,7 +18,8 @@
   "factura_compras_gastos",
   "sec002",
   "detalle_pagos",
-  "amended_from"
+  "amended_from",
+  "emisor"
  ],
  "fields": [
   {
@@ -105,11 +106,18 @@
    "fieldname": "detallepago_fac_compras",
    "fieldtype": "Table",
    "options": "detallepago_fac_compras"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-14 07:00:50.774543",
+ "modified": "2022-06-17 20:05:33.763155",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "Registro de Pagos",

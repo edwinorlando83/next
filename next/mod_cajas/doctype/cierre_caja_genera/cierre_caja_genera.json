@@ -11,7 +11,8 @@
   "fechai",
   "fechaf",
   "empleados",
-  "cierrecajageneral"
+  "cierrecajageneral",
+  "emisor"
  ],
  "fields": [
   {
@@ -55,10 +56,17 @@
    "fieldtype": "Table",
    "label": "Detalle",
    "options": "detalleCierreCaja"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-13 19:13:04.846198",
+ "modified": "2022-06-17 20:15:11.952394",
  "modified_by": "Administrator",
  "module": "mod_cajas",
  "name": "Cierre Caja Genera",

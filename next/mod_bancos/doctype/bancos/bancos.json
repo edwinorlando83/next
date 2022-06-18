@@ -6,7 +6,8 @@
  "engine": "InnoDB",
  "field_order": [
   "nombre",
-  "descripcion"
+  "descripcion",
+  "emisor"
  ],
  "fields": [
   {
@@ -21,10 +22,17 @@
    "fieldname": "descripcion",
    "fieldtype": "Data",
    "label": "Descripci\u00f3n"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-13 19:00:34.160301",
+ "modified": "2022-06-17 20:13:24.125345",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "BANCOS",

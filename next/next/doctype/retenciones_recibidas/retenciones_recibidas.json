@@ -29,7 +29,8 @@
   "column_break_22",
   "porcentaje_iva",
   "column_break_24",
-  "valor_iva"
+  "valor_iva",
+  "emisor"
  ],
  "fields": [
   {
@@ -156,10 +157,17 @@
    "fieldname": "valor_iva",
    "fieldtype": "Currency",
    "label": "Valor Ret"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-11 05:22:27.101143",
+ "modified": "2022-06-17 20:08:04.821442",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Retenciones_recibidas",

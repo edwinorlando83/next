@@ -11,7 +11,8 @@
   "correo",
   "telefono",
   "direccion",
-  "placa"
+  "placa",
+  "emisor"
  ],
  "fields": [
   {
@@ -56,10 +57,17 @@
    "fieldname": "placa",
    "fieldtype": "Data",
    "label": "placa"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-13 19:08:25.082859",
+ "modified": "2022-06-17 20:14:22.668275",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Transportista",

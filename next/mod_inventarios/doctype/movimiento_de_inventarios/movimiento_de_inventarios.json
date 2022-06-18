@@ -12,7 +12,8 @@
   "col001",
   "almacenes_d",
   "sec001",
-  "detmovimientoinventario"
+  "detmovimientoinventario",
+  "emisor"
  ],
  "fields": [
   {
@@ -59,10 +60,17 @@
    "fieldtype": "Table",
    "label": "Detalle Productos",
    "options": "detmovimientoinventario"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-13 18:44:55.131116",
+ "modified": "2022-06-17 20:04:19.980997",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Movimiento de Inventarios",

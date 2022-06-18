@@ -6,7 +6,8 @@
  "engine": "InnoDB",
  "field_order": [
   "codigo",
-  "nombre"
+  "nombre",
+  "emisor"
  ],
  "fields": [
   {
@@ -19,10 +20,17 @@
    "fieldname": "nombre",
    "fieldtype": "Data",
    "label": "Nombre"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-13 17:11:20.073198",
+ "modified": "2022-06-17 20:10:29.634342",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Unidad de Medida",

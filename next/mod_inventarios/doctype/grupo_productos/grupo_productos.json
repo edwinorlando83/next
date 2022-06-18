@@ -11,7 +11,8 @@
   "descripcion",
   "imagen",
   "secmovil01",
-  "vermovil"
+  "vermovil",
+  "emisor"
  ],
  "fields": [
   {
@@ -43,11 +44,18 @@
    "fieldname": "vermovil",
    "fieldtype": "Check",
    "label": "Mostrar en la aplicaci\u00f3n m\u00f3vil "
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-13 17:09:22.702681",
+ "modified": "2022-06-17 20:10:12.034835",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Grupo Productos",

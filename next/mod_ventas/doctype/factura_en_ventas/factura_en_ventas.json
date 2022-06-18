@@ -64,7 +64,8 @@
   "notascredito",
   "seceselec",
   "secuencial2",
-  "naming_series"
+  "naming_series",
+  "emisor"
  ],
  "fields": [
   {
@@ -426,12 +427,19 @@
    "fieldname": "naming_series",
    "fieldtype": "Code",
    "options": "FAC-"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-13 19:22:48.212246",
+ "modified": "2022-06-17 20:16:32.195180",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",

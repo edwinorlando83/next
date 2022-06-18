@@ -7,7 +7,8 @@
  "engine": "InnoDB",
  "field_order": [
   "productos",
-  "bom_productos"
+  "bom_productos",
+  "emisor"
  ],
  "fields": [
   {
@@ -23,11 +24,18 @@
    "fieldtype": "Table",
    "label": "bom_productos",
    "options": "bom_productos"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "label": "Emisor",
+   "options": "Emisor",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-06-11 16:06:53.835295",
+ "modified": "2022-06-17 20:08:29.880097",
  "modified_by": "Administrator",
  "module": "mod_producion",
  "name": "bom",

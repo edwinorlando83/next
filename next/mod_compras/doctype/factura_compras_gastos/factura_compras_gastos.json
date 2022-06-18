@@ -30,7 +30,8 @@
   "clavedeacceso",
   "sec011",
   "registrocobro",
-  "amended_from"
+  "amended_from",
+  "emisor"
  ],
  "fields": [
   {
@@ -187,12 +188,19 @@
    "options": "Factura Compras Gastos",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-13 19:36:59.997128",
+ "modified": "2022-06-17 20:06:18.338713",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura Compras Gastos",

@@ -42,7 +42,8 @@
   "sec04",
   "btngenerar",
   "solicitud_coutas",
-  "amended_from"
+  "amended_from",
+  "emisor"
  ],
  "fields": [
   {
@@ -264,12 +265,19 @@
    "options": "Solicitud",
    "print_hide": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-13 19:09:42.419436",
+ "modified": "2022-06-17 20:14:58.704011",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "Solicitud",

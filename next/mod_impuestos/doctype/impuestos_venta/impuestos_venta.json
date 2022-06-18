@@ -7,7 +7,8 @@
  "field_order": [
   "nombre",
   "tarifa",
-  "sri_iva"
+  "sri_iva",
+  "emisor"
  ],
  "fields": [
   {
@@ -31,10 +32,17 @@
    "in_list_view": 1,
    "label": "C\u00f3digo SRI",
    "reqd": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-13 17:08:12.392081",
+ "modified": "2022-06-17 20:09:54.470388",
  "modified_by": "Administrator",
  "module": "mod_impuestos",
  "name": "Impuestos Venta",

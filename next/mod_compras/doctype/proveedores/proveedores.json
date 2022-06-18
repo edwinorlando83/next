@@ -10,7 +10,8 @@
   "nombrecomercial",
   "correo",
   "telefono",
-  "direccion"
+  "direccion",
+  "emisor"
  ],
  "fields": [
   {
@@ -50,10 +51,17 @@
    "fieldtype": "Data",
    "label": "Direcci\u00f3n / Ubicaci\u00f3n",
    "reqd": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-13 19:18:41.149203",
+ "modified": "2022-06-17 20:15:47.878904",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Proveedores",

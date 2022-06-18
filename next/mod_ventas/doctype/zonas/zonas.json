@@ -8,7 +8,8 @@
  "engine": "InnoDB",
  "field_order": [
   "nombre",
-  "descripcion"
+  "descripcion",
+  "emisor"
  ],
  "fields": [
   {
@@ -23,10 +24,17 @@
    "fieldname": "descripcion",
    "fieldtype": "Data",
    "label": "Descripci\u00f3n"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-13 19:08:47.189656",
+ "modified": "2022-06-17 20:14:40.455665",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Zonas",

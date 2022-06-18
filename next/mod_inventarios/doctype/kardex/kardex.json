@@ -19,7 +19,8 @@
   "inventarioinicial",
   "amended_from",
   "factura_compra",
-  "solicitud"
+  "solicitud",
+  "emisor"
  ],
  "fields": [
   {
@@ -115,12 +116,19 @@
    "fieldtype": "Link",
    "label": "Solicitud",
    "options": "Solicitud"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-13 17:04:52.653698",
+ "modified": "2022-06-17 20:09:03.477411",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Kardex",

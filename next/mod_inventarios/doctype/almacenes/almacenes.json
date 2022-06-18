@@ -13,7 +13,8 @@
   "datos_sri_section",
   "establecimiento",
   "column_break_7",
-  "puntoemision"
+  "puntoemision",
+  "emisor"
  ],
  "fields": [
   {
@@ -69,10 +70,17 @@
    "label": "Punto de Emisi\u00f3n (C\u00f3digo SRI)",
    "length": 3,
    "reqd": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-14 06:39:42.883439",
+ "modified": "2022-06-17 20:06:00.092345",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Almacenes",

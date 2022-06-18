@@ -41,7 +41,8 @@
   "ptoemi",
   "amended_from",
   "numdocmodificado",
-  "fechaemisiondocsustento"
+  "fechaemisiondocsustento",
+  "emisor"
  ],
  "fields": [
   {
@@ -262,13 +263,20 @@
    "fieldtype": "Data",
    "hidden": 1,
    "label": "fechaEmisionDocSustento"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "icon": "file-invoice",
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-13 18:55:43.484826",
+ "modified": "2022-06-17 20:13:02.208061",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",

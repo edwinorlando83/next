@@ -13,7 +13,8 @@
   "fecha",
   "sec001",
   "btnimportar",
-  "listaprecios_productos"
+  "listaprecios_productos",
+  "emisor"
  ],
  "fields": [
   {
@@ -63,10 +64,17 @@
    "fieldname": "listaprecios_productos",
    "fieldtype": "Table",
    "options": "listaprecios_productos"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-13 18:51:48.501431",
+ "modified": "2022-06-17 20:12:44.940873",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Lista de Precios",
