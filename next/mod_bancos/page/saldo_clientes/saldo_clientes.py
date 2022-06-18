@@ -9,6 +9,18 @@ def get_saldo_otros_egresos(cliente):
     return frappe.db.sql(sql,as_dict=True)
 
 @frappe.whitelist()
+def getSaldoCLiente(cliente):
+    sql1 =""" select   IFNULL(  sum(saldo),0)   from tabcliente_deudas  where saldo > 0 and cliente ='{0}' """.format(cliente)
+    sql2 = """ select IFNULL(  sum(saldo),0)  from `tabFactura en Ventas`   where cliente ='{0}' """.format(cliente)
+    res1 = frappe.db.sql(sql1)
+    res2 = frappe.db.sql(sql2)
+    saldo =0     
+    saldo += float(res1[0][0])  
+    saldo += float(res2[0][0])
+    return {"saldo":saldo, "saldo_facturas":res2[0][0], "saldo_cuotas":res1[0][0]}
+
+
+@frappe.whitelist()
 def abonar(cliente,valor):
         rc = frappe.new_doc("Registro de Cobros")
         rc.tipo = "CUOTAS"

@@ -19,8 +19,8 @@ frappe.pages['saldo_clientes'].on_page_load = function (wrapper) {
 			reqd: 1,
 			change: function () {
 				if (entidad.get_value()) {
-					show_entidad_info(entidad.get_value(), me);
-					//   get_datos_fee(entidad.get_value(), me);
+					show_entidad_info(entidad.get_value());
+					getsaldo(entidad.get_value());
 				}
 			}
 		},
@@ -28,29 +28,59 @@ frappe.pages['saldo_clientes'].on_page_load = function (wrapper) {
 	});
 	entidad.refresh();
 
-	var show_entidad_info = function (inentidad, me) {
-		frappe.call({
-			"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.get_saldo_otros_egresos",
-			args: {
-				cliente: inentidad
-			},
-			callback: function (r) {
+	
 
-				console.log(r.message);
-				if (r.message == undefined) {
-					data = ''
-					//drawError()
-				}
-				else {
-					drawData(r.message);
-				}
 
+
+}
+function getsaldo (inentidad ) {
+	frappe.call({
+		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.getSaldoCLiente",
+		args: {
+			cliente: inentidad
+		},
+		callback: function (r) {
+			console.log(r.message);
+			if (r.message == undefined) {
+				data = ''
+			 
 			}
-		});
-	}
+			else {
+				drawDataSaldo(r.message);
+			}
 
+		}
+	});
+}
+ function show_entidad_info (inentidad ) {
+	frappe.call({
+		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.get_saldo_otros_egresos",
+		args: {
+			cliente: inentidad
+		},
+		callback: function (r) {
 
+			console.log(r.message);
+			if (r.message == undefined) {
+				data = ''
+				//drawError()
+			}
+			else {
+				drawData(r.message);
+			}
 
+		}
+	});
+}
+
+function drawDataSaldo(datos) {
+
+	let html = `<div class="alert alert-warning">
+	 Saldo total:$ ${formatMoney(datos.saldo, ".", ",") } 
+	
+	</div> `;
+	me.page.main.find(".divResultadosaldo").html(html);
+	
 }
 function drawData(datos) {
 	let html = `<table class="GeneratedTable">
@@ -67,8 +97,10 @@ function drawData(datos) {
 	 
 	   `;
 	let mostar = false;
+	let sumac=0;
 	datos.forEach((row) => {
 		mostar = true;
+		sumac+=row.saldo;
 		html += `<tr>
 			<td>${row.cuota_numero} </td>
 			<td>${row.fecha} </td>
@@ -77,11 +109,18 @@ function drawData(datos) {
 		  </tr> `;
 
 	});
-	html += `	</tbody>
+	html += `	<tfoot>  <tr>
+	<td colspan="3"  style="text-align:right;">Deuda de cuotas a la fecha:</td>
+	<td>$ <b> ${formatMoney(sumac)} </b> </td>
+  </tr>
+  </tfoot></tbody>
 	</table> `;
 
 	if (mostar)
 		me.page.main.find(".divResultado").html(html);
+		else{
+			me.page.main.find(".divResultado").html('<div class="alert alert-warning">No hay datos</div>');
+		}
 }
 function abonar( ){
 	if ( entidad.get_value().trim().length == 0 ) {
