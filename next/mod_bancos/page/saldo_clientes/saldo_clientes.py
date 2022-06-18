@@ -3,8 +3,8 @@ import datetime
 
 @frappe.whitelist()
 def get_saldo_otros_egresos(cliente):
-    sql = """ select name, cuota_numero , fecha,cuota_valor ,saldo  from tabcliente_deudas  
-    where saldo > 0  and cliente ='{0}'  and fecha <= CURRENT_DATE() 
+    sql = """ select name, cuota_numero , fecha,cuota_valor ,saldo ,  case when (fecha <= CURRENT_DATE() ) then 'SI' else 'NO' end atrasado from tabcliente_deudas  
+    where saldo > 0  and cliente ='{0}'  
     order by fecha  """.format(cliente)
     return frappe.db.sql(sql,as_dict=True)
 

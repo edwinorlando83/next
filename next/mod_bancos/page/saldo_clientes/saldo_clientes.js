@@ -39,6 +39,7 @@ function getsaldo (inentidad ) {
 		args: {
 			cliente: inentidad
 		},
+		freeze: true,
 		callback: function (r) {
 			console.log(r.message);
 			if (r.message == undefined) {
@@ -58,6 +59,7 @@ function getsaldo (inentidad ) {
 		args: {
 			cliente: inentidad
 		},
+		freeze: true,
 		callback: function (r) {
 
 			console.log(r.message);
@@ -89,7 +91,8 @@ function drawData(datos) {
 			<th>#Cuota</th>
 			<th>Fecha</th>
 			<th>Valor</th>
-			<th>Saldo Cuota</th>		 
+			<th>Saldo Cuota</th>	
+			<th>Atrasado</th>		 
 		  </tr>
 		</thead>
 		<tbody>
@@ -105,7 +108,8 @@ function drawData(datos) {
 			<td>${row.cuota_numero} </td>
 			<td>${row.fecha} </td>
 			<td>$ ${formatMoney(row.cuota_valor, ".", ",")} </td>
-			<td>$ ${formatMoney(row.saldo)} </td>		 
+			<td>$ ${formatMoney(row.saldo)} </td>
+			<td>${row.atrasado} </td>		 
 		  </tr> `;
 
 	});
@@ -163,8 +167,10 @@ function abonarsw(values){
 			cliente: entidad.get_value(),
 			valor : values.valor
 		},
+		freeze: true,
 		callback: function (r) {
-
+			show_entidad_info(entidad.get_value());
+			getsaldo(entidad.get_value());
 			console.log(r.message); 
 		}
 	});
