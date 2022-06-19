@@ -1,0 +1,24 @@
+import frappe
+
+def after_install ():
+    config_app()
+
+def config_app():
+    impu = frappe.new_doc("Impuestos Venta")
+    impu.nombre = "IVA 0%"
+    impu.tarifa = 0.0
+    impu.sri_iva = "0"
+    impu.insert()
+
+    impu = frappe.new_doc("Impuestos Venta")
+    impu.nombre = "IVA 14%"
+    impu.tarifa = 14
+    impu.sri_iva = "3"
+    impu.insert()
+    
+    impu = frappe.new_doc("Impuestos Venta")
+    impu.nombre = "IVA 12%"
+    impu.tarifa = 12
+    impu.sri_iva = "2"
+    impu.insert()
+ 

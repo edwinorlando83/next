@@ -62,7 +62,7 @@ doctype_js ={"Clientes" : "public/js/utils.js",
 # ------------
 
 # before_install = "next.install.before_install"
-# after_install = "next.install.after_install"
+after_install = "next.install.after_install"
 
 # Desk Notifications
 # ------------------
