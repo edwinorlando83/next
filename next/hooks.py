@@ -63,7 +63,7 @@ doctype_js ={"Clientes" : "public/js/utils.js",
 
 # before_install = "next.install.before_install"
 after_install = "next.install.after_install"
-
+boot_session = "next.install.boot_session"
 # Desk Notifications
 # ------------------
 # See frappe.core.notifications.get_notification_config
