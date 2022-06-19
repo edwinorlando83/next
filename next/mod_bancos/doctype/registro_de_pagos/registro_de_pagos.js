@@ -5,9 +5,12 @@ frappe.ui.form.on('Registro de Pagos', {
 	refresh: function (frm) {
 
 	},
+	validate: function (frm) {
+		validaciones();
+	},
 	onload: function (frm) {
 
-		
+
 		frm.set_query('factura', 'detallepago_fac_gastos', function (doc) {
 			return {
 				query: "next.next.doctype.registro_de_pagos.registro_de_pagos.getFacturasGastoPendientesdePago",
@@ -25,6 +28,16 @@ frappe.ui.form.on('Registro de Pagos', {
 
 });
 
+function validaciones(){
+	let suma = 0;
+	$.each(cur_frm.doc.detalle_pagos, function (i, row) {
+
+		suma += row.cantidad;
+	});
+	if (suma == 0) {
+		frappe.throw("Debe ingresar al menos una cantidad");
+	}
+}
 frappe.ui.form.on('detalle_pagos', {
 
 	refresh: function (frm) {
@@ -162,8 +175,8 @@ frappe.ui.form.on('detallepago_fac_gastos', {
 
 	refresh: function (frm) {
 
-	} 
-	 
+	}
+
 });
 
 frappe.ui.form.on('detallepago_fac_compras', {
@@ -171,7 +184,7 @@ frappe.ui.form.on('detallepago_fac_compras', {
 	refresh: function (frm) {
 
 	}
-	 
+
 });
 
 function getdatosFacturaGastos(frm, doc, cdt, cdn) {

@@ -10,11 +10,12 @@
   "estab",
   "naming_series",
   "proveedor",
-  "pagoefectivo",
+  "nproveedor",
   "col1",
   "fechaemision",
   "num_fac",
   "eselectronica",
+  "pagoefectivo",
   "secuencial",
   "propina",
   "s001",
@@ -53,7 +54,7 @@
    "fieldname": "naming_series",
    "fieldtype": "Code",
    "label": "C\u00f3digo",
-   "options": "DOC-ING-",
+   "options": "COMP-.YYYY.-",
    "read_only": 1
   },
   {
@@ -205,12 +206,19 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fetch_from": "proveedor.nombres",
+   "fieldname": "nproveedor",
+   "fieldtype": "Data",
+   "label": "Nombre Proveedor",
+   "read_only": 1
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-17 20:16:13.876100",
+ "modified": "2022-06-19 14:18:38.612321",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",
@@ -242,6 +250,7 @@
    "write": 1
   }
  ],
+ "search_fields": "nproveedor,importetotal",
  "sort_field": "modified",
  "sort_order": "ASC",
  "track_changes": 1

@@ -21,6 +21,7 @@ frappe.ui.form.on('Registro de Cobros', {
 
 	} 
 	,validate:function(frm){
+		validaciones();
 		if (frm.doc.tipo=='ANTICIPO'){
 			frm.clear_table("detallepago_fac_ventas");
 			frm.clear_table("detalle_cuotas_cobros");
@@ -53,6 +54,18 @@ frappe.ui.form.on('detallepago_fac_ventas', {
 	}
  
 });
+
+function validaciones(){
+	let suma = 0;
+	$.each(cur_frm.doc.detalle_pagos, function (i, row) {
+
+		suma += row.cantidad;
+	});
+	if (suma == 0) {
+		frappe.throw("Debe ingresar al menos una cantidad");
+	}
+}
+
 function verificarCantidad(frm, doc, cdt, cdn) {
 	 if( doc.cantidad> doc.saldo ){
 		frappe.show_alert({message:__("La cantidad a pagar es mayor que el saldo."), indicator:'red'});

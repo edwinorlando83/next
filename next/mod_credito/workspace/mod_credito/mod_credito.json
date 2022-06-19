@@ -8,6 +8,7 @@
  "doctype": "Workspace",
  "extends_another_page": 0,
  "hide_custom": 0,
+ "icon": "loan",
  "idx": 0,
  "is_default": 0,
  "is_standard": 1,
@@ -21,9 +22,18 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "saldo_clientes",
+   "link_to": "saldo_clientes",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-06-17 17:12:07.620285",
+ "modified": "2022-06-19 13:55:30.451531",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "mod_credito",

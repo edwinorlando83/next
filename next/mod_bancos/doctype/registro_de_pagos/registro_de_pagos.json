@@ -26,13 +26,13 @@
    "fieldname": "tipo",
    "fieldtype": "Select",
    "label": "Tipo",
-   "options": "ANTICIPO\nFACTURA-INVENTARIOS\nFACTURA-GASTOS\nOTROS"
+   "options": "ANTICIPO\nCOMPRAS\nCOMPRAS-GASTOS"
   },
   {
    "fieldname": "naming_series",
    "fieldtype": "Code",
    "label": "Numero",
-   "options": "PA-",
+   "options": "PA-.YYYY-",
    "read_only": 1
   },
   {
@@ -65,15 +65,14 @@
    "label": "Descripci\u00f3n"
   },
   {
-   "collapsible": 1,
-   "depends_on": "eval:doc.tipo=='FACTURA-INVENTARIOS'",
+   "depends_on": "eval:doc.tipo=='COMPRAS'",
    "fieldname": "sec004",
    "fieldtype": "Section Break",
-   "label": "Facturas de Inventarios"
+   "label": "Documentos de compras"
   },
   {
    "collapsible": 1,
-   "depends_on": "eval:doc.tipo=='FACTURA-GASTOS'",
+   "depends_on": "eval:doc.tipo=='COMPRAS-GASTOS'",
    "fieldname": "sec010",
    "fieldtype": "Section Break",
    "label": "Facturas de Gastos"
@@ -91,7 +90,8 @@
   {
    "fieldname": "detalle_pagos",
    "fieldtype": "Table",
-   "options": "detalle_pagos"
+   "options": "detalle_pagos",
+   "reqd": 1
   },
   {
    "fieldname": "amended_from",
@@ -117,7 +117,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-17 20:05:33.763155",
+ "modified": "2022-06-19 14:22:03.283054",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "Registro de Pagos",

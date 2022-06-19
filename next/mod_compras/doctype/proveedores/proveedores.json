@@ -1,6 +1,6 @@
 {
  "actions": [],
- "autoname": "field:nombres",
+ "autoname": "naming_series:",
  "creation": "2019-04-25 17:27:29.847735",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -11,7 +11,8 @@
   "correo",
   "telefono",
   "direccion",
-  "emisor"
+  "emisor",
+  "naming_series"
  ],
  "fields": [
   {
@@ -25,7 +26,7 @@
    "fieldname": "nombres",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Nombres y Apellidos o Raz\u00f3n Social ",
+   "label": "Nombres / Raz\u00f3n Social ",
    "reqd": 1,
    "unique": 1
   },
@@ -58,10 +59,17 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "C\u00f3digo",
+   "options": "PROV-.YYYY.-",
+   "read_only": 1
   }
  ],
  "links": [],
- "modified": "2022-06-17 20:15:47.878904",
+ "modified": "2022-06-19 14:14:49.849189",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Proveedores",
@@ -92,8 +100,9 @@
    "write": 1
   }
  ],
- "search_fields": "ruc,nombrecomercial",
+ "search_fields": "ruc,nombres,nombrecomercial",
  "sort_field": "modified",
  "sort_order": "ASC",
+ "title_field": "nombres",
  "track_changes": 1
 }

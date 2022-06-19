@@ -40,18 +40,9 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "saldo_clientes",
-   "link_to": "saldo_clientes",
-   "link_type": "Page",
-   "onboard": 0,
-   "type": "Link"
   }
  ],
- "modified": "2022-06-18 15:23:04.700696",
+ "modified": "2022-06-19 13:55:40.931526",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "mod_bancos",
