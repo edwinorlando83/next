@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:codigo_pk",
+ "autoname": "naming_series:",
  "creation": "2019-04-19 11:41:34.313202",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -32,8 +32,7 @@
   "precioapp",
   "texto",
   "esdestacado",
-  "codigo_pk",
-  "sec_interno"
+  "naming_series"
  ],
  "fields": [
   {
@@ -202,23 +201,17 @@
    "precision": "2"
   },
   {
-   "fieldname": "codigo_pk",
-   "fieldtype": "Data",
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
    "label": "Codigo",
-   "read_only": 1,
-   "unique": 1
-  },
-  {
-   "fieldname": "sec_interno",
-   "fieldtype": "Int",
-   "hidden": 1,
-   "label": "sec_interno"
+   "options": "PROD-",
+   "read_only": 1
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-19 17:31:59.333827",
+ "modified": "2022-06-19 18:43:50.702857",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

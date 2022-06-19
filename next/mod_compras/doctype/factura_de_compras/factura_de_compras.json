@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:codigo_pk",
+ "autoname": "naming_series:",
  "creation": "2019-05-03 17:05:06.944328",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -34,7 +34,7 @@
   "amended_from",
   "emisor",
   "sec_interno",
-  "codigo_pk"
+  "naming_series"
  ],
  "fields": [
   {
@@ -215,17 +215,17 @@
    "label": "sec_interno"
   },
   {
-   "fieldname": "codigo_pk",
-   "fieldtype": "Data",
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
    "hidden": 1,
    "label": "codigo_pk",
-   "unique": 1
+   "options": "COMP-.YYYY.-"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-19 17:35:47.524166",
+ "modified": "2022-06-19 18:41:53.905628",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",

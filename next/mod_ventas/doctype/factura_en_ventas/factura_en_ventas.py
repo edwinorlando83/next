@@ -14,10 +14,10 @@ class FacturaenVentas(Document):
 
     def before_insert(self):
         setEmisor(self)
-        sql = """ select  ifnull(max(sec_interno),0) + 1 from  `tabFactura en Ventas`  where emisor ='{0}' """.format(self.emisor)
-        intcodigo_pk = str(frappe.db.sql(sql)[0][0])
-        self.sec_interno = int(intcodigo_pk)
-        self.codigo_pk = 'VENT'+ intcodigo_pk.zfill(6)
+        #sql = """ select  ifnull(max(sec_interno),0) + 1 from  `tabFactura en Ventas`  where emisor ='{0}' """.format(self.emisor)
+        #intcodigo_pk = str(frappe.db.sql(sql)[0][0])
+        #self.sec_interno = int(intcodigo_pk)
+        #self.codigo_pk = 'VENT'+ intcodigo_pk.zfill(6)
 
     @frappe.whitelist()
     def getPrecio(self, inproducto):
