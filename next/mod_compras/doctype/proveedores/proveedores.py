@@ -5,6 +5,7 @@
 from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
-
+from next.utilidades.utils import *
 class Proveedores(Document):
-	pass
+	def before_insert(self):
+    		setEmisor(self)

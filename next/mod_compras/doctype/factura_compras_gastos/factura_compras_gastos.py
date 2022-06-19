@@ -6,8 +6,13 @@ from __future__ import unicode_literals
 # import frappe
 from frappe.model.document import Document
 import frappe
+from next.utilidades.utils import *
+
 class FacturaComprasGastos(Document):
-	pass
+    def before_insert(self):
+        setEmisor(self)
+
+        
 @frappe.whitelist()     
 def get_cargos( incargo):
         if incargo :

@@ -6,14 +6,19 @@ from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
 import datetime
+from next.utilidades.utils import *
 class FacturadeCompras(Document):
-	def on_update(self):
-		if self.docstatus==1:			
-			updateStock(self)
-			RegistarIngresoProductos(self)
-			if self.pagoefectivo == 1:
-				registarPago(self)
-				self.saldo=0.0
+   
+    def before_insert(self):
+        setEmisor(self)
+
+    def on_update(self):
+        if self.docstatus==1:			
+            updateStock(self)
+            RegistarIngresoProductos(self)
+            if self.pagoefectivo == 1:
+                registarPago(self)
+                self.saldo=0.0
 
 def updateStock(doc):
     if doc.incrementarstock == 1: 

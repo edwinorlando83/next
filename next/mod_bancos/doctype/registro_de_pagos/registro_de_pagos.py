@@ -5,8 +5,11 @@
 from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
+from next.utilidades.utils import *
 
 class RegistrodePagos(Document):
+	def before_insert(self):
+		setEmisor(self)
 	def getdatosFacturaGastos(self,name):
 		factura=frappe.get_doc('Factura Compras Gastos',name)
 		return factura
