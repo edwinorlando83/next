@@ -27,11 +27,6 @@ frappe.pages['saldo_clientes'].on_page_load = function (wrapper) {
 		only_input: true,
 	});
 	entidad.refresh();
-
-	
-
-
-
 }
 function getsaldo (inentidad ) {
 	frappe.call({
@@ -101,21 +96,31 @@ function drawData(datos) {
 	   `;
 	let mostar = false;
 	let sumac=0;
+	let sumaatrasado=0;
 	datos.forEach((row) => {
 		mostar = true;
 		sumac+=row.saldo;
-		html += `<tr>
+		var color ='';
+		if (row.atrasado == 'SI') {
+			color='style="background-color:#E74C3C" ';
+			sumaatrasado+=row.saldo;
+		}
+		html += `<tr ${color}  >
 			<td>${row.cuota_numero} </td>
 			<td>${row.fecha} </td>
-			<td>$ ${formatMoney(row.cuota_valor, ".", ",")} </td>
-			<td>$ ${formatMoney(row.saldo)} </td>
+			<td style="text-align:left;" >$ ${formatMoney(row.cuota_valor, ".", ",")} </td>
+			<td style="text-align:left;" >$ ${formatMoney(row.saldo)} </td>
 			<td>${row.atrasado} </td>		 
 		  </tr> `;
 
 	});
 	html += `	<tfoot>  <tr>
-	<td colspan="3"  style="text-align:right;">Deuda de cuotas a la fecha:</td>
-	<td>$ <b> ${formatMoney(sumac)} </b> </td>
+	<td colspan="3"  style="text-align:right;"> <p>Total:</p>
+	<p>Total atrasado:</p>
+	</td>
+	<td  style="text-align:left;" > <p> <b>$ ${formatMoney(sumac)} </b> </p> 
+	<p> <b> $ ${formatMoney(sumaatrasado)} </b> </p>
+	</td>
   </tr>
   </tfoot></tbody>
 	</table> `;
@@ -145,12 +150,19 @@ function abonar( ){
 			{
 				label: '# Recivo',
 				fieldname: 'num_recivo',
-				fieldtype: 'Data'
+				fieldtype: 'Data',
+				default: '',
 			} 
 		],
 		primary_action_label: 'Aceptar',
 		primary_action(values) {
-			abonarsw(values);		 
+
+			if(values.valor <=0){
+				frappe.msgprint("El valor debe ser mayor a cero");
+				return;
+			}
+			abonarsw(values);	
+			 
 			d.hide();
 		}
 	});
@@ -160,18 +172,38 @@ function abonar( ){
 
 }
 function abonarsw(values){
+ 
+
+	let nrecivo = '';
+	if (values.num_recivo != undefined) {
+		nrecivo = values.num_recivo;
+	}
 
 	frappe.call({
 		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.abonar",
 		args: {
 			cliente: entidad.get_value(),
-			valor : values.valor
+			valor : values.valor,
+			num_recivo:nrecivo
 		},
 		freeze: true,
 		callback: function (r) {
 			show_entidad_info(entidad.get_value());
 			getsaldo(entidad.get_value());
-			console.log(r.message); 
+
+
+			var w1 = window.open(
+				frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?" +
+					"doctype=" + encodeURIComponent('Registro de Cobros') +
+					"&name=" + encodeURIComponent(r.message) +
+					"&format=" + encodeURIComponent('f_recivo') +
+					"&no_letterhead=0"));
+			
+			if (!w1) {
+						frappe.msgprint(__("Please enable pop-ups"));
+						return;
+					}
+			
 		}
 	});
 

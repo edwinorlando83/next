@@ -21,12 +21,17 @@ def getSaldoCLiente(cliente):
 
 
 @frappe.whitelist()
-def abonar(cliente,valor):
+def abonar(cliente,valor,num_recivo):
+        txt=''
+        if not num_recivo:
+            txt = " #recivo: {0}".format(num_recivo)
+
         rc = frappe.new_doc("Registro de Cobros")
         rc.tipo = "CUOTAS"
         rc.fecha = datetime.datetime.now()
-        rc.descripcion ="PAGO DE CUOTAS " 
+        rc.descripcion ="PAGO DE CUOTAS "  + txt 
         rc.clientes = cliente        
+
         rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad":float(valor)  })
         tmpvalor = float(valor)
         lstdeudas = get_saldo_otros_egresos(cliente)
@@ -43,6 +48,7 @@ def abonar(cliente,valor):
         rc.insert()
         rc.docstatus = 1
         rc.save()
+        return rc.name
         
 
 

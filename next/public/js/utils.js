@@ -37,3 +37,13 @@ function validarNumeroFactura(numfac) {
          }
     }
 }
+
+
+function imprimirformatosimpresion( doctype_name, formato_name ){
+  var w = window.open(
+    frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
+    +"doctype="+encodeURIComponent(doctype_name)
+    +"&name="+encodeURIComponent(data)
+    +"&format="+encodeURIComponent(formato_name)
+    +"&no_letterhead=0"));
+}

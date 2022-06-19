@@ -7,4 +7,14 @@ def getcodigo(doc):
         doc.emisor = frappe.defaults.get_user_default('emisor')     
     emisor = frappe.get_doc("Emisor",doc.emisor) 
     doc.codigo_pk =  emisor.iniciales + "_" + doc.nombre.replace(" ","_")
+
+def getEmisor():
+    lstemisor = frappe.db.get_list("Emisor" , fields=['name' ])
+    if len(lstemisor) == 1:
+        return lstemisor[0].name
+
+def setEmisor(doc):    
+    doc.emisor = getEmisor()
+
+
         

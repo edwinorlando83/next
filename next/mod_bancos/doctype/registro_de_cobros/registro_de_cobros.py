@@ -1,8 +1,12 @@
 from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
+from next.utilidades.utils import *
 
 class RegistrodeCobros(Document):
+	def before_insert(self):
+		setEmisor(self)
+    		
 	def validate (self):
 		suma = 0
 		suma_fac = 0

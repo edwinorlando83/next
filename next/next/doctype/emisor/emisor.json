@@ -8,7 +8,7 @@
  "field_order": [
   "activafacelc",
   "ruc",
-  "rzon_social",
+  "razon_social",
   "iniciales",
   "usa_facelec",
   "column_break_4",
@@ -30,6 +30,7 @@
   "inifac",
   "inincr",
   "section_break_21",
+  "usuario",
   "emisor_usuarios"
  ],
  "fields": [
@@ -47,12 +48,6 @@
    "label": "N\u00famero de RUC ",
    "reqd": 1,
    "unique": 1
-  },
-  {
-   "fieldname": "rzon_social",
-   "fieldtype": "Data",
-   "label": "Raz\u00f3n Social / Nombres o Apellidos ",
-   "reqd": 1
   },
   {
    "fieldname": "nombre_comercial",
@@ -174,11 +169,25 @@
    "label": "Iniciales",
    "reqd": 1,
    "unique": 1
+  },
+  {
+   "fieldname": "razon_social",
+   "fieldtype": "Data",
+   "label": "Raz\u00f3n Social / Nombres o Apellidos ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "usuario",
+   "fieldtype": "Link",
+   "label": "Usuario Principal",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1
   }
  ],
  "image_field": "logo",
  "links": [],
- "modified": "2022-06-14 04:48:58.794064",
+ "modified": "2022-06-19 05:50:51.420381",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",
