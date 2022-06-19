@@ -13,13 +13,17 @@
   {
    "fieldname": "codigo",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Codigo",
+   "reqd": 1,
    "unique": 1
   },
   {
    "fieldname": "nombre",
    "fieldtype": "Data",
-   "label": "Nombre"
+   "in_list_view": 1,
+   "label": "Nombre",
+   "reqd": 1
   },
   {
    "fieldname": "emisor",
@@ -30,7 +34,7 @@
   }
  ],
  "links": [],
- "modified": "2022-06-17 20:10:29.634342",
+ "modified": "2022-06-19 16:23:17.542083",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Unidad de Medida",

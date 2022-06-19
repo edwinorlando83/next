@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:nombres",
+ "autoname": "naming_series:",
  "creation": "2019-04-19 12:02:19.639173",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -26,7 +26,8 @@
   "fechacumpleanios",
   "foto",
   "plandecuentas",
-  "emisor"
+  "emisor",
+  "naming_series"
  ],
  "fields": [
   {
@@ -155,11 +156,18 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "codigo",
+   "options": "CLIE-.YYYY.-",
+   "read_only": 1
   }
  ],
  "image_field": "foto",
  "links": [],
- "modified": "2022-06-17 20:12:13.131688",
+ "modified": "2022-06-19 16:39:44.920668",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",
@@ -213,8 +221,9 @@
    "write": 1
   }
  ],
- "search_fields": "ruc,telefono",
+ "search_fields": "ruc,nombres,nombre_comercial",
  "sort_field": "modified",
  "sort_order": "ASC",
+ "title_field": "nombres",
  "track_changes": 1
 }

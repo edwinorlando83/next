@@ -1,10 +1,12 @@
 {
+ "actions": [],
  "creation": "2019-04-25 17:09:17.219739",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
   "productos",
+  "nproducto",
   "precio",
   "col1",
   "iva",
@@ -16,7 +18,7 @@
    "fieldname": "productos",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Productos",
+   "label": "Producto",
    "options": "Productos",
    "reqd": 1
   },
@@ -50,10 +52,18 @@
    "in_list_view": 1,
    "label": "IVA",
    "read_only": 1
+  },
+  {
+   "fetch_from": "productos.nombre",
+   "fieldname": "nproducto",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Nombre Producto"
   }
  ],
  "istable": 1,
- "modified": "2021-01-08 09:14:11.418768",
+ "links": [],
+ "modified": "2022-06-19 16:30:38.893476",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "listaprecios_productos",

@@ -8,8 +8,17 @@ from frappe.model.document import Document
 import next.next.ecutils as ec
 import random
 import datetime
+from next.utilidades.utils import *
+
 class FacturaenVentas(Document):
-    
+
+    def before_insert(self):
+        setEmisor(self)
+        sql = """ select  ifnull(max(sec_interno),0) + 1 from  `tabFactura en Ventas`  where emisor ='{0}' """.format(self.emisor)
+        intcodigo_pk = str(frappe.db.sql(sql)[0][0])
+        self.sec_interno = int(intcodigo_pk)
+        self.codigo_pk = 'VENT'+ intcodigo_pk.zfill(6)
+
     @frappe.whitelist()
     def getPrecio(self, inproducto):
         precio = 0.0
@@ -113,10 +122,9 @@ class FacturaenVentas(Document):
         return getPuntoEmision(almacen)
 
     @frappe.whitelist()
-    def getDatosCliente(self,nombre):        
-        if self and nombre:
-            datosCliente =  frappe.db.sql(""" SELECT correo,telefono FROM  tabClientes where nombres=%s""",nombre)[0]
-            return datosCliente
+    def getDatosCliente(self,name):        
+        if name:           
+            return frappe.get_doc("Clientes",name)
 
     def validate(self):
         ComprobarStock(self)
@@ -156,13 +164,13 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
         cond = " and p.nombre   LIKE '%{0}%'".format(txt) 
         
            
-    sql = """ 	select  nombre, codigo , p.impuesto ,pa.cantidad 
+    sql = """ 	select p.name,  nombre, codigo , p.impuesto ,pa.cantidad 
             from tabProductos p 
             inner join tabproducto_almacen pa on  ( p.name = pa.parent  )
             inner join tablistaprecios_productos lp on ( lp.productos = p.name  )
            where lp.parent = '{0}'   and  pa.almacen = '{1}'   {2}        
 			union all         
-          select p.nombre, p.codigo  , p.impuesto , 0
+          select p.name, p.nombre, p.codigo  , p.impuesto , 0
             from tabProductos p        
             inner join tablistaprecios_productos lp on ( lp.productos = p.name  )
             inner join `tabLista de Precios` pre on ( pre.name = lp.parent  )

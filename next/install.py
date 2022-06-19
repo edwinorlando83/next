@@ -21,4 +21,9 @@ def config_app():
     impu.tarifa = 12
     impu.sri_iva = "2"
     impu.insert()
+
+    unid = frappe.new_doc("Unidad de Medida")
+    unid.nombre = "Unidad"
+    unid.codigo = "U"
+    unid.insert()
  

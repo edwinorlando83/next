@@ -1,14 +1,13 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "naming_series:",
+ "autoname": "field:codigo_pk",
  "creation": "2019-05-03 17:05:06.944328",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "documento",
   "estab",
-  "naming_series",
   "proveedor",
   "nproveedor",
   "col1",
@@ -33,7 +32,9 @@
   "sec011",
   "registrocobro",
   "amended_from",
-  "emisor"
+  "emisor",
+  "sec_interno",
+  "codigo_pk"
  ],
  "fields": [
   {
@@ -49,13 +50,6 @@
    "label": "Almac\u00e9n",
    "options": "Almacenes",
    "reqd": 1
-  },
-  {
-   "fieldname": "naming_series",
-   "fieldtype": "Code",
-   "label": "C\u00f3digo",
-   "options": "COMP-.YYYY.-",
-   "read_only": 1
   },
   {
    "fieldname": "proveedor",
@@ -213,12 +207,25 @@
    "fieldtype": "Data",
    "label": "Nombre Proveedor",
    "read_only": 1
+  },
+  {
+   "fieldname": "sec_interno",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "sec_interno"
+  },
+  {
+   "fieldname": "codigo_pk",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "codigo_pk",
+   "unique": 1
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-19 14:18:38.612321",
+ "modified": "2022-06-19 17:35:47.524166",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",

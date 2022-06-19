@@ -10,11 +10,11 @@
   "num_fac",
   "col1",
   "ptoemi",
-  "colsecc",
   "eslectronica",
   "sec001",
   "fechaemision",
   "cliente",
+  "ncliente",
   "pagoefectivo",
   "col2",
   "propina",
@@ -65,7 +65,8 @@
   "seceselec",
   "secuencial2",
   "naming_series",
-  "emisor"
+  "emisor",
+  "sec_interno"
  ],
  "fields": [
   {
@@ -89,12 +90,8 @@
   {
    "fieldname": "ptoemi",
    "fieldtype": "Data",
-   "label": "Punto de Emisi\u00f3n",
-   "reqd": 1
-  },
-  {
-   "fieldname": "colsecc",
-   "fieldtype": "Column Break"
+   "hidden": 1,
+   "label": "Punto de Emisi\u00f3n"
   },
   {
    "default": "0",
@@ -188,7 +185,6 @@
    "fieldtype": "Section Break"
   },
   {
-   "allow_bulk_edit": 1,
    "fieldname": "detalles_facventas",
    "fieldtype": "Table",
    "label": "Productos",
@@ -434,12 +430,25 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fetch_from": "cliente.nombres",
+   "fieldname": "ncliente",
+   "fieldtype": "Data",
+   "label": "Cliente",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_interno",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "secuencial"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-17 20:16:32.195180",
+ "modified": "2022-06-19 17:29:55.930425",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",

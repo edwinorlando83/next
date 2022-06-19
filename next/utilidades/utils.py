@@ -12,9 +12,13 @@ def getEmisor():
     lstemisor = frappe.db.get_list("Emisor" , fields=['name' ])
     if len(lstemisor) == 1:
         return lstemisor[0].name
+    else:
+        frappe.throw("No se ha configurado los datos de la Empresa")
 
 def setEmisor(doc):    
     doc.emisor = getEmisor()
+
+
 
 
         

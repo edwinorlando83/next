@@ -5,12 +5,18 @@
 from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
+from next.utilidades.utils import *
 
 class Productos(Document):
-	pass
+    def before_insert(self):
+        setEmisor(self)
+        sql = """ select ifnull(max(sec_interno),0) + 1 from  tabProductos where emisor ='{0}' """.format(self.emisor)
+        intcodigo_pk = str(frappe.db.sql(sql)[0][0])
+        self.sec_interno = int(intcodigo_pk)
+        self.codigo_pk = 'PROD-'+ intcodigo_pk.zfill(6)
 
 @frappe.whitelist()     
 def movil_get_productos(  ):      
-    sql = """ select d.productos , d.precio , d.iva , d.subtotal , p.imagen from  nextdb.tablistaprecios_productos d inner join nextdb.`tabLista de Precios` l on ( d.parent  = l.name) inner join nextdb.tabProductos p on ( d.productos  = p.name  ) where preciomovil = 1"""     
+    sql = """ select p.name, d.productos , d.precio , d.iva , d.subtotal , p.imagen from  nextdb.tablistaprecios_productos d inner join nextdb.`tabLista de Precios` l on ( d.parent  = l.name) inner join nextdb.tabProductos p on ( d.productos  = p.name  ) where preciomovil = 1"""     
     return frappe.db.sql(sql)
 

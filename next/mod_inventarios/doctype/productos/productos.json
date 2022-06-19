@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:nombre",
+ "autoname": "field:codigo_pk",
  "creation": "2019-04-19 11:41:34.313202",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -9,15 +9,14 @@
   "emisor",
   "esservicio",
   "imagen",
-  "codigo",
   "nombre",
+  "codigo",
   "impuesto",
   "deshabilitado",
   "poseelistamat",
   "precio",
   "salto1",
   "grupo_productos",
-  "codigoaux",
   "unidad",
   "section_break_10",
   "descripcion",
@@ -32,7 +31,9 @@
   "vermovil",
   "precioapp",
   "texto",
-  "esdestacado"
+  "esdestacado",
+  "codigo_pk",
+  "sec_interno"
  ],
  "fields": [
   {
@@ -52,8 +53,7 @@
    "fieldname": "codigo",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "C\u00f3digo",
-   "reqd": 1
+   "label": "C\u00f3digo"
   },
   {
    "fieldname": "nombre",
@@ -69,6 +69,7 @@
    "in_list_view": 1,
    "label": "Tarifa del Impuesto ",
    "options": "Impuestos Venta",
+   "remember_last_selected_value": 1,
    "reqd": 1
   },
   {
@@ -94,16 +95,12 @@
    "options": "Grupo Productos"
   },
   {
-   "fieldname": "codigoaux",
-   "fieldtype": "Data",
-   "label": "C\u00f3digo auxiliar"
-  },
-  {
    "depends_on": "eval:doc.esservicio===0",
    "fieldname": "unidad",
    "fieldtype": "Link",
    "label": "Unidad de Medida",
    "options": "Unidad de Medida",
+   "remember_last_selected_value": 1,
    "reqd": 1
   },
   {
@@ -192,9 +189,9 @@
   {
    "fieldname": "emisor",
    "fieldtype": "Link",
+   "hidden": 1,
    "label": "Empresa",
-   "options": "Emisor",
-   "read_only": 1
+   "options": "Emisor"
   },
   {
    "default": "0",
@@ -203,12 +200,25 @@
    "fieldtype": "Currency",
    "label": "Precio",
    "precision": "2"
+  },
+  {
+   "fieldname": "codigo_pk",
+   "fieldtype": "Data",
+   "label": "Codigo",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "sec_interno",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "sec_interno"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-17 17:24:49.655683",
+ "modified": "2022-06-19 17:31:59.333827",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
@@ -251,5 +261,6 @@
  "search_fields": "codigo,impuesto,unidad",
  "sort_field": "modified",
  "sort_order": "ASC",
+ "title_field": "nombre",
  "track_changes": 1
 }

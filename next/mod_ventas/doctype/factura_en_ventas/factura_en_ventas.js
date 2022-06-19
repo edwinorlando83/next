@@ -47,8 +47,9 @@ frappe.ui.form.on("Factura en Ventas", {
   estab: function(frm) {
     getPuntosEmision(frm);
   },
-  cliente: function(frm) {
-    getDatosCliente(frm);
+  cliente(frm) {
+    
+     getDatosCliente(frm);
   },
 
   ride: function(frm) {
@@ -166,7 +167,7 @@ frappe.ui.form.on("detalles_facventas", {
   },
 
   producto: function(frm, cdt, cdn) {
-    const doc = frappe.get_doc(cdt, cdn);
+   const doc = frappe.get_doc(cdt, cdn);
     if (doc !== undefined && doc !== null) {
       getPrecioEiva(frm, doc, cdt, cdn);
     }
@@ -232,6 +233,7 @@ function calculaPrecioTotalxLinea(doc, cdt, cdn) {
 }
 
 function getPuntosEmision(frm) {
+ 
   frappe.call({
     doc: frm.doc,
     method: "getPuntoEmision",
@@ -244,14 +246,16 @@ function getPuntosEmision(frm) {
 }
 
 function getDatosCliente(frm) {
-  if (frm != undefined && frm.get_field("cliente").value != undefined)
+   
+  if (  frm.doc.cliente!= undefined)
     frappe.call({
       doc: frm.doc,
       method: "getDatosCliente",
-      args: { nombre: frm.get_field("cliente").value },
+      args: { name: frm.doc.cliente },
       callback: r => {
-        frm.clear_table("infoadicional");
-        frm.add_child('infoadicional', { nombre: 'Correo', valor: r.message[0]  }); 
+        console.log(r.message);
+         frm.clear_table("infoadicional");
+         frm.add_child('infoadicional', { nombre: 'Correo', valor: r.message.correo }); 
       }
     });
 }
