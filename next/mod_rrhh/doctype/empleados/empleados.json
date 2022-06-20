@@ -1,29 +1,35 @@
 {
- "autoname": "field:nombre",
+ "actions": [],
+ "autoname": "naming_series:",
  "creation": "2020-01-05 12:14:56.679619",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "fecha",
+  "cedula",
   "nombre",
   "celular",
   "telefono",
   "direccion",
   "genero",
   "cargorrhh",
-  "compleanios"
+  "compleanios",
+  "naming_series"
  ],
  "fields": [
   {
-   "fieldname": "fecha",
+   "fieldname": "cedula",
    "fieldtype": "Data",
-   "label": "Cedula"
+   "in_list_view": 1,
+   "label": "Cedula",
+   "reqd": 1
   },
   {
    "fieldname": "nombre",
    "fieldtype": "Data",
-   "label": "Nombre",
+   "in_list_view": 1,
+   "label": "Nombres",
+   "reqd": 1,
    "unique": 1
   },
   {
@@ -57,11 +63,18 @@
    "fieldname": "compleanios",
    "fieldtype": "Date",
    "label": "Cumple\u00f1os"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "options": "EMP-",
+   "read_only": 1
   }
  ],
- "modified": "2020-04-23 17:58:11.673060",
+ "links": [],
+ "modified": "2022-06-20 06:04:28.509233",
  "modified_by": "Administrator",
- "module": "Next",
+ "module": "mod_rrhh",
  "name": "Empleados",
  "owner": "Administrator",
  "permissions": [
@@ -91,7 +104,9 @@
   }
  ],
  "quick_entry": 1,
+ "search_fields": "cedula,nombre",
  "sort_field": "modified",
  "sort_order": "DESC",
+ "title_field": "nombre",
  "track_changes": 1
 }

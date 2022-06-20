@@ -12,3 +12,4 @@ mod_bancos
 mod_cajas
 mod_conta
 mod_credito
+mod_rrhh

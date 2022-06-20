@@ -4,5 +4,5 @@
 # import frappe
 from frappe.model.document import Document
 
-class CierreCajaGenera(Document):
+class apertura_caja(Document):
 	pass

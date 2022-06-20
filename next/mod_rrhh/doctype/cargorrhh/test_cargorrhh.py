@@ -4,5 +4,5 @@
 # import frappe
 import unittest
 
-class TestCierreCajaGenera(unittest.TestCase):
+class TestCargoRRHH(unittest.TestCase):
 	pass

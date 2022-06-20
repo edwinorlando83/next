@@ -40,9 +40,36 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": " EgresosCaja",
+   "link_to": "EgresosCaja",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cierre Caja",
+   "link_to": "Cierre Caja",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cierre Caja Genera",
+   "link_to": "Cierre Caja Genera",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-06-19 13:55:40.931526",
+ "modified": "2022-06-20 05:52:24.304317",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "mod_bancos",
