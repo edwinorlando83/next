@@ -31,19 +31,7 @@ frappe.ui.form.on("Factura en Ventas", {
 
  
   },
-  insert: function(frm){
-    frappe.confirm(
-      __('Desea generar esta factura como Electrónica ?'),
-      function() {
-        frm.eslectronica=1
-      },
-      function() {
-        frm.eslectronica=0
-      },
-  ); 
-		 
-
-	},
+ 
   refresh: function(frm) {
     frmVentas = frm;
   },
@@ -264,14 +252,16 @@ function getDatosCliente(frm) {
 }
 
 
-function usa_facelec(){
-   
+function usa_facelec(){   
   frappe.call({
 		"method": "next.utilidades.utils.usa_facelec" ,
 		freeze: true,
 		callback: function (r) {			 
-      cur_frm.toggle_display(['eslectronica', 'formapago','infoadicional'],r.message == 1);
-  
+      cur_frm.toggle_display([  'formapago','infoadicional','sec_sri'],r.message == 1);
+      cur_frm.toggle_display(['num_fac'   ],r.message == 0);
+      cur_frm.toggle_reqd('num_fac', r.message == 0);
+ 
+      cur_frm.doc.eslectronica = r.message;
 		}
 	});
 }

@@ -7,20 +7,16 @@
  "engine": "InnoDB",
  "field_order": [
   "estab",
-  "num_fac",
-  "col1",
-  "ptoemi",
-  "eslectronica",
-  "sec001",
-  "fechaemision",
   "cliente",
   "ncliente",
-  "pagoefectivo",
-  "col2",
+  "num_fac",
+  "col1",
+  "fechaemision",
+  "ptoemi",
   "propina",
-  "formapago",
   "listaprecios",
   "bajarstock",
+  "pagoefectivo",
   "s001",
   "bcdb",
   "colobser",
@@ -44,7 +40,8 @@
   "ret_iva",
   "col010",
   "ret_renta",
-  "salto010",
+  "sec_sri",
+  "formapago",
   "clavedeacceso",
   "fecha_auto",
   "mensaje",
@@ -66,7 +63,8 @@
   "secuencial2",
   "naming_series",
   "emisor",
-  "sec_interno"
+  "sec_interno",
+  "eslectronica"
  ],
  "fields": [
   {
@@ -80,7 +78,7 @@
    "columns": 1,
    "fieldname": "num_fac",
    "fieldtype": "Data",
-   "label": "Numero de Factura",
+   "label": "N\u00famero de Factura",
    "unique": 1
   },
   {
@@ -92,16 +90,6 @@
    "fieldtype": "Data",
    "hidden": 1,
    "label": "Punto de Emisi\u00f3n"
-  },
-  {
-   "default": "0",
-   "fieldname": "eslectronica",
-   "fieldtype": "Check",
-   "label": "Es Electr\u00f3nica"
-  },
-  {
-   "fieldname": "sec001",
-   "fieldtype": "Section Break"
   },
   {
    "columns": 1,
@@ -127,11 +115,7 @@
    "default": "0",
    "fieldname": "pagoefectivo",
    "fieldtype": "Check",
-   "label": "PAGO EN EFECTIVO"
-  },
-  {
-   "fieldname": "col2",
-   "fieldtype": "Column Break"
+   "label": "Pago en Efectivo"
   },
   {
    "fieldname": "propina",
@@ -294,12 +278,6 @@
    "read_only": 1
   },
   {
-   "depends_on": "eval:doc.eslectronica=='1'",
-   "fieldname": "salto010",
-   "fieldtype": "Section Break",
-   "label": "SRI - Estado de Facturaci\u00f3n electr\u00f3nica  "
-  },
-  {
    "fieldname": "clavedeacceso",
    "fieldtype": "Data",
    "label": "Clave de Acceso",
@@ -436,7 +414,7 @@
    "fetch_from": "cliente.nombres",
    "fieldname": "ncliente",
    "fieldtype": "Data",
-   "label": "Cliente",
+   "label": "Nombre del Cliente",
    "read_only": 1
   },
   {
@@ -444,12 +422,24 @@
    "fieldtype": "Int",
    "hidden": 1,
    "label": "secuencial"
+  },
+  {
+   "default": "0",
+   "fieldname": "eslectronica",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "eslectronica"
+  },
+  {
+   "fieldname": "sec_sri",
+   "fieldtype": "Section Break",
+   "label": "SRI - Estado de Facturaci\u00f3n electr\u00f3nica  "
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-20 07:44:45.002761",
+ "modified": "2022-06-20 08:11:04.635422",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
