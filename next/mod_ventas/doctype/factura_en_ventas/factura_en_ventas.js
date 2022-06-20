@@ -5,6 +5,9 @@ frappe.ui.form.on("Factura en Ventas", {
 
  
   onload: function(frm) {
+    usa_facelec();
+
+
     frm.set_query("producto", "detalles_facventas", function(doc, cdt, cdn) {
        return {
         query:
@@ -258,4 +261,17 @@ function getDatosCliente(frm) {
          frm.add_child('infoadicional', { nombre: 'Correo', valor: r.message.correo }); 
       }
     });
+}
+
+
+function usa_facelec(){
+   
+  frappe.call({
+		"method": "next.utilidades.utils.usa_facelec" ,
+		freeze: true,
+		callback: function (r) {			 
+      cur_frm.toggle_display(['eslectronica', 'formapago','infoadicional'],r.message == 1);
+  
+		}
+	});
 }

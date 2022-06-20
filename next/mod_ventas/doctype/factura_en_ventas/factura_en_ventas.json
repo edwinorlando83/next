@@ -422,6 +422,7 @@
   {
    "fieldname": "naming_series",
    "fieldtype": "Code",
+   "hidden": 1,
    "options": "VENT-.YYYY.-"
   },
   {
@@ -448,7 +449,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-19 18:42:39.870328",
+ "modified": "2022-06-20 07:44:45.002761",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",

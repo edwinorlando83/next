@@ -18,6 +18,14 @@ def getEmisor():
 def setEmisor(doc):    
     doc.emisor = getEmisor()
 
+@frappe.whitelist()
+def usa_facelec():
+    emisor_name =  getEmisor()
+    emisor = frappe.get_doc("Emisor",emisor_name)
+    return emisor.usa_facelec
+
+
+
 
 
 
