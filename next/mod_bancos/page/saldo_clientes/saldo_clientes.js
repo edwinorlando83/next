@@ -73,6 +73,7 @@ function getsaldo (inentidad ) {
 function drawDataSaldo(datos) {
 
 	let html = `<div class="alert alert-warning">
+	  Cliente: <b> ${datos.cliente.nombres} </b>  CI/RUC: <b> ${datos.cliente.ruc} </b>
 	 Saldo total:$ ${formatMoney(datos.saldo, ".", ",") } 
 	
 	</div> `;

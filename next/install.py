@@ -3,8 +3,8 @@ import frappe
 def after_install ():
     config_app()
 
-def boot_session():
-    frappe.defaults.set_user_default("unidad", "U")
+#def boot_session():
+#    frappe.defaults.set_user_default("unidad", "U")
 
 def config_app():
     impu = frappe.new_doc("Impuestos Venta")
