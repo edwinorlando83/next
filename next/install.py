@@ -7,6 +7,10 @@ def after_install ():
 #    frappe.defaults.set_user_default("unidad", "U")
 
 def config_app():
+    frappe.db.set_value('System Settings', None, 'allow_login_using_user_name', 1)
+    frappe.db.set_value('System Settings', None, 'app_name', 'LexIE')
+    frappe.db.set_value('Website Settings', None, 'disable_signup', 1)
+   
     impu = frappe.new_doc("Impuestos Venta")
     impu.nombre = "IVA 0%"
     impu.tarifa = 0.0
@@ -33,4 +37,19 @@ def config_app():
     caja = frappe.new_doc("lista_cajas")
     caja.nombre = "CAJA 1"
     caja.insert()
+
+    roles=['CONTABILIDAD']
+    rol=frappe.new_doc('Role Profile')     
+    rol.role_profile="AdminEmpresa"
+    rol.save()
+    ix=1
+    for r in roles:
+            hr=frappe.new_doc('Has Role')
+            hr.parent= rol.name
+            hr.role=r
+            hr.parentfield='roles'
+            hr.parenttype='Role Profile'
+            hr.idx=ix
+            hr.save()
+            ix=ix+1
  
