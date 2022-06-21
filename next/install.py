@@ -52,4 +52,13 @@ def config_app():
             hr.idx=ix
             hr.save()
             ix=ix+1
+    
+    modprof = frappe.new_doc("Module Profile")
+    modprof.module_profile_name = "ModEmpresa"
+    modulosNoOcupa=["Workflow","Integrations","Custom","Contabilidad","Website","jaap","Core","Social","movil","Event Streaming"]
+    for md in modulosNoOcupa:
+        modprof.append("block_modules", {"module": md} )
+    modprof.insert()
+
+
  
