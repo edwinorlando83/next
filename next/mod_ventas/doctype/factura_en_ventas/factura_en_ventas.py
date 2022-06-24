@@ -182,6 +182,7 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
 
 @frappe.whitelist()
 def getIvaTarifa (inproducto):
+    if inproducto:
         obj_tarifa = frappe.db.sql(""" SELECT tarifa FROM  `tabImpuestos Venta` where nombre = (SELECT impuesto FROM  tabProductos where name =%s) """,inproducto)
         return obj_tarifa[0][0]
 
