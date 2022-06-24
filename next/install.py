@@ -38,7 +38,7 @@ def config_app():
     caja.nombre = "CAJA 1"
     caja.insert()
 
-    roles=['CONTABILIDAD']
+    roles=['CONTABILIDAD','EMPRESA - ADMINISTRADOR','Accounts User','Translator']
     rol=frappe.new_doc('Role Profile')     
     rol.role_profile="AdminEmpresa"
     rol.save()

@@ -32,7 +32,7 @@ frappe.ui.form.on("detalles_faccompras", {
 
   producto: function(frm, cdt, cdn) {
     const doc = frappe.get_doc(cdt, cdn);
-    if(doc != undefined)
+    if(doc != undefined && doc.producto != undefined )
     getPrecioEiva(frm, doc.producto, cdt, cdn);
   }
 });
