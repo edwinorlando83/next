@@ -25,9 +25,21 @@ class FacturadeCompras(Document):
                 self.saldo=0.0
 
 def updateStock(doc):
+
+
     if doc.incrementarstock == 1: 
-        sqlup=" update tabproducto_almacen p inner join  tabdetalles_faccompras t on (  t.parent = '"+doc.name+"' and t.producto = p.parent  ) inner join `tabFactura de Compras` fac on ( fac.name = t.parent  and fac.estab = p.almacen )  set p.cantidad = p.cantidad +  t.cantidad    "
-        frappe.db.sql(sqlup)
+        for item in doc.detalles_faccompras:
+            producto = frappe.get_doc("Productos",item.producto)         
+            proalmacen =     frappe.db.exists("producto_almacen", {"parent":producto.name, "almacen": doc.almacen  })
+            if not proalmacen :
+                producto.appened("producto_almacen", {"almacen":doc.almacen,"cantidad":item.cantidad})
+                
+            else:
+                proalmacen.cantidad = proalmacen.cantidad + item.cantidad
+                
+            producto.save()          
+
+ 
 
 def RegistarIngresoProductos(doc):
     if doc.incrementarstock == 1:

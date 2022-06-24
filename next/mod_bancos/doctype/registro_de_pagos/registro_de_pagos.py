@@ -17,15 +17,21 @@ class RegistrodePagos(Document):
 	def getdatosFacturaInventarios(self,name):
 		factura=frappe.get_doc('Factura Compras',name)
 		return factura
+	
+	def before_update(self):
+		if self.docstatus == 1:
+			sqlup="UPDATE  `tabFactura en Ventas` T1  INNER JOIN   `tabdetallepago_fac_ventas` T2    ON T1.name = T2.factura SET T1.saldo= T1.saldo - T2.cantidad WHERE T2.parent =   '"+doc.name+"' "
+			frappe.db.sql(sqlup)
 
 @frappe.whitelist()
 def getFacturasGastoPendientesdePago(doctype, txt, searchfield, start, page_len, filters):
-	proveedores= filters.get('proveedores')
-	sql = " select   name, CONCAT('Total:',format(importetotal,2),'   Saldo:',format(saldo,2)) AS resumen   FROM  `tabFactura Compras Gastos` where  proveedor ='{0}'   and saldo <> 0 ".format(proveedores)
-	return frappe.db.sql(sql)
+	if filters.get('proveedores'):
+		proveedores= filters.get('proveedores')
+		sql = " select   name,nproveedor, CONCAT('Total:',format(importetotal,2),'   Saldo:',format(saldo,2)) AS resumen   FROM  `tabFactura Compras Gastos` where  proveedor ='{0}'   and saldo <> 0 ".format(proveedores)
+		return frappe.db.sql(sql)
 
 @frappe.whitelist()
 def getFacturasPendientesdePago(doctype, txt, searchfield, start, page_len, filters):
 	proveedores= filters.get('proveedores')
-	sql = " select   name, CONCAT('Total:',format(importetotal,2),'   Saldo:',format(saldo,2)) AS resumen   FROM  `tabFactura de Compras` where  proveedor ='{0}'   and saldo <> 0 ".format(proveedores)
+	sql = " select   name,nproveedor, CONCAT('Total:',format(importetotal,2),'   Saldo:',format(saldo,2)) AS resumen   FROM  `tabFactura de Compras` where  proveedor ='{0}'   and saldo <> 0 ".format(proveedores)
 	return frappe.db.sql(sql)

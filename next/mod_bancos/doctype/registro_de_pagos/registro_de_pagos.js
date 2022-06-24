@@ -7,20 +7,23 @@ frappe.ui.form.on('Registro de Pagos', {
 	},
 	validate: function (frm) {
 		validaciones();
+		validarSaldos();
 	},
 	onload: function (frm) {
 
 
-		frm.set_query('factura', 'detallepago_fac_gastos', function (doc) {
+		frm.set_query('factura', 'factura_compras_gastos', function ( ) {
 			return {
-				query: "next.next.doctype.registro_de_pagos.registro_de_pagos.getFacturasGastoPendientesdePago",
-				filters: { "proveedores": frm.doc.clientes }
+				query: "next.mod_bancos.doctype.registro_de_pagos.registro_de_pagos.getFacturasGastoPendientesdePago",
+				filters: { "proveedores": frm.doc.proveedores }
 			};
 		});
+
+		
 		frm.set_query('factura', 'detallepago_fac_compras', function (doc) {
 			return {
-				query: "next.next.doctype.registro_de_pagos.registro_de_pagos.getFacturasPendientesdePago",
-				filters: { "proveedores": frm.doc.clientes }
+				query: "next.mod_bancos.doctype.registro_de_pagos.registro_de_pagos.getFacturasPendientesdePago",
+				filters: { "proveedores": frm.doc.proveedores }
 			};
 		});
 
@@ -28,7 +31,7 @@ frappe.ui.form.on('Registro de Pagos', {
 
 });
 
-function validaciones(){
+function validaciones() {
 	let suma = 0;
 	$.each(cur_frm.doc.detalle_pagos, function (i, row) {
 
@@ -181,12 +184,42 @@ frappe.ui.form.on('detallepago_fac_gastos', {
 
 frappe.ui.form.on('detallepago_fac_compras', {
 
-	refresh: function (frm) {
+	factura: function (frm, cdt, cdn) {
 
+	}
+	,
+	valor_apagar: function (frm, cdt, cdn) {
+		calcula_total();
 	}
 
 });
 
+function calcula_total() {
+	let t_total = 0;
+	$.each(cur_frm.doc.detallepago_fac_compras, function (i, row) {
+		t_total += row.valor_apagar;
+	});
+	cur_frm.doc.detalle_pagos[0].cantidad = t_total;
+
+	cur_frm.refresh_field('detalle_pagos');
+
+}
+
+function validarSaldos(){
+	let t_total = 0;
+	$.each(cur_frm.doc.detallepago_fac_compras, function (i, row) {
+		t_total += row.valor_apagar;
+	});
+	let t_total1 = 0;
+	$.each(cur_frm.doc.detalle_pagos, function (i, row) {
+		t_total1 += row.cantidad;
+	});
+
+	if(t_total1 != t_total && cur_frm.doc.tipo=="COMPRAS"){
+		frappe.throw("La cantidad especificada en formas de pago, no coincide con los valores a pagar en listado de facturas ")
+	}
+
+}
 function getdatosFacturaGastos(frm, doc, cdt, cdn) {
 
 	if (doc.factura !== undefined && doc.factura !== null) {
@@ -215,11 +248,8 @@ function getdatosFacturaInventarios(frm, doc, cdt, cdn) {
 			method: "getdatosFacturaInventarios",
 			args: { name: doc.factura },
 			callback: r => {
-
-				frappe.model.set_value(cdt, cdn, "totalfactura", r.message.importetotal);
-				frappe.model.set_value(cdt, cdn, "saldo", r.message.saldo);
-				//  frappe.model.set_value(cdt, cdn, "preciounitario", r.message[0]);
-				//  frappe.model.set_value(cdt, cdn, "esservicio", r.message[2]);
+				frm.add_child('detallepago_fac_compras', { totalfactura: r.message.importetotal, saldo: r.message.saldo, valor_apagar: r.message.saldo });
+				// frm.refresh_field('gastos_act3');
 
 			}
 		});

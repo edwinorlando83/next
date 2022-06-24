@@ -11,6 +11,7 @@
   "cargos",
   "col001",
   "proveedores",
+  "nproveedor",
   "descripcion",
   "sec004",
   "detallepago_fac_compras",
@@ -113,11 +114,18 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fetch_from": "proveedores.nombres",
+   "fieldname": "nproveedor",
+   "fieldtype": "Data",
+   "label": "Nombre Proveedor",
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-19 14:22:03.283054",
+ "modified": "2022-06-24 14:41:13.653097",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "Registro de Pagos",
