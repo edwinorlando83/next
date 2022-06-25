@@ -318,18 +318,9 @@ def registarCobro(doc):
 def RegistarSalidaProductos(doc):
     if doc.bajarstock == 1:
         for pro in doc.detalles_facventas:
-            if pro.esservicio == 0:      
-                kardex = frappe.new_doc("Kardex")
-                kardex.fecha = datetime.datetime.now()
-                kardex.detalle = "VENTA"
-                kardex.almacen = doc.estab
-                kardex.productos = pro.producto
-                kardex.valoru = pro.preciounitario
-                kardex.cantidad = pro.cantidad
-                kardex.total = pro.preciounitario * pro.cantidad
-                kardex.factura_venta = doc.name
-                kardex.docstatus = 1
-                kardex.insert()
+            if pro.esservicio == 0:
+                insert_kardex( "VENTA", doc.estab,pro.producto,pro.preciounitario, pro.cantidad,doc.name )
+ 
 
 def ComprobarStock(doc):
     msg=""

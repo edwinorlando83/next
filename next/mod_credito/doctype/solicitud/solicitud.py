@@ -6,6 +6,7 @@ from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
 import datetime
+from next.utilidades.utils import *
 
 class Solicitud(Document):
 	def on_update(self):
@@ -51,18 +52,9 @@ def ComprobarStock(doc):
 def RegistarSalidaProductos(doc):
     if doc.bajarstock == 1:
         for pro in doc.detalle_solicitudcred:
-            if pro.esservicio == 0:      
-                kardex = frappe.new_doc("Kardex")
-                kardex.fecha = doc.fechaemision
-                kardex.detalle = "SOLICITUD DE CREDITO"
-                kardex.almacen = doc.estab
-                kardex.productos = pro.producto
-                kardex.valoru = pro.preciounitario
-                kardex.cantidad = pro.cantidad
-                kardex.total = pro.preciounitario * pro.cantidad
-                kardex.solicitud = doc.name
-                kardex.docstatus = 1
-                kardex.insert()
+            if pro.esservicio == 0: 
+                insert_kardex( "SOLICITUD DE CREDITO", doc.estab,pro.producto,pro.preciounitario, pro.cantidad,doc.name )     
+
 
 def updateStock(doc):
     if doc.bajarstock == 1:

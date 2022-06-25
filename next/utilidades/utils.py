@@ -1,6 +1,6 @@
 from __future__ import unicode_literals
 import frappe 
-
+import datetime
  
 def getcodigo(doc):
     if not doc.emisor:			 
@@ -23,6 +23,30 @@ def usa_facelec():
     emisor_name =  getEmisor()
     emisor = frappe.get_doc("Emisor",emisor_name)
     return emisor.usa_facelec
+
+def insert_kardex(tipo,almacen,producto,preciounitario,cantidad,doc_name):
+    kardex = frappe.new_doc("Kardex")
+    kardex.almacen = almacen
+    kardex.fecha = datetime.datetime.now()
+    kardex.detalle = tipo 
+    kardex.producto = producto 
+    kardex.valoru = preciounitario
+    kardex.cantidad = cantidad
+    kardex.total = preciounitario * cantidad
+    if tipo == "COMPRAS":
+        kardex.factura_compra = doc_name    
+    if tipo == "SOLICITUD DE CREDITO":
+        kardex.solicitud = doc_name         
+    if tipo == "Inventario Incial":
+        kardex.inventarioinicial = doc_name 
+    if tipo == "VENTA":
+        kardex.factura_venta = doc_name 
+        kardex.cantidad = cantidad * -1
+    
+
+    kardex.insert()
+    kardex.docstatus = 1
+    kardex.save()
 
 
 

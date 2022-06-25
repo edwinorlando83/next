@@ -6,6 +6,8 @@ from __future__ import unicode_literals
 import frappe
 from frappe.model.document import Document
 import datetime
+from next.utilidades.utils import *
+
 class InventarioInicial(Document):
 
     def validate(self):
@@ -14,42 +16,10 @@ class InventarioInicial(Document):
             sumtotal += pro.precio_valorado * pro.cantidad
         self.costototal= sumtotal
 
-    def on_update (doc):
- 
-        if doc.docstatus == 1:
-            #sqlup="update tabProductos p inner join  tabii_producto t on (  t.parent = '"+self.name+"' and t.producto = p.name )  set p.cantidad = p.cantidad +  t.cantidad"
-            #frappe.db.sql(sqlup)
-            for pro in doc.ii_producto:                                
-                producto = frappe.get_doc("Productos", pro.producto) 
-                contar = 0
-                for proalmacen in producto.producto_almacen:                     
-                    if proalmacen.almacen == doc.almacen:
-                        contar = contar +1 
-                        proalmacenExiste = frappe.get_doc("producto_almacen",proalmacen.name )
-                        if proalmacenExiste is not None :
-                                proalmacenExiste.cantidad =  proalmacenExiste.cantidad  + pro.cantidad
-                                proalmacenExiste.save()
-                                #frappe.throw("proalmacenExiste is not None    " )
-
-                     
-                if contar == 0:
-                    producto_almacen = producto.append("producto_almacen", {})              
-                    producto_almacen.cantidad = pro.cantidad   
-                    producto_almacen.almacen = doc.almacen  
-                    producto.save()   
-
-                kardex = frappe.new_doc("Kardex")
-                kardex.fecha = datetime.datetime.now()
-                kardex.detalle = "Inventario Incial"
-                kardex.almacen = doc.almacen
-                kardex.productos = pro.producto
-                kardex.valoru = pro.precio_valorado
-                kardex.cantidad = pro.cantidad
-                kardex.total = pro.precio_valorado * pro.cantidad
-                kardex.inventarioinicial = doc.name
-                kardex.docstatus = 1
-                kardex.insert()
-
+    def on_update (doc): 
+        if doc.docstatus == 1:      
+            insert_kardex( "Inventario Incial", doc.estab,doc.producto,doc.preciounitario, doc.cantidad,doc.name )
+             
 
 
 

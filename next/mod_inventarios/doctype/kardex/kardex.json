@@ -8,19 +8,20 @@
  "field_order": [
   "fecha",
   "almacen",
-  "productos",
+  "producto",
+  "nproducto",
   "detalle",
   "column_break_5",
   "cantidad",
   "valoru",
   "total",
   "factura_venta",
-  "naming_series",
   "inventarioinicial",
   "amended_from",
   "factura_compra",
   "solicitud",
-  "emisor"
+  "emisor",
+  "naming_series"
  ],
  "fields": [
   {
@@ -33,15 +34,9 @@
   {
    "fieldname": "almacen",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Almacen",
-   "options": "Almacenes"
-  },
-  {
-   "fieldname": "productos",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Producto",
-   "read_only": 1,
+   "options": "Almacenes",
    "reqd": 1
   },
   {
@@ -88,7 +83,7 @@
    "fieldtype": "Code",
    "hidden": 1,
    "label": "naming_series",
-   "options": "KARDEX-"
+   "options": "KDX-"
   },
   {
    "fieldname": "inventarioinicial",
@@ -123,12 +118,28 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fieldname": "producto",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Producto",
+   "options": "Productos",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "producto.nombre",
+   "fieldname": "nproducto",
+   "fieldtype": "Read Only",
+   "label": "Nombre Producto "
   }
  ],
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-17 20:09:03.477411",
+ "modified": "2022-06-24 19:39:56.570039",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Kardex",
@@ -161,5 +172,6 @@
   }
  ],
  "sort_field": "fecha",
- "sort_order": "ASC"
+ "sort_order": "ASC",
+ "title_field": "producto"
 }

@@ -16,44 +16,20 @@ class FacturadeCompras(Document):
         #self.sec_interno = int(intcodigo_pk)
         #self.codigo_pk = 'COMP-'+ intcodigo_pk.zfill(6)
 
-    def on_update(self):
-        if self.docstatus==1:			
-            updateStock(self)
+    def on_update(self): 
             RegistarIngresoProductos(self)
             if self.pagoefectivo == 1:
                 registarPago(self)
                 self.saldo=0.0
 
-def updateStock(doc):
-
-
-    if doc.incrementarstock == 1: 
-        for item in doc.detalles_faccompras:
-            producto = frappe.get_doc("Productos",item.producto)         
-            proalmacen =     frappe.db.exists("producto_almacen", {"parent":producto.name, "almacen": doc.almacen  })
-            if not proalmacen :
-                producto.appened("producto_almacen", {"almacen":doc.almacen,"cantidad":item.cantidad})
-                
-            else:
-                proalmacen.cantidad = proalmacen.cantidad + item.cantidad
-                
-            producto.save()          
+     
 
  
 
 def RegistarIngresoProductos(doc):
-    if doc.incrementarstock == 1:
+    if doc.docstatus==1 and doc.incrementarstock == 1:
         for pro in doc.detalles_faccompras:
-            kardex = frappe.new_doc("Kardex")
-            kardex.fecha = datetime.datetime.now()
-            kardex.detalle = "COMPRAS"
-            kardex.productos = pro.producto
-            kardex.valoru = pro.preciounitario
-            kardex.cantidad = pro.cantidad
-            kardex.total = pro.preciounitario * pro.cantidad
-            kardex.factura_compra = doc.name
-            kardex.docstatus = 1
-            kardex.insert()
+            insert_kardex( "COMPRAS", doc.estab,pro.producto,pro.preciounitario, pro.cantidad,doc.name )
 
 def registarPago(doc):
         rc = frappe.new_doc("Registro de Pagos")
