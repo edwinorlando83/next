@@ -34,6 +34,11 @@ def config_app():
     unid.codigo = "U"
     unid.insert()
 
+    lp = frappe.new_doc("Lista de Precios")
+    lp.nombre = "VENTAS" 
+    lp.insert()
+
+
     caja = frappe.new_doc("lista_cajas")
     caja.nombre = "CAJA 1"
     caja.insert()

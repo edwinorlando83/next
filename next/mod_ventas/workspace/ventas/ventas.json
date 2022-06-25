@@ -22,9 +22,18 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de Precios",
+   "link_to": "Lista de Precios",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-06-21 07:07:18.088769",
+ "modified": "2022-06-25 16:33:08.813564",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Ventas",

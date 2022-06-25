@@ -138,7 +138,6 @@ class FacturaenVentas(Document):
     def on_update(self):
         
         if self.docstatus==1:                      
-            updateStock(self)
             RegistarSalidaProductos(self)
             if self.eslectronica == 1:
                 ec.genenarXmlFacturas(self.clavedeacceso)   
@@ -167,7 +166,7 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
     sql = """ 	select p.name,  nombre, codigo , p.impuesto ,pa.cantidad 
             from tabProductos p 
             inner join tabproducto_almacen pa on  ( p.name = pa.parent  )
-            inner join tablistaprecios_productos lp on ( lp.productos = p.name  )
+            LEFT join tablistaprecios_productos lp on ( lp.productos = p.name  )
            where lp.parent = '{0}'   and  pa.almacen = '{1}'   {2}        
 			union all         
           select p.name, p.nombre, p.codigo  , p.impuesto , 0
@@ -337,12 +336,7 @@ def ComprobarStock(doc):
             frappe.throw("El producto: " + pro.producto + " no tiene un stock en el almacen: " + doc.estab)
 
     
-
-def updateStock(doc):
-    if doc.bajarstock == 1:
-        sqlup=" update tabproducto_almacen p inner join  tabdetalles_facventas t on (  t.parent = '"+doc.name+"' and t.producto = p.parent  ) inner join `tabFactura en Ventas` fac on ( fac.name = t.parent  and fac.estab = p.almacen )  set p.cantidad = p.cantidad -  t.cantidad    "
-        frappe.db.sql(sqlup)
-
+ 
 
 def generarnumNC(doc):
         random.seed()

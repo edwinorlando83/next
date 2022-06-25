@@ -197,6 +197,7 @@
    "description": "SI establece AQU\u00cd el precio no se necesita crear lista de precios",
    "fieldname": "precio",
    "fieldtype": "Currency",
+   "hidden": 1,
    "label": "Precio de Venta",
    "precision": "2"
   },
@@ -211,7 +212,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-24 13:58:50.006175",
+ "modified": "2022-06-25 17:14:02.868796",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

@@ -15,6 +15,7 @@ class Productos(Document):
         #self.sec_interno = int(intcodigo_pk)
         #self.codigo_pk = 'PROD-'+ intcodigo_pk.zfill(6)
 
+
 @frappe.whitelist()     
 def movil_get_productos(  ):      
     sql = """ select p.name, d.productos , d.precio , d.iva , d.subtotal , p.imagen from  nextdb.tablistaprecios_productos d inner join nextdb.`tabLista de Precios` l on ( d.parent  = l.name) inner join nextdb.tabProductos p on ( d.productos  = p.name  ) where preciomovil = 1"""     

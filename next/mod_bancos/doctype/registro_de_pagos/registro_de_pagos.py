@@ -20,12 +20,13 @@ class RegistrodePagos(Document):
         factura = frappe.get_doc('Factura Compras', name)
         return factura
 
-    def before_update(self):
+    def on_update(self):
         if self.docstatus == 1:
             sqlup = """ update `tabFactura de Compras` c
 			inner join tabdetallepago_fac_compras d on ( c.name= d.factura)
-			set c.saldo = c.saldo - d.saldo 
-			where parent = '{0}' """.format(self.name)
+			set c.saldo = c.saldo - d.valor_apagar 
+			where d.parent = '{0}' """.format(self.name)
+            
             frappe.db.sql(sqlup)
 
 

@@ -15,7 +15,7 @@ class Kardex(Document):
 				producto.append("producto_almacen", {"almacen":self.almacen,"cantidad":self.cantidad})	
 				producto.save() 			
 			else:
-				proalmacen = frappe.get_doc("producto_almacen", {"parent":self.producto, "almacen": self.almacen  })				
-				proalmacen.cantidad = proalmacen.cantidad + self.cantidad	
+				proalmacen = frappe.get_doc("producto_almacen", {"parent":self.producto, "almacen": self.almacen  })				 
+				proalmacen.cantidad = proalmacen.cantidad + self.cantidad					 
 				proalmacen.save()			
 			      
