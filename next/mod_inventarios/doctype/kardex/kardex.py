@@ -8,13 +8,14 @@ from frappe.model.document import Document
 
 class Kardex(Document):
 	def on_update(self):
-		if self.docstatus == 1:
-			producto = frappe.get_doc("Productos",self.producto)         
-			proalmacen =     frappe.db.exists("producto_almacen", {"parent":producto.name, "almacen": self.almacen  })
+		if self.docstatus == 1:		  
+			proalmacen =     frappe.db.exists("producto_almacen", {"parent":self.producto, "almacen": self.almacen  })			 
 			if not proalmacen :
-				producto.append("producto_almacen", {"almacen":self.almacen,"cantidad":self.cantidad})
-				
+				producto = frappe.get_doc("Productos",self.producto) 
+				producto.append("producto_almacen", {"almacen":self.almacen,"cantidad":self.cantidad})	
+				producto.save() 			
 			else:
-				proalmacen.cantidad = proalmacen.cantidad + self.cantidad
-				
-			producto.save()       
+				proalmacen = frappe.get_doc("producto_almacen", {"parent":self.producto, "almacen": self.almacen  })				
+				proalmacen.cantidad = proalmacen.cantidad + self.cantidad	
+				proalmacen.save()			
+			      

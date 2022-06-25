@@ -73,10 +73,8 @@
   {
    "fieldname": "factura_venta",
    "fieldtype": "Link",
-   "hidden": 1,
    "label": "Factura",
-   "options": "Factura en Ventas",
-   "read_only": 1
+   "options": "Factura en Ventas"
   },
   {
    "fieldname": "naming_series",
@@ -139,7 +137,7 @@
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-24 19:39:56.570039",
+ "modified": "2022-06-25 10:25:28.943027",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Kardex",

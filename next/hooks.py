@@ -17,6 +17,10 @@ doctype_js ={"Clientes" : "public/js/utils.js",
              "Factura Compras Gastos" : "public/js/utils.js",
              "Proveedores" : "public/js/utils.js"}  
 
+
+#setup_wizard_requires = "assets/next/js/setup_wizard.js"
+#setup_wizard_stages = "next.install.get_setup_stages"
+
 # Includes in <head>
 # ------------------
 
