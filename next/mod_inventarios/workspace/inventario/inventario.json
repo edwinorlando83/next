@@ -94,9 +94,26 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reportes",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "stock",
+   "link_to": "stock",
+   "link_type": "Report",
+   "onboard": 1,
+   "type": "Link"
   }
  ],
- "modified": "2022-06-14 09:50:30.474595",
+ "modified": "2022-06-25 12:27:14.976378",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Inventario",

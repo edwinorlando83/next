@@ -50,8 +50,9 @@ frappe.ui.form.on('detallepago_fac_ventas', {
 		const doc = frappe.get_doc(cdt, cdn);
 		if (doc !== undefined && doc !== null) {
 			verificarCantidad(frm, doc, cdt, cdn);
+			calcula_total();
 		}
-	}
+	} 
  
 });
 
@@ -101,3 +102,15 @@ frappe.ui.form.on('detalle_pagos', {
 		 
 	}
 });
+
+
+function calcula_total() {
+	let t_total = 0;
+	$.each(cur_frm.doc.detallepago_fac_ventas, function (i, row) {
+		t_total += row.cantidad;
+	});
+	cur_frm.doc.detalle_pagos[0].cantidad = t_total;
+
+	cur_frm.refresh_field('detalle_pagos');
+
+}
