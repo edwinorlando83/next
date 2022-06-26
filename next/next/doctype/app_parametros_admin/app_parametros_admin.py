@@ -13,3 +13,13 @@ class app_parametros_admin(Document):
 		with open("/home/frappe/frappe-bench/apps/next/datatraduccion.json", "w") as outfile:
 			json.dump(lst, outfile)
 		return "Exportado Correctamnete"
+	
+	@frappe.whitelist()
+	def import_tra(self):
+		with open('/home/frappe/frappe-bench/apps/next/datatraduccion.json', 'r') as openfile:
+			json_object = json.load(openfile)
+			for rw in json_object:
+				tra = frappe.new_doc("Translation")
+				tra.source_text = rw.source_text
+				tra.translated_text = rw.translated_text
+				tra.insert()

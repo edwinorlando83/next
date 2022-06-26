@@ -66,8 +66,8 @@ def config_app():
         modprof.append("block_modules", {"module": md} )
     modprof.insert()
 
-    with open('sample.json', 'r') as openfile:
-        json_object = json.load("/home/frappe/frappe-bench/apps/next/datatraduccion.json")
+    with open('/home/frappe/frappe-bench/apps/next/datatraduccion.json', 'r') as openfile:
+        json_object = json.load(openfile)
         for rw in json_object:
             tra = frappe.new_doc("Translation")
             tra.source_text = rw.source_text
