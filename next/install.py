@@ -1,4 +1,5 @@
 import frappe
+import json
 
 def after_install ():
     config_app()
@@ -64,6 +65,14 @@ def config_app():
     for md in modulosNoOcupa:
         modprof.append("block_modules", {"module": md} )
     modprof.insert()
+
+    with open('sample.json', 'r') as openfile:
+        json_object = json.load("/home/frappe/frappe-bench/apps/next/datatraduccion.json")
+        for rw in json_object:
+            tra = frappe.new_doc("Translation")
+            tra.source_text = rw.source_text
+            tra.translated_text = rw.translated_text
+            tra.insert()
 
 
  
