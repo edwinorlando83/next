@@ -70,8 +70,8 @@ def config_app():
         json_object = json.load(openfile)
         for rw in json_object:
             tra = frappe.new_doc("Translation")
-            tra.source_text = rw.source_text
-            tra.translated_text = rw.translated_text
+            tra.source_text = rw["source_text"]
+            tra.translated_text = rw["translated_text"]
             tra.insert()
 
 
