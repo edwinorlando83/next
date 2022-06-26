@@ -1,0 +1,76 @@
+{
+ "actions": [],
+ "creation": "2019-04-25 17:09:17.219739",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "productos",
+  "nproducto",
+  "precio",
+  "col1",
+  "iva",
+  "subtotal",
+  "ivaporcentaje"
+ ],
+ "fields": [
+  {
+   "fieldname": "productos",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Producto",
+   "options": "Productos",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "productos.nombre",
+   "fieldname": "nproducto",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Nombre Producto"
+  },
+  {
+   "fieldname": "precio",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Precio (Con IVA)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "iva",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "IVA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "subtotal",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "SubTotal (Sin IVA)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ivaporcentaje",
+   "fieldtype": "Float",
+   "label": "% IVA",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2022-06-26 14:37:24.727130",
+ "modified_by": "Administrator",
+ "module": "mod_inventarios",
+ "name": "listaprecios_productos",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "track_changes": 1
+}

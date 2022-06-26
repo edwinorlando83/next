@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2020-10-11 17:18:27.803969",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "fecha",
+  "tipomov",
+  "valor",
+  "concepto",
+  "numero",
+  "fechareal",
+  "cargos"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "C\u00f3digo",
+   "options": "MB-"
+  },
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tipomov",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tipo de Movimiento",
+   "options": "Notas de D\u00e9bito\nNotas de Cr\u00e9dito\nDep\u00f3sitos\nCheques",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "concepto",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Concepto",
+   "reqd": 1
+  },
+  {
+   "fieldname": "numero",
+   "fieldtype": "Data",
+   "label": "Numero",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fechareal",
+   "fieldtype": "Date",
+   "label": "Fecha Real"
+  },
+  {
+   "fieldname": "cargos",
+   "fieldtype": "Link",
+   "label": "Cargo",
+   "options": "Cargos"
+  }
+ ],
+ "links": [],
+ "modified": "2022-06-26 14:34:39.670521",
+ "modified_by": "Administrator",
+ "module": "mod_bancos",
+ "name": "Movimientos Bancarios",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
