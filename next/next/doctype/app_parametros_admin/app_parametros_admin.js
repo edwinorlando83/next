@@ -15,6 +15,12 @@ frappe.ui.form.on('app_parametros_admin', {
 		  });
 	},
 	import_tra(frm) {
-
+		frappe.call({
+			doc: frm.doc,
+			method: "import_tra",			
+			callback: r => {      
+		         alert(r.message);
+			}
+		  });
 	}
 });

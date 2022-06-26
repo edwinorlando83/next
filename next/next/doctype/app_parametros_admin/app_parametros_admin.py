@@ -23,3 +23,4 @@ class app_parametros_admin(Document):
 				tra.source_text = rw.source_text
 				tra.translated_text = rw.translated_text
 				tra.insert()
+		return "Importado Correctamnete"
