@@ -12,18 +12,19 @@
   "nombre",
   "codigo",
   "impuesto",
-  "deshabilitado",
-  "poseelistamat",
   "precio",
   "salto1",
   "grupo_productos",
   "unidad",
+  "poseelistamat",
+  "deshabilitado",
   "section_break_10",
   "descripcion",
+  "column_break_15",
+  "codbarra",
   "sec001",
   "precio_venta",
   "precio_compra",
-  "codbarra",
   "sec002",
   "producto_almacen",
   "cantidad",
@@ -137,7 +138,7 @@
    "depends_on": "eval:doc.esservicio===0",
    "fieldname": "sec002",
    "fieldtype": "Section Break",
-   "label": "Cantidad Existente"
+   "label": "Stock"
   },
   {
    "depends_on": "eval:doc.esservicio===0",
@@ -207,12 +208,16 @@
    "label": "Codigo",
    "options": "PROD-",
    "read_only": 1
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-25 17:14:02.868796",
+ "modified": "2022-06-26 19:12:33.864026",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

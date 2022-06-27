@@ -58,18 +58,9 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Cierre Caja Genera",
-   "link_to": "Cierre Caja Genera",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
   }
  ],
- "modified": "2022-06-20 05:52:24.304317",
+ "modified": "2022-06-26 19:49:06.181484",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "mod_bancos",

@@ -6,10 +6,12 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "naming_series",
   "fecha",
-  "descripcion",
+  "naming_series",
+  "lista_cajas",
   "valor",
+  "column_break_4",
+  "descripcion",
   "amended_from",
   "emisor"
  ],
@@ -22,6 +24,7 @@
    "read_only": 1
   },
   {
+   "default": "Today",
    "fieldname": "fecha",
    "fieldtype": "Date",
    "in_list_view": 1,
@@ -57,11 +60,22 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fieldname": "lista_cajas",
+   "fieldtype": "Link",
+   "label": "lista_cajas",
+   "options": "lista_cajas",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-17 20:06:35.377412",
+ "modified": "2022-06-26 19:27:51.105026",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "EgresosCaja",

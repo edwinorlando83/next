@@ -9,10 +9,13 @@
   "naming_series",
   "fecha",
   "fechai",
-  "fechaf",
+  "column_break_5",
   "empleados",
+  "fechaf",
+  "lista_de_ingresos_y_egresos_section",
   "detallecierrecaja",
-  "emisor"
+  "emisor",
+  "data_9"
  ],
  "fields": [
   {
@@ -23,6 +26,7 @@
    "read_only": 1
   },
   {
+   "default": "Today",
    "fieldname": "fecha",
    "fieldtype": "Date",
    "in_list_view": 1,
@@ -63,10 +67,23 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "data_9",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "lista_de_ingresos_y_egresos_section",
+   "fieldtype": "Section Break",
+   "label": "Lista de Ingresos y Egresos"
   }
  ],
  "links": [],
- "modified": "2022-06-17 20:14:07.701579",
+ "modified": "2022-06-26 19:31:46.703466",
  "modified_by": "Administrator",
  "module": "mod_cajas",
  "name": "Cierre Caja",
