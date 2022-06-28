@@ -9,7 +9,6 @@
   "nombre",
   "direccion",
   "sec001",
-  "user_almacen",
   "datos_sri_section",
   "establecimiento",
   "column_break_7",
@@ -37,12 +36,6 @@
    "fieldtype": "Section Break",
    "hidden": 1,
    "label": "Solo pueden acceder a este almac\u00e9n los usuarios"
-  },
-  {
-   "fieldname": "user_almacen",
-   "fieldtype": "Table",
-   "label": "Usuarios",
-   "options": "user_almacen"
   },
   {
    "collapsible": 1,
@@ -75,12 +68,12 @@
    "fieldname": "emisor",
    "fieldtype": "Link",
    "hidden": 1,
-   "label": "Emisor",
+   "label": "Emiso",
    "options": "Emisor"
   }
  ],
  "links": [],
- "modified": "2022-06-17 20:06:00.092345",
+ "modified": "2022-06-28 17:48:47.724709",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Almacenes",
