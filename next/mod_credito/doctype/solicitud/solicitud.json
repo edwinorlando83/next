@@ -285,7 +285,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-19 18:49:59.491213",
+ "modified": "2022-06-28 17:59:18.988221",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "Solicitud",
@@ -326,6 +326,7 @@
    "report": 1,
    "role": "EMPRESA - ADMINISTRADOR",
    "share": 1,
+   "submit": 1,
    "write": 1
   }
  ],
