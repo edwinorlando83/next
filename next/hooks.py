@@ -2,8 +2,8 @@
 from __future__ import unicode_literals
 from . import __version__ as app_version
 
-app_name = "next"
-app_title = "Next"
+app_name = "Lexie"
+app_title = "Lexie"
 app_publisher = "Ing. Orlando Cholota"
 app_description = "Sistema de Inventarios"
 app_icon = "octicon octicon-file-directory"
@@ -17,7 +17,14 @@ doctype_js ={"Clientes" : "public/js/utils.js",
              "Factura Compras Gastos" : "public/js/utils.js",
              "Proveedores" : "public/js/utils.js"}  
 
-
+website_context = {
+"favicon": "/assets/next/favico.png",
+"splash_image": "/assets/next/logo.png"
+}
+web_include_css = ["/assets/next/css/next.css"]
+brand_html = ' <img src="/assets/next/logo2.png"> '
+app_logo_url = "/assets/next/logo.png"
+app_include_css = "/assets/next/css/next.css"
 #setup_wizard_requires = "assets/next/js/setup_wizard.js"
 #setup_wizard_stages = "next.install.get_setup_stages"
 
