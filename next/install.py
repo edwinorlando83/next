@@ -9,7 +9,7 @@ def after_install ():
 
 def config_app():
     frappe.db.set_value('System Settings', None, 'allow_login_using_user_name', 1)
-    frappe.db.set_value('Website Settings', None, 'app_name', 'LexIE')
+    frappe.db.set_value('Website Settings', None, 'app_name', 'Lexie')
     frappe.db.set_value('Website Settings', None, 'disable_signup', 1)
    
     impu = frappe.new_doc("Impuestos Venta")
