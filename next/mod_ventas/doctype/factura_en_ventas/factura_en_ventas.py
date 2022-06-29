@@ -37,6 +37,7 @@ class FacturaenVentas(Document):
         if inproducto:
          getIvaTarifa(inproducto)
 
+    @frappe.whitelist()
     def generarxml(self ):         
           ec.genenarXmlFacturas(self.clavedeacceso)
     def generarNotaCredito(self, tipo):

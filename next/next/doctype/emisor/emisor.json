@@ -84,7 +84,7 @@
    "fieldname": "obligado",
    "fieldtype": "Select",
    "label": "Obligado a Llevar Contabilidad ",
-   "options": "SI\nNO"
+   "options": "NO\nSI"
   },
   {
    "fieldname": "logo",
@@ -187,7 +187,7 @@
  ],
  "image_field": "logo",
  "links": [],
- "modified": "2022-06-24 13:54:02.850951",
+ "modified": "2022-06-29 04:56:31.673745",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",

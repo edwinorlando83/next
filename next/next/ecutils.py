@@ -156,11 +156,12 @@ def genenarXmlFacturas(clave_acceso):
     totalConImpuestos = ET.SubElement(infoFactura,"totalConImpuestos")
     totalImpuesto = ET.SubElement(totalConImpuestos,"totalImpuesto")
 
+    codsri = getCodigosImpuestoSri(clave_acceso)
     codigo = ET.SubElement(totalImpuesto, "codigo")
-    codigo.text = "2"
+    codigo.text ="2"
 
     codigoPorcentaje = ET.SubElement(totalImpuesto, "codigoPorcentaje")
-    codigoPorcentaje.text = getCodigoImpuestoSri(clave_acceso)
+    codigoPorcentaje.text = codsri[1]
 
     descuentoAdicional = ET.SubElement(totalImpuesto, "descuentoAdicional")
     descuentoAdicional.text = '{0:.2f}'.format(datosSubyDesc[0][0])
@@ -222,10 +223,11 @@ def genenarXmlFacturas(clave_acceso):
         codigo_prod.text = "2"
 
         codigoPorcentaje_prod =  ET.SubElement(impuesto_prod, "codigoPorcentaje")
-        codigoPorcentaje_prod.text = "2"
+        codigoPorcentaje_prod.text = p[8]
 
         tarifa_prod =  ET.SubElement(impuesto_prod, "tarifa")
-        tarifa_prod.text = "12"
+        tarifa_prod.text = str(p[9])
+        
 
         baseImponible_prod =  ET.SubElement(impuesto_prod, "baseImponible")
         baseImponible_prod.text =  '{0:.2f}'.format(p[6])
@@ -353,7 +355,7 @@ def genenarXmlNC(clave_acceso,docnc):
     codigo.text = "2"
 
     codigoPorcentaje = ET.SubElement(totalImpuesto, "codigoPorcentaje")
-    codigoPorcentaje.text = getCodigoImpuestoSri(clave_acceso)
+    codigoPorcentaje.text = '2'#getCodigoImpuestoSri(clave_acceso)
 
     descuentoAdicional = ET.SubElement(totalImpuesto, "descuentoAdicional")
     descuentoAdicional.text = '{0:.2f}'.format(datosSubyDesc[0][0])
@@ -485,34 +487,38 @@ def getComprador(clave_acceso):
 def getSubtotalyDesc(clave_acceso):
     obj_select = frappe.db.sql("""SELECT totaldescuento,totalsinimpuestos,importetotal,formapago,iva_total FROM  `tabFactura en Ventas` where clavedeacceso =%s""",clave_acceso)
     return obj_select
+ 
 
-def getCodigoImpuestoSri2(clave_acceso):
-    obj_select = frappe.db.sql("""select codigo_sri from `tabSales Taxes and Charges Template` where name in ( select taxes_and_charges from `tabSales Invoice` WHERE sri_claveacceso=%s )""",clave_acceso)
-    resultado= obj_select[0][0]
-    return resultado
+def getCodigosImpuestoSri(clave_acceso):
+    sql = """ select DISTINCT  i.tarifa , i.sri_iva 
+        from tabdetalles_facventas  d
+        inner join   `tabFactura en Ventas` v on ( d.parent = v.name)
+        inner join tabProductos p on ( p.name = d.producto)
+        inner join `tabImpuestos Venta` i on ( i.name  = p.impuesto  )
+        where v.clavedeacceso ='{0}' """.format(clave_acceso)
+    obj_select = frappe.db.sql(sql)
+    return obj_select[0] 
 
-def getCodigoImpuestoSri(clave_acceso):
-    return "2"
+ 
 
-def getPorcentajeImpuestoSri2(clave_acceso):
-    obj_select = frappe.db.sql("""select  rate  from  `tabSales Taxes and Charges` WHERE parent   in ( select taxes_and_charges from `tabSales Invoice` WHERE sri_claveacceso='%s' )""",clave_acceso)
-    resultado= obj_select[0][0]
-    return resultado
-
-def getPorcentajeImpuestoSri(clave_acceso):
-    return "12"
-
+ 
 
 def getProductos(clave_acceso):
-    productos = frappe.db.sql(""" select  totallinea,
+    sql ="""   select  totallinea,
         producto,
         preciounitario,
         dv.cantidad,
         descuento,
         p.codigo,
         preciototalsinimpuesto,
-        iva_valor
-        from tabdetalles_facventas dv  inner join tabProductos  p on ( dv.producto = p.name ) where dv.parent in ( select name from `tabFactura en Ventas`  where clavedeacceso =%s) """,(clave_acceso))
+        iva_valor  ,
+        i.sri_iva ,
+        i.tarifa 
+        from tabdetalles_facventas dv  inner join tabProductos  p on ( dv.producto = p.name )
+        inner join `tabImpuestos Venta` i on ( i.name  = p.impuesto  )
+         where dv.parent in ( select name from `tabFactura en Ventas`  where clavedeacceso ='{0}')   """.format(clave_acceso)
+    
+    productos = frappe.db.sql(sql)
     return productos
 
 def getinfosAdd(clave_acceso):

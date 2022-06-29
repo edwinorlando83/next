@@ -44,15 +44,12 @@
   "formapago",
   "clavedeacceso",
   "fecha_auto",
-  "mensaje",
-  "btnnotacredito",
   "generarxml",
   "sri_establecimiento",
   "col020",
   "numero_auto",
   "sri_ambiente",
   "estado",
-  "ride",
   "mensaje_sri",
   "sec011",
   "registrocobro",
@@ -105,7 +102,6 @@
    "fieldname": "cliente",
    "fieldtype": "Link",
    "in_global_search": 1,
-   "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Cliente",
    "options": "Clientes",
@@ -290,21 +286,8 @@
    "read_only": 1
   },
   {
-   "fieldname": "mensaje",
-   "fieldtype": "Text",
-   "label": "Mensaje",
-   "read_only": 1
-  },
-  {
    "allow_on_submit": 1,
-   "fieldname": "btnnotacredito",
-   "fieldtype": "Button",
-   "label": "Generar Nota de Cr\u00e9dito",
-   "print_hide": 1,
-   "report_hide": 1
-  },
-  {
-   "allow_on_submit": 1,
+   "depends_on": "eval:doc.estado!='AUTORIZADO'",
    "fieldname": "generarxml",
    "fieldtype": "Button",
    "label": "Re-Generar XML ( En Caso de Error)"
@@ -343,16 +326,8 @@
    "read_only": 1
   },
   {
-   "allow_on_submit": 1,
-   "fieldname": "ride",
-   "fieldtype": "Button",
-   "label": "Ver PDF (RIDE)",
-   "print_hide": 1,
-   "report_hide": 1
-  },
-  {
    "fieldname": "mensaje_sri",
-   "fieldtype": "Data",
+   "fieldtype": "Text",
    "label": "Mensaje SRI",
    "read_only": 1
   },
@@ -414,6 +389,7 @@
    "fetch_from": "cliente.nombres",
    "fieldname": "ncliente",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Nombre del Cliente",
    "read_only": 1
   },
@@ -439,7 +415,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-20 08:11:04.635422",
+ "modified": "2022-06-29 07:50:53.177047",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
@@ -485,8 +461,9 @@
    "write": 1
   }
  ],
- "search_fields": "cliente",
+ "search_fields": "cliente,ncliente",
  "sort_field": "modified",
  "sort_order": "ASC",
+ "title_field": "ncliente",
  "track_changes": 1
 }

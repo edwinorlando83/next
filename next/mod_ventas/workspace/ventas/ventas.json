@@ -17,6 +17,15 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Clientes",
+   "link_to": "Clientes",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Facturas",
    "link_to": "Factura en Ventas",
    "link_type": "DocType",
@@ -33,7 +42,7 @@
    "type": "Link"
   }
  ],
- "modified": "2022-06-25 16:33:08.813564",
+ "modified": "2022-06-29 07:52:54.378418",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Ventas",
