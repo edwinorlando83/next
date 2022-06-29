@@ -46,8 +46,8 @@ def getFacturasPendientesdePago(doctype, txt, searchfield, start, page_len, filt
 def updateSaldoFactura(doc):   
 		sqlup="UPDATE  `tabFactura en Ventas` T1  INNER JOIN   `tabdetallepago_fac_ventas` T2    ON T1.name = T2.factura SET T1.saldo= T1.saldo - T2.cantidad WHERE T2.parent =   '"+doc.name+"' "
 		frappe.db.sql(sqlup)
-		for rw in doc.detalles_facventas:
-			doc = frappe.get_doc("Factura en Ventas", rw.producto )
+		for rw in doc.detallepago_fac_ventas:
+			doc = frappe.get_doc("Factura en Ventas", rw.factura )
 			doc.reload()
 
 
@@ -57,3 +57,9 @@ def updateSaldoCuotas(self):
 		cd = frappe.get_doc("cliente_deudas", row.cliente_deudas)
 		cd.saldo = cd.saldo - row.valor_pagado
 		cd.save()
+	
+	sql =""" select distinct solicitud from tabdetalle_cuotas_cobros tcc  where parent ='{0}' """.format(self.parent)
+	res = frappe.db.sql(sql, as_dict=True)
+	for rw in res:
+		doc = frappe.get_doc("Solicitud", rw.solicitud )
+		doc.reload()

@@ -25,9 +25,11 @@ class RegistrodePagos(Document):
             sqlup = """ update `tabFactura de Compras` c
 			inner join tabdetallepago_fac_compras d on ( c.name= d.factura)
 			set c.saldo = c.saldo - d.valor_apagar 
-			where d.parent = '{0}' """.format(self.name)
-            
+			where d.parent = '{0}' """.format(self.name)           
             frappe.db.sql(sqlup)
+            for rw in self.detallepago_fac_compras:
+                doc = frappe.get_doc("Factura de Compras", rw.factura )
+                doc.reload()
 
 
 @frappe.whitelist()
