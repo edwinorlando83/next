@@ -43,6 +43,7 @@
   "sec_sri",
   "formapago",
   "clavedeacceso",
+  "barcode_ca",
   "fecha_auto",
   "generarxml",
   "sri_establecimiento",
@@ -410,12 +411,17 @@
    "fieldname": "sec_sri",
    "fieldtype": "Section Break",
    "label": "SRI - Estado de Facturaci\u00f3n electr\u00f3nica  "
+  },
+  {
+   "fieldname": "barcode_ca",
+   "fieldtype": "Barcode",
+   "label": "barcode_ca"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-29 07:50:53.177047",
+ "modified": "2022-06-29 11:32:11.837188",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",

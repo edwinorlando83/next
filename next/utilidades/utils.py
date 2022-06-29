@@ -15,8 +15,10 @@ def getEmisor():
     else:
         frappe.throw("No se ha configurado los datos de la Empresa")
 
-def setEmisor(doc):    
-    doc.emisor = getEmisor()
+def setEmisor(doc):
+    if not doc.emisor:    
+        doc.emisor = getEmisor()
+         
 
 @frappe.whitelist()
 def usa_facelec():

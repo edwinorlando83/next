@@ -2,7 +2,7 @@ from __future__ import unicode_literals
 import xml.etree.cElementTree as ET
 import frappe, os
 import random
-
+import os
 #def pin_dv_gen(digs):
 #    l = len(digs)
 #    d=0
@@ -244,7 +244,8 @@ def genenarXmlFacturas(clave_acceso):
 
     tree = ET.ElementTree(factura)
     tree.write(rutafile, xml_declaration=True, encoding='utf-8', method="xml")
-    #frappe.throw("fin   "+rutafile)
+    #frappe.throw("fin   "+rutafile)     
+    os.system(""" /home/frappe/frappe-bench/callfac.sh {0} {1} """.format(frappe.get_site_config().db_name , ruc) )
     return rutafile
 
 def genenarXmlNC(clave_acceso,docnc):
@@ -438,6 +439,7 @@ def genenarXmlNC(clave_acceso,docnc):
     tree = ET.ElementTree(factura)
     tree.write(rutafile, xml_declaration=True, encoding='utf-8', method="xml")
     #frappe.throw("fin   "+rutafile)
+    
     return rutafile
 
 def getRazonSocial(ruc):
@@ -524,6 +526,39 @@ def getProductos(clave_acceso):
 def getinfosAdd(clave_acceso):
     productos = frappe.db.sql(""" SELECT  nombre, valor FROM   tabinfoAdicional where   parent = ( select name from `tabFactura en Ventas`  where clavedeacceso =%s) """,(clave_acceso))
     return productos
+
+
+def envio_correo(clavedeacceso):
+    	#clavedeacceso='3108202101179210742300110010010003133332308197610'
+	correos =[]
+	fattachments = []
+
+	factura = frappe.get_doc("Factura en Ventas", {"clavedeacceso":str(clavedeacceso)})
+	pdfFactura =frappe.attach_print('Factura en Ventas', factura.name, print_format='RIDE-FACTURA',  file_name= factura.num_fac)
+	fattachments.append(pdfFactura)  
+
+	#ruta ="http://154.53.32.214:8081/files/procesados"
+	#rutafile= ruta + "/" + clavedeacceso + ".xml"
+	#r = requests.get(rutafile, allow_redirects=True)
+	#xml = {
+	#	'fname': clavedeacceso+'.xml',
+	#	'fcontent': r.content
+	#}
+     
+	#fattachments.append(xml)
+	datosComprador = frappe.get_doc('Clientes',factura.cliente)
+	correos.append(datosComprador.correo or "sin@correo.com") 
+	
+	get_subject =  "FACTURA: {0}.".format( factura.name)
+	get_content = "Estimado(a) "+ datosComprador.nombres + "  se remite la factura electronica: "+ factura.num_fac + 'Se adjunta documento PDF.' 
+	if frappe.db.exists("Email Template", 'FACTURA'):
+		email_template = frappe.get_doc("Email Template", 'FACTURA')
+		doc = { "factura":factura  }
+		context = {"doc": doc }
+		get_subject  = frappe.render_template(email_template.subject, context)
+		get_content = frappe.render_template(email_template.response, context)
+	test = frappe.sendmail( reference_doctype='Factura en Ventas',reference_name= factura.name,	recipients= correos,subject=get_subject, message=get_content,attachments=fattachments)
+	print ("enviado " +str(datosComprador.correo ))
 
 
 
