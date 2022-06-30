@@ -256,7 +256,7 @@ def generarnumfac(doc):
 
 
         claveacceso = ec.generarClaveAcesso( doc.fechaemision,tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
-        
+        doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
         doc.clavedeacceso=claveacceso
         #ruta = os.path.dirname(__file__)
         #ruta = frappe.local.site

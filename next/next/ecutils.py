@@ -2,7 +2,9 @@ from __future__ import unicode_literals
 import xml.etree.cElementTree as ET
 import frappe, os
 import random
-import os
+import barcode
+import tempfile
+
 #def pin_dv_gen(digs):
 #    l = len(digs)
 #    d=0
@@ -561,4 +563,38 @@ def envio_correo(clavedeacceso):
 	print ("enviado " +str(datosComprador.correo ))
 
 
+def get_svg_from_text_code128(value):
+        #example : code128
+        code = barcode.get('code128', value)
+        options={
+        'module_width':0.3,
+            'module_height':13,
+            'font_size':12,
+            'text_distance':4,
+            'quiet_zone':5
+        }    
 
+        #create the temp file
+        f = tempfile.NamedTemporaryFile()
+        namer=f.name
+        f.close()
+        code.save(namer,options)
+
+        #read the file    
+        contents=''
+        with open(namer+'.svg') as ff:
+            contents=ff.read()
+            ff.close()
+            
+        #remove the temp file
+        os.remove(namer+'.svg')
+            
+        #get the svg tab only part
+        pos=contents.find('<svg ')
+        final_content=''
+        after_svg_tag=''
+        if pos>=0:
+            after_svg_tag=contents[pos+len('<svg '):]
+            final_content='<svg data-barcode-value="'+value+'" '+after_svg_tag	    
+
+        return final_content
