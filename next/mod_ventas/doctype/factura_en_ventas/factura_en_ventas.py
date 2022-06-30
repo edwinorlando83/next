@@ -172,7 +172,7 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
             where  p.esservicio = 1
                 {2} 
             order by 1 """.format(filters.get('listaprecio'),filters.get('almacen'),cond)
-    
+    frappe.throw(sql)
     return frappe.db.sql(sql)
 
 @frappe.whitelist()

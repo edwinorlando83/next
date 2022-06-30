@@ -39,11 +39,19 @@
    "mandatory": 0,
    "options": "Almacenes",
    "wildcard_filter": 0
+  },
+  {
+   "fieldname": "Producto",
+   "fieldtype": "Link",
+   "label": "Producto",
+   "mandatory": 0,
+   "options": "Productos",
+   "wildcard_filter": 0
   }
  ],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2022-06-30 12:56:59.372807",
+ "modified": "2022-06-30 13:07:55.988746",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "stock",
