@@ -236,12 +236,7 @@ def generarnumfac(doc):
         else:
             sri_ambiente = "2"
 
-
-        tipoComprobante='01'
-        documento_inicial='F-'
-        if sri_ambiente == "1":
-                documento_inicial='P-'
-
+        tipoComprobante='01' 
 
         sqlnumfac="SELECT case when max(secuencial) is null then 1 else max(secuencial) + 1 end    FROM `tabFactura en Ventas` where sri_ambiente='{0}' and sri_establecimiento='{1}' and ptoemi='{2}' ".format(sri_ambiente, doc.sri_establecimiento,doc.ptoemi)
          
@@ -254,7 +249,7 @@ def generarnumfac(doc):
         numfac_completo = doc.sri_establecimiento + doc.ptoemi +'-'+numerofac
         serie = doc.sri_establecimiento + doc.ptoemi
       
-        doc.num_fac =documento_inicial+numfac_completo
+        doc.num_fac = numfac_completo
          
         doc.sri_establecimiento = doc.sri_establecimiento
         doc.sri_ambiente = sri_ambiente
