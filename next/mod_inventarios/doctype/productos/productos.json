@@ -80,6 +80,7 @@
   },
   {
    "default": "0",
+   "depends_on": "eval:doc.esservicio==0",
    "fieldname": "poseelistamat",
    "fieldtype": "Check",
    "label": "Posee lista de materiales"
@@ -95,13 +96,13 @@
    "options": "Grupo Productos"
   },
   {
-   "depends_on": "eval:doc.esservicio===0",
+   "depends_on": "eval:doc.esservicio==0",
    "fieldname": "unidad",
    "fieldtype": "Link",
    "label": "Unidad de Medida",
+   "mandatory_depends_on": "eval:doc.esservicio==0",
    "options": "Unidad de Medida",
-   "remember_last_selected_value": 1,
-   "reqd": 1
+   "remember_last_selected_value": 1
   },
   {
    "fieldname": "section_break_10",
@@ -217,7 +218,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-26 19:12:33.864026",
+ "modified": "2022-06-30 04:06:59.064773",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

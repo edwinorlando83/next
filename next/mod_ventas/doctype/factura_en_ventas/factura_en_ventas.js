@@ -20,13 +20,13 @@ frappe.ui.form.on("Factura en Ventas", {
     });
 
 
-    frm.set_query("listaprecios", function( ) {  
+   /* frm.set_query("listaprecios", function( ) {  
       return {         
         filters: {
               almacen: frm.doc.estab
         }
       };
-    });
+    });*/
     
 
  

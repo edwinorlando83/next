@@ -170,7 +170,7 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
             inner join tablistaprecios_productos lp on ( lp.productos = p.name  )
             inner join `tabLista de Precios` pre on ( pre.name = lp.parent  )
             where  p.esservicio = 1
-            and pre.almacen = '{1}'     {2} 
+                {2} 
             order by 1 """.format(filters.get('listaprecio'),filters.get('almacen'),cond)
     
     return frappe.db.sql(sql)
@@ -328,7 +328,8 @@ def ComprobarStock(doc):
                 if pa.cantidad < pro.cantidad:
                     msg = "El stock del producto: " + pro.producto + " es insuficiente, " + "Existen: " + str(pa.cantidad) + " Solicitados: " + str(pro.cantidad)
                     frappe.throw(msg)
-        if not existe and pro.esservicio == 0:
+      
+        if not existe and prodc.esservicio == 0:
             frappe.throw("El producto: " + pro.producto + " no tiene un stock en el almacen: " + doc.estab)
 
     
