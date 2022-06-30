@@ -7,6 +7,13 @@ import frappe
 from frappe.model.document import Document
 
 class Kardex(Document):
+	def before_insert(self):
+		if not self.cantidad:
+			frappe.throw("La cantidad no puede ser 0")
+			
+		if self.cantidad == 0:
+			frappe.throw("La cantidad no puede ser 0")
+
 	def on_update(self):
 		if self.docstatus == 1:		  
 			proalmacen =     frappe.db.exists("producto_almacen", {"parent":self.producto, "almacen": self.almacen  })			 
@@ -16,6 +23,7 @@ class Kardex(Document):
 				producto.save() 			
 			else:
 				proalmacen = frappe.get_doc("producto_almacen", {"parent":self.producto, "almacen": self.almacen  })				 
-				proalmacen.cantidad = proalmacen.cantidad + self.cantidad					 
+			 
+				proalmacen.cantidad = float(proalmacen.cantidad) + float(self.cantidad)					 
 				proalmacen.save()			
 			      

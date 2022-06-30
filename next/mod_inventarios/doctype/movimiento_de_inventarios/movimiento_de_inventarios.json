@@ -13,7 +13,8 @@
   "almacenes_d",
   "sec001",
   "detmovimientoinventario",
-  "emisor"
+  "emisor",
+  "amended_from"
  ],
  "fields": [
   {
@@ -67,10 +68,20 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Movimiento de Inventarios",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
+ "is_submittable": 1,
  "links": [],
- "modified": "2022-06-17 20:04:19.980997",
+ "modified": "2022-06-30 11:25:15.587609",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Movimiento de Inventarios",
@@ -98,6 +109,7 @@
    "report": 1,
    "role": "EMPRESA - ADMINISTRADOR",
    "share": 1,
+   "submit": 1,
    "write": 1
   }
  ],

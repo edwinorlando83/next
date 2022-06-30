@@ -8,9 +8,11 @@ from frappe.model.document import Document
 from next.utilidades.utils import *
 
 class MovimientodeInventarios(Document):
-	def before_update(self):
+	def on_update(self):
 		if self.docstatus == 1:
 			for prod in self.detmovimientoinventario:
-				insert_kardex( "MOVIMIENTOS", self.almacenes_d,prod.producto,0.0, prod.cantidad,self.name )
-				insert_kardex( "MOVIMIENTOS", self.almacenes_o,prod.producto,0.0, prod.cantidad * -1,self.name )
+				
+				insert_kardex( "MOVIMIENTOS", self.almacenes_d,prod.producto,0, prod.cantidad,self.name )
+				uaxcan = float(prod.cantidad) * -1				 
+				insert_kardex( "MOVIMIENTOS", self.almacenes_o,prod.producto,0, uaxcan,self.name )
 
