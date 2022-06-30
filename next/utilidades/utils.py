@@ -47,8 +47,8 @@ def insert_kardex(tipo,almacen,producto,preciounitario,cantidad,doc_name):
     
 
     kardex.insert()
-    #kardex.docstatus = 1
-    #kardex.save()
+    kardex.docstatus = 1
+    kardex.save()
 
 
 
