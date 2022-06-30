@@ -415,13 +415,14 @@
   {
    "fieldname": "barcode_ca",
    "fieldtype": "Barcode",
+   "hidden": 1,
    "label": "barcode_ca"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-30 04:58:49.760627",
+ "modified": "2022-06-30 16:50:42.941380",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
