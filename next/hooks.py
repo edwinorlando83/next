@@ -17,14 +17,16 @@ doctype_js ={"Clientes" : "public/js/utils.js",
              "Factura Compras Gastos" : "public/js/utils.js",
              "Proveedores" : "public/js/utils.js"}  
 
+app_include_css = "/assets/next/css/next.css"
+
 website_context = {
 "favicon": "/assets/next/favico.png",
 "splash_image": "/assets/next/logo.png"
 }
-web_include_css = ["/assets/next/css/next.css"]
+web_include_css = ["/assets/next/css/nextweb.css"]
 brand_html = ' <img src="/assets/next/logo2.png"> '
 app_logo_url = "/assets/next/logo.png"
-app_include_css = "/assets/next/css/next.css"
+ 
 #setup_wizard_requires = "assets/next/js/setup_wizard.js"
 #setup_wizard_stages = "next.install.get_setup_stages"
 
