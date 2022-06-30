@@ -11,13 +11,13 @@
    "fieldname": "nombre",
    "fieldtype": "Data",
    "label": "Nombre",
-   "width": 0
+   "width": 300
   },
   {
    "fieldname": "almacen",
    "fieldtype": "Data",
    "label": "Almacen",
-   "width": 0
+   "width": 180
   },
   {
    "fieldname": "cantidad",
@@ -43,7 +43,7 @@
  ],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2022-06-25 12:29:22.621149",
+ "modified": "2022-06-30 12:56:59.372807",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "stock",
