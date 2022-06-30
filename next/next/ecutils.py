@@ -507,11 +507,11 @@ def getCodigosImpuestoSri(clave_acceso):
 
 def getProductos(clave_acceso):
     sql ="""   select  totallinea,
-        producto,
+         p.nombre,
         preciounitario,
         dv.cantidad,
         descuento,
-        p.codigo,
+        IFNULL(p.codigo, p.name)  codigo,
         preciototalsinimpuesto,
         iva_valor  ,
         i.sri_iva ,
