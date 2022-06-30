@@ -35,6 +35,11 @@ frappe.ui.form.on("Factura en Ventas", {
   refresh: function(frm) {
     frmVentas = frm;
   },
+  validate(frm){
+     
+  frm.barcode_ca =    frm.clavedeacceso;
+
+  },
   estab: function(frm) {
     getPuntosEmision(frm);
   },
@@ -261,7 +266,7 @@ function usa_facelec(){
       cur_frm.toggle_display([  'formapago','infoadicional','sec_sri'],r.message == 1);
    // cur_frm.toggle_display(['num_fac'   ],r.message == 1);
       cur_frm.toggle_reqd('num_fac', r.message == 0);
- 
+      cur_frm.set_df_property("num_fac", "read_only",  r.message == 1);
       cur_frm.doc.eslectronica = r.message;
 		}
 	});

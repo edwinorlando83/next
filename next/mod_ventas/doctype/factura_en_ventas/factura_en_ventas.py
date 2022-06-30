@@ -250,12 +250,13 @@ def generarnumfac(doc):
         serie = doc.sri_establecimiento + doc.ptoemi
       
         doc.num_fac = numfac_completo
-         
+        
         doc.sri_establecimiento = doc.sri_establecimiento
         doc.sri_ambiente = sri_ambiente
 
 
         claveacceso = ec.generarClaveAcesso( doc.fechaemision,tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
+        
         doc.clavedeacceso=claveacceso
         #ruta = os.path.dirname(__file__)
         #ruta = frappe.local.site
@@ -315,17 +316,18 @@ def RegistarSalidaProductos(doc):
 def ComprobarStock(doc):
     msg=""
     for pro in doc.detalles_facventas:
-        prodc = frappe.get_doc("Productos", pro.producto)
-        existe = False
-        for pa in prodc.producto_almacen:
-            if pa.almacen == doc.estab:
-                existe = True
-                if pa.cantidad < pro.cantidad:
-                    msg = "El stock del producto: " + pro.producto + " es insuficiente, " + "Existen: " + str(pa.cantidad) + " Solicitados: " + str(pro.cantidad)
-                    frappe.throw(msg)
-      
-        if not existe and prodc.esservicio == 0:
-            frappe.throw("El producto: " + pro.producto + " no tiene un stock en el almacen: " + doc.estab)
+        prodc = frappe.get_doc("Productos", pro.producto)        
+        if  prodc.esservicio == 0:
+            existe = False
+            for pa in prodc.producto_almacen:
+                if pa.almacen == doc.estab:
+                    existe = True
+                    if pa.cantidad < pro.cantidad:
+                        msg = "El stock del producto: " + pro.producto + " es insuficiente, " + "Existen: " + str(pa.cantidad) + " Solicitados: " + str(pro.cantidad)
+                        frappe.throw(msg)
+        
+            if not existe  :
+                frappe.throw("El producto: " + pro.producto + " no tiene un stock en el almacen: " + doc.estab)
 
     
  
