@@ -5,14 +5,29 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "informaci\u00f3n_general_section",
+  "tipo_contribuyente",
   "ruc",
+  "column_break_5",
   "nombres",
   "nombrecomercial",
-  "correo",
+  "contacto_section",
+  "contacto",
   "telefono",
+  "column_break_11",
+  "correo",
+  "celular",
+  "direcci\u00f3n_section",
   "direccion",
   "emisor",
-  "naming_series"
+  "naming_series",
+  "adicionales_section",
+  "forma_de_pago",
+  "sustento_tributario",
+  "contabilidad_section",
+  "cont_anticipo",
+  "cont_provcom",
+  "cont_cuepag"
  ],
  "fields": [
   {
@@ -39,7 +54,7 @@
    "fieldname": "correo",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Direcci\u00f3n de Correo Electr\u00f3nico"
+   "label": "Correo Electr\u00f3nico"
   },
   {
    "fieldname": "telefono",
@@ -66,10 +81,91 @@
    "label": "C\u00f3digo",
    "options": "PROV-.YYYY.-",
    "read_only": 1
+  },
+  {
+   "fieldname": "informaci\u00f3n_general_section",
+   "fieldtype": "Section Break",
+   "label": "Informaci\u00f3n General"
+  },
+  {
+   "fieldname": "contacto_section",
+   "fieldtype": "Section Break",
+   "label": "Detalle de Contacto"
+  },
+  {
+   "fieldname": "direcci\u00f3n_section",
+   "fieldtype": "Section Break",
+   "label": "Direcci\u00f3n"
+  },
+  {
+   "fieldname": "tipo_contribuyente",
+   "fieldtype": "Select",
+   "label": "Tipo Contribuyente",
+   "options": "PN_OBLIGADA\nPN_NO_OBLIGADA\nSOCIEDAD\nCONTRI_ESPECIAL\nRISE\nLIQUI_COMPRA",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contacto",
+   "fieldtype": "Data",
+   "label": "Contacto"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "celular",
+   "fieldtype": "Data",
+   "label": "Celular"
+  },
+  {
+   "fieldname": "adicionales_section",
+   "fieldtype": "Section Break",
+   "label": "Adicionales"
+  },
+  {
+   "fieldname": "forma_de_pago",
+   "fieldtype": "Select",
+   "label": "Forma de Pago",
+   "options": "01-SIN UTILIZACI\u00d3N DEL SISTEMA FINANCIERO\n15-COMPENSACI\u00d3N DE DEUDAS\n16-TARJETA DE D\u00c9BITO\n17-DINERO ELECTR\u00d3NICO\n18-TARJETA PREPAGO\n19-TARJETA DE CR\u00c9DITO\n20-OTROS CON UTILIZACI\u00d3N DEL SISTEMA FINANCIERO\n21-ENDOSO DE T\u00cdTULOS"
+  },
+  {
+   "fieldname": "sustento_tributario",
+   "fieldtype": "Select",
+   "label": "Sustento Tributario",
+   "options": "00-Casos Especiales cuyo sustento no aplica otra opc.\n01-Credito tributario para decl. IVA (no IV ni AF)\n02-Costo o Gasto para declar. de IR (no IV ni AF)\n03-Activo Fijo-Credito Tributario para declaracion\n04-Activo Fijo-Costo o Gasto para declaraci\u00f3n de IR\n05-Liquidacion de Gasto de Viaje (emp o no empresa)\n06-IV Credito trib. para declaraci\u00f3n de IVA\n07-Inventario-Costo o Gasto para declaraci\u00f3n de IR\n08-Valor pagado por solicitar reembolso de gasto\n09-Reembolso por Siniestros\n10-Distribuci\u00f3n de Dividendos, Beneficios o Utilidades\n99-NO APLICA"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "contabilidad_section",
+   "fieldtype": "Section Break",
+   "label": "Contabilidad"
+  },
+  {
+   "fieldname": "cont_anticipo",
+   "fieldtype": "Link",
+   "label": "Anticipo",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "cont_provcom",
+   "fieldtype": "Link",
+   "label": "Provisi\u00f3n de compras",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "cont_cuepag",
+   "fieldtype": "Link",
+   "label": "Cuentas por pagar",
+   "options": "plandecuentas"
   }
  ],
  "links": [],
- "modified": "2022-06-19 14:14:49.849189",
+ "modified": "2022-07-03 07:56:24.394112",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Proveedores",

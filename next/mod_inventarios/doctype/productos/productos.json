@@ -6,20 +6,22 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "productos_familia",
   "emisor",
-  "esservicio",
+  "codigo",
   "imagen",
   "nombre",
-  "codigo",
-  "impuesto",
   "precio",
   "salto1",
-  "grupo_productos",
   "unidad",
-  "poseelistamat",
+  "esservicio",
+  "impuesto",
   "deshabilitado",
   "section_break_10",
-  "descripcion",
+  "marca",
+  "color",
+  "material",
+  "costo",
   "column_break_15",
   "codbarra",
   "sec001",
@@ -33,14 +35,23 @@
   "precioapp",
   "texto",
   "esdestacado",
-  "naming_series"
+  "naming_series",
+  "almacenes__bodegas_section",
+  "producto_en_almacen",
+  "precios_section",
+  "productos_precios",
+  "section_break_29",
+  "producto_proveedores",
+  "ldm_section",
+  "productos_ldm"
  ],
  "fields": [
   {
    "default": "0",
    "fieldname": "esservicio",
    "fieldtype": "Check",
-   "label": "Es un Servicio "
+   "label": "Es un Servicio ",
+   "read_only": 1
   },
   {
    "fieldname": "imagen",
@@ -79,21 +90,8 @@
    "label": "Deshabilitado"
   },
   {
-   "default": "0",
-   "depends_on": "eval:doc.esservicio==0",
-   "fieldname": "poseelistamat",
-   "fieldtype": "Check",
-   "label": "Posee lista de materiales"
-  },
-  {
    "fieldname": "salto1",
    "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "grupo_productos",
-   "fieldtype": "Link",
-   "label": "Grupo de Productos",
-   "options": "Grupo Productos"
   },
   {
    "depends_on": "eval:doc.esservicio==0",
@@ -105,13 +103,9 @@
    "remember_last_selected_value": 1
   },
   {
+   "depends_on": "eval:doc.esservicio==0",
    "fieldname": "section_break_10",
    "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "descripcion",
-   "fieldtype": "Small Text",
-   "label": "Descripci\u00f3n "
   },
   {
    "fieldname": "sec001",
@@ -130,7 +124,6 @@
    "label": "Precio de Compra"
   },
   {
-   "depends_on": "eval:doc.esservicio===0",
    "fieldname": "codbarra",
    "fieldtype": "Barcode",
    "label": "C\u00f3digo de Barras"
@@ -213,12 +206,87 @@
   {
    "fieldname": "column_break_15",
    "fieldtype": "Column Break"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.esservicio==0",
+   "fieldname": "section_break_29",
+   "fieldtype": "Section Break",
+   "label": "PROVEEDORES"
+  },
+  {
+   "fieldname": "producto_proveedores",
+   "fieldtype": "Table",
+   "label": "Lista de proveedores del Producto",
+   "options": "producto_proveedores"
+  },
+  {
+   "fieldname": "productos_familia",
+   "fieldtype": "Link",
+   "label": "productos_familia",
+   "options": "productos_familia",
+   "reqd": 1
+  },
+  {
+   "fieldname": "almacenes__bodegas_section",
+   "fieldtype": "Section Break",
+   "label": "ALMACENES / BODEGAS"
+  },
+  {
+   "fieldname": "producto_en_almacen",
+   "fieldtype": "Table",
+   "label": "Almacenes Asignados",
+   "options": "producto_en_almacen"
+  },
+  {
+   "fieldname": "marca",
+   "fieldtype": "Data",
+   "label": "Marca"
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "label": "Color"
+  },
+  {
+   "fieldname": "material",
+   "fieldtype": "Data",
+   "label": "Material"
+  },
+  {
+   "fieldname": "costo",
+   "fieldtype": "Currency",
+   "label": "Costo"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.esservicio==0",
+   "fieldname": "ldm_section",
+   "fieldtype": "Section Break",
+   "label": "Lista De Materiales"
+  },
+  {
+   "fieldname": "productos_ldm",
+   "fieldtype": "Table",
+   "label": "Productos",
+   "options": "productos_ldm"
+  },
+  {
+   "fieldname": "precios_section",
+   "fieldtype": "Section Break",
+   "label": "PRECIOS"
+  },
+  {
+   "fieldname": "productos_precios",
+   "fieldtype": "Table",
+   "label": "productos_precios",
+   "options": "productos_precios"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-06-30 04:06:59.064773",
+ "modified": "2022-07-04 21:04:04.512503",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

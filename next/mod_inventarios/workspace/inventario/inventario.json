@@ -26,6 +26,15 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "productos_familia",
+   "link_to": "productos_familia",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Almacenes",
    "link_to": "Almacenes",
    "link_type": "DocType",
@@ -113,7 +122,7 @@
    "type": "Link"
   }
  ],
- "modified": "2022-06-25 12:27:14.976378",
+ "modified": "2022-07-04 17:16:35.056809",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Inventario",

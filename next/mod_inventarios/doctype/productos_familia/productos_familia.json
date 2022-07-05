@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:familia",
+ "creation": "2022-07-03 08:24:37.387086",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "familia",
+  "tipo",
+  "section_break_5",
+  "imp_ventas",
+  "imp_compras",
+  "unidad_medida",
+  "ice",
+  "faltantes",
+  "sobrantes",
+  "devoluciones_ventas",
+  "descuentos",
+  "ventas",
+  "costo_de_ventas",
+  "contrapartida_inventario",
+  "inventario__gastos"
+ ],
+ "fields": [
+  {
+   "fieldname": "familia",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Familia Nombre",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Contabilidad"
+  },
+  {
+   "fieldname": "ice",
+   "fieldtype": "Link",
+   "label": "ICE",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "faltantes",
+   "fieldtype": "Link",
+   "label": "Faltantes",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "sobrantes",
+   "fieldtype": "Link",
+   "label": "Sobrantes",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "devoluciones_ventas",
+   "fieldtype": "Link",
+   "label": "Devoluciones ventas",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "descuentos",
+   "fieldtype": "Link",
+   "label": "Descuentos",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "ventas",
+   "fieldtype": "Link",
+   "label": "Ventas",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "costo_de_ventas",
+   "fieldtype": "Link",
+   "label": "Costo de ventas",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "contrapartida_inventario",
+   "fieldtype": "Link",
+   "label": "Contrapartida inventario",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "inventario__gastos",
+   "fieldtype": "Int",
+   "label": "Inventario / Gastos",
+   "options": "plandecuentas"
+  },
+  {
+   "fieldname": "unidad_medida",
+   "fieldtype": "Link",
+   "label": "Unidad de Medida",
+   "options": "Unidad de Medida"
+  },
+  {
+   "fieldname": "imp_ventas",
+   "fieldtype": "Link",
+   "label": "Plan de Impuestos Ventas",
+   "options": "plan_impuestos"
+  },
+  {
+   "fieldname": "imp_compras",
+   "fieldtype": "Link",
+   "label": "Plan de Impuestos Compras",
+   "options": "plan_impuestos"
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "in_preview": 1,
+   "label": "Tipo de Producto",
+   "options": "BIENES\nSERVICIOS",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-07-03 19:46:40.705411",
+ "modified_by": "Administrator",
+ "module": "mod_inventarios",
+ "name": "productos_familia",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

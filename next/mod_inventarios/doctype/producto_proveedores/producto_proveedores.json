@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2022-07-01 14:09:43.653466",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "proveedor",
+  "nprovedor",
+  "ruc"
+ ],
+ "fields": [
+  {
+   "fieldname": "proveedor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Proveedor",
+   "options": "Proveedores",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "proveedor.nombres",
+   "fieldname": "nprovedor",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Nombre Proveedor"
+  },
+  {
+   "fetch_from": "proveedor.ruc",
+   "fieldname": "ruc",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Ruc Proveedor"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2022-07-01 14:12:53.365103",
+ "modified_by": "Administrator",
+ "module": "mod_inventarios",
+ "name": "producto_proveedores",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

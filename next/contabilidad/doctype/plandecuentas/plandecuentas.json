@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "filed:cuenta",
+ "creation": "2022-07-01 13:54:44.154385",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cuenta",
+  "descripcion",
+  "movimiento",
+  "naturaleza",
+  "categoria"
+ ],
+ "fields": [
+  {
+   "fieldname": "cuenta",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "C\u00f3digo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Descripci\u00f3n",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "movimiento",
+   "fieldtype": "Check",
+   "label": "Movimiento"
+  },
+  {
+   "fieldname": "naturaleza",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Naturaleza",
+   "options": "D\u00e9bito\nCr\u00e9dito",
+   "reqd": 1
+  },
+  {
+   "fieldname": "categoria",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Categoria",
+   "options": "Activo\nPasivo\nCapital o Patrimonio\nIngresos\nGastos",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-07-02 14:25:41.915550",
+ "modified_by": "Administrator",
+ "module": "Contabilidad",
+ "name": "plandecuentas",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "descripcion",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "cuenta"
+}

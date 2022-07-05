@@ -1,0 +1,84 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2022-07-02 14:31:44.538563",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "fecha",
+  "tipo_transaccion",
+  "fecha_reversion",
+  "tipo_documento",
+  "referencia",
+  "libro_diario_detalle"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "CODIGO",
+   "options": "LD-.YYYY.-"
+  },
+  {
+   "default": "Today",
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "label": "Fecha Transacci\u00f3n"
+  },
+  {
+   "fieldname": "tipo_transaccion",
+   "fieldtype": "Select",
+   "label": "Tipo de Transacci\u00f3n",
+   "options": "Est\u00e1ndar\nReversi\u00f3n"
+  },
+  {
+   "fieldname": "fecha_reversion",
+   "fieldtype": "Date",
+   "label": "Fecha Reversi\u00f3n"
+  },
+  {
+   "fieldname": "tipo_documento",
+   "fieldtype": "Data",
+   "label": "Tipo de Documento"
+  },
+  {
+   "fieldname": "referencia",
+   "fieldtype": "Select",
+   "label": "Referencia",
+   "options": "Anular Entrada de Cuentas por Cobrar\nFactura de Compra\nAnular Factura de Venta\nAjuste Inicial\nAjuste Negativo\nAjuste Positivo"
+  },
+  {
+   "fieldname": "libro_diario_detalle",
+   "fieldtype": "Table",
+   "label": "libro_diario_detalle",
+   "options": "libro_diario_detalle"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-07-02 14:37:49.313367",
+ "modified_by": "Administrator",
+ "module": "Contabilidad",
+ "name": "libro_diario",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

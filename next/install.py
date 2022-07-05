@@ -44,6 +44,28 @@ def config_app():
     caja.nombre = "CAJA 1"
     caja.insert()
 
+    pf =  frappe.new_doc("productos_familia") 
+    pf.familia = "INVENTARIOS"
+    pf.tipo = "BIENES"
+    pf.insert()
+
+    pf =  frappe.new_doc("productos_familia") 
+    pf.familia = "SERVICIOS"
+    pf.tipo = "SERVICIOS"
+    pf.insert()
+
+    pf =  frappe.new_doc("productos_familia") 
+    pf.familia = "GASTOS GENERALES"
+    pf.tipo = "SERVICIOS"
+    pf.insert()
+
+    alm =  frappe.new_doc("Almacenes") 
+    alm.nombre = "PRINCIPAL"
+    alm.direccion  = "n/a"
+    alm.insert()
+
+
+
     roles=['CONTABILIDAD','EMPRESA - ADMINISTRADOR','Accounts User','Translator']
     rol=frappe.new_doc('Role Profile')     
     rol.role_profile="AdminEmpresa"

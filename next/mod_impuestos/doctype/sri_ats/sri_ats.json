@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2022-07-01 11:47:34.891383",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "establecimiento",
+  "puntoemision",
+  "secuencial",
+  "fechaemision",
+  "autorizacion",
+  "basenograiva",
+  "baseimponible",
+  "baseimpgrav",
+  "baseimpexe",
+  "data_10"
+ ],
+ "fields": [
+  {
+   "fieldname": "establecimiento",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No. de serie del comprovante de venta - establecimiento",
+   "reqd": 1
+  },
+  {
+   "fieldname": "puntoemision",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No. de serie del comprobante de venta - punto de emisi\u00f3n",
+   "reqd": 1
+  },
+  {
+   "fieldname": "secuencial",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No. secuencial del comprobante de venta ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fechaemision",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha de emisi\u00f3n del comprobante de venta",
+   "reqd": 1
+  },
+  {
+   "fieldname": "autorizacion",
+   "fieldtype": "Int",
+   "label": "No. de autorizaci\u00f3n del comprobante de venta",
+   "reqd": 1
+  },
+  {
+   "fieldname": "basenograiva",
+   "fieldtype": "Float",
+   "label": "Base Imponible No objeto de IVA",
+   "reqd": 1
+  },
+  {
+   "fieldname": "baseimponible",
+   "fieldtype": "Float",
+   "label": "Base Imponible tarifa",
+   "reqd": 1
+  },
+  {
+   "fieldname": "baseimpgrav",
+   "fieldtype": "Float",
+   "label": "Base imponibe tarifa IVA diferente de 0%",
+   "reqd": 1
+  },
+  {
+   "fieldname": "data_10",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "baseimpexe",
+   "fieldtype": "Float",
+   "label": "Base imponible exenta de IVA",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-07-01 11:49:15.471856",
+ "modified_by": "Administrator",
+ "module": "mod_impuestos",
+ "name": "sri_ats",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

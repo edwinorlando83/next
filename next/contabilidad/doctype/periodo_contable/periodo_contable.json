@@ -1,48 +1,30 @@
 {
- "autoname": "field:codigo",
- "creation": "2020-08-17 05:12:30.042379",
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:periodo",
+ "creation": "2022-07-03 08:03:40.397157",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "codigo",
-  "fechai",
-  "fechaf",
-  "descripcion"
+  "periodo"
  ],
  "fields": [
   {
-   "fieldname": "codigo",
+   "fieldname": "periodo",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "C\u00f3digo",
+   "label": "Periodo",
    "reqd": 1,
    "unique": 1
-  },
-  {
-   "fieldname": "fechai",
-   "fieldtype": "Date",
-   "in_list_view": 1,
-   "label": "FechaInicio",
-   "reqd": 1
-  },
-  {
-   "fieldname": "fechaf",
-   "fieldtype": "Date",
-   "in_list_view": 1,
-   "label": "Fecha Fin",
-   "reqd": 1
-  },
-  {
-   "fieldname": "descripcion",
-   "fieldtype": "Data",
-   "label": "Descripci\u00f3n"
   }
  ],
- "modified": "2020-09-10 07:22:44.632098",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-07-03 08:03:40.397157",
  "modified_by": "Administrator",
  "module": "Contabilidad",
- "name": "Periodo Contable",
+ "name": "periodo_contable",
  "owner": "Administrator",
  "permissions": [
   {
@@ -59,6 +41,5 @@
   }
  ],
  "sort_field": "modified",
- "sort_order": "DESC",
- "track_changes": 1
+ "sort_order": "DESC"
 }

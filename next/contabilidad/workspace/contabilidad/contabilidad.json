@@ -1,0 +1,87 @@
+{
+ "category": "Modules",
+ "charts": [],
+ "creation": "2022-07-03 08:06:44.389462",
+ "developer_mode_only": 0,
+ "disable_user_customization": 0,
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "extends_another_page": 0,
+ "hide_custom": 0,
+ "idx": 0,
+ "is_default": 0,
+ "is_standard": 1,
+ "label": "Contabilidad",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "periodo_contable",
+   "link_to": "periodo_contable",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "plandecuentas",
+   "link_to": "plandecuentas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "libro_diario",
+   "link_to": "libro_diario",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Impuestos",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "plan_impuestos",
+   "link_to": "plan_impuestos",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "plan_impuestos_detalle",
+   "link_to": "plan_impuestos_detalle",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "lista_impuestos",
+   "link_to": "lista_impuestos",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2022-07-03 16:23:35.545036",
+ "modified_by": "Administrator",
+ "module": "Contabilidad",
+ "name": "Contabilidad",
+ "owner": "Administrator",
+ "pin_to_bottom": 0,
+ "pin_to_top": 0,
+ "shortcuts": []
+}
