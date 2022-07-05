@@ -17,7 +17,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Productos",
+   "label": "Masters",
    "link_type": "DocType",
    "onboard": 0,
    "only_for": "",
@@ -63,27 +63,10 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Reportes",
-   "link_type": "DocType",
-   "onboard": 0,
-   "only_for": "",
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Kardex",
-   "link_to": "Kardex",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Movimientos",
    "link_type": "DocType",
    "onboard": 0,
+   "only_for": "",
    "type": "Card Break"
   },
   {
@@ -110,6 +93,7 @@
    "label": "Reportes",
    "link_type": "DocType",
    "onboard": 0,
+   "only_for": "",
    "type": "Card Break"
   },
   {
@@ -120,14 +104,31 @@
    "link_type": "Report",
    "onboard": 1,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Kardex",
+   "link_to": "Kardex",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-07-04 17:16:35.056809",
+ "modified": "2022-07-05 05:41:46.816954",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Inventario",
  "owner": "Administrator",
  "pin_to_bottom": 0,
  "pin_to_top": 0,
- "shortcuts": []
+ "shortcuts": [
+  {
+   "doc_view": "New",
+   "label": "Producto",
+   "link_to": "Productos",
+   "type": "DocType"
+  }
+ ],
+ "shortcuts_label": "Crear"
 }

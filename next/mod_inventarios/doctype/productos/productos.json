@@ -11,7 +11,7 @@
   "codigo",
   "imagen",
   "nombre",
-  "precio",
+  "grupo",
   "salto1",
   "unidad",
   "impuesto",
@@ -173,15 +173,6 @@
    "options": "Emisor"
   },
   {
-   "default": "0",
-   "description": "SI establece AQU\u00cd el precio no se necesita crear lista de precios",
-   "fieldname": "precio",
-   "fieldtype": "Currency",
-   "hidden": 1,
-   "label": "Precio de Venta",
-   "precision": "2"
-  },
-  {
    "fieldname": "naming_series",
    "fieldtype": "Code",
    "label": "Codigo",
@@ -266,12 +257,18 @@
    "fieldtype": "Table",
    "label": "productos_precios",
    "options": "productos_precios"
+  },
+  {
+   "fieldname": "grupo",
+   "fieldtype": "Link",
+   "label": "Grupo de Productos",
+   "options": "Grupo Productos"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-07-05 04:54:30.410560",
+ "modified": "2022-07-05 05:38:04.846531",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
