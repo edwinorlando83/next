@@ -177,8 +177,8 @@ frappe.ui.form.on("detalles_facventas", {
 function getPrecioEiva(frm, doc, cdt, cdn) {
   if (doc.producto !== undefined && doc.producto !== null) {
     frappe.call({
-      doc: cur_frm.doc,
-      method: "getPrecioProducto",
+    
+      method: "next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.getPrecioEiva",
       args: {
         inproducto: doc.producto,
         listaPrecio: cur_frm.doc.listaprecios,
