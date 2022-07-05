@@ -177,15 +177,16 @@ frappe.ui.form.on("detalles_facventas", {
 function getPrecioEiva(frm, doc, cdt, cdn) {
   if (doc.producto !== undefined && doc.producto !== null) {
     frappe.call({
-      doc: frm.doc,
+      doc: cur_frm.doc,
       method: "getPrecioProducto",
-      args: { inproducto: doc.producto,
-         listaPrecio: frm.doc.listaprecios ,
-          inalmacen: frm.doc.estab },
+      args: {
+        inproducto: doc.producto,
+        listaPrecio: cur_frm.doc.listaprecios,
+        inalmacen: cur_frm.doc.estab
+      },
       callback: r => {
         frappe.model.set_value(cdt, cdn, "preciounitario", r.message[0]);
-        frappe.model.set_value(cdt, cdn, "tarifa_iva", r.message[1]);     
-       
+        frappe.model.set_value(cdt, cdn, "tarifa_iva", r.message[1]);
         calculaPrecioTotalxLinea(doc, cdt, cdn);
       }
     });
