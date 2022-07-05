@@ -178,7 +178,7 @@ function getPrecioEiva(frm, doc, cdt, cdn) {
   if (doc.producto !== undefined && doc.producto !== null) {
     frappe.call({
       doc: frm.doc,
-      method: "getPrecioEiva",
+      method: "getPrecioProducto",
       args: { inproducto: doc.producto,
          listaPrecio: frm.doc.listaprecios ,
           inalmacen: frm.doc.estab },

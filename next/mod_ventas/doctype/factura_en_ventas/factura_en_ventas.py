@@ -108,7 +108,7 @@ class FacturaenVentas(Document):
           
 
     @frappe.whitelist()
-    def getPrecioEiva(self, inproducto,listaPrecio,inalmacen):
+    def getPrecioProducto(self, inproducto,listaPrecio,inalmacen):
         if inproducto and listaPrecio and inalmacen :
          return getPrecioEiva( inproducto,listaPrecio,inalmacen)
     
