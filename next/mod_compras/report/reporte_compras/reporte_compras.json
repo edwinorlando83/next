@@ -11,7 +11,7 @@
    "fieldname": "proveedor",
    "fieldtype": "Data",
    "label": "Proveedor",
-   "width": 0
+   "width": 300
   },
   {
    "fieldname": "num_fac",
@@ -52,13 +52,13 @@
  "filters": [],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2022-07-05 17:12:15.295281",
+ "modified": "2022-07-05 17:19:03.952931",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "reporte_compras",
  "owner": "Administrator",
  "prepared_report": 0,
- "query": "select   c.estab , c.proveedor , c.num_fac ,c.fechaemision, c.totalsinimpuestos, c.iva_total, c.importetotal \r\n from  `tabFactura de Compras` c  where c.docstatus=1",
+ "query": "select   c.estab , c.nproveedor , c.num_fac ,c.fechaemision, c.totalsinimpuestos, c.iva_total, c.importetotal \r\n from  `tabFactura de Compras` c  where c.docstatus=1",
  "ref_doctype": "Factura de Compras",
  "report_name": "reporte_compras",
  "report_type": "Query Report",
