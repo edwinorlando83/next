@@ -108,9 +108,9 @@ class FacturaenVentas(Document):
           
 
     @frappe.whitelist()
-    def getPrecioEiva(self, inproducto,listaPrecio):
-        if inproducto and listaPrecio :
-         return getPrecioEiva( inproducto,listaPrecio)
+    def getPrecioEiva(self, inproducto,listaPrecio,inalmacen):
+        if inproducto and listaPrecio and inalmacen :
+         return getPrecioEiva( inproducto,listaPrecio,inalmacen)
     
     @frappe.whitelist()
     def getPuntoEmision(self,almacen):
@@ -189,21 +189,24 @@ def getPuntoEmision( almacen):
         return puntoemi
 
 @frappe.whitelist()
-def getPrecioEiva( inproducto,listaPrecio ):
-        precio = 0.0
+def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
+   
         cantidad =0.0
-        obj_precio_lista = frappe.db.sql(""" SELECT precio FROM tablistaprecios_productos where productos=%s and parent =%s """,(inproducto,listaPrecio))
-        if obj_precio_lista:
-            precio = obj_precio_lista[0][0]
-            
+        sql=""" select subtotal , ivaporcentaje  from tablistaprecios_productos  p 
+            where p.productos ='{0}' and p.parent ='{1}' """.format(inproducto,listaPrecio)
+        obj_precio_lista = frappe.db.sql(sql)
+
+        prod = frappe.get_doc("Productos",inproducto)
+        if prod.esservicio == 0:
+            cantidad = 99999
         else:
-            obj_precio_producto= frappe.db.sql(""" SELECT precio , cantidad  FROM  tabProductos where name=%s """,inproducto)
-            if obj_precio_producto:
-                precio = obj_precio_producto[0][0]
-                cantidad = obj_precio_lista[0][1]
-        obj_tarifa = frappe.db.sql(""" SELECT tarifa FROM  `tabImpuestos Venta` where nombre = (SELECT impuesto FROM  tabProductos where name =%s) """,inproducto)
-        esservicio = frappe.db.sql(""" SELECT esservicio   FROM  tabProductos where name =%s """,inproducto)
-        arr = [precio, obj_tarifa[0][0],cantidad,esservicio[0][0]]
+            sqlCant = """  select cantidad  from tabproducto_almacen pa 
+            where pa.almacen ='{0}' and parent='{0}'  """.format(inalmacen,inproducto)
+            obj_precio_lista = frappe.db.sql(sql)
+            if obj_precio_lista:
+                cantidad = obj_precio_lista[0][0]
+         
+        arr = [ float( obj_precio_lista[0][0] ) ,obj_precio_lista[0][1] ,cantidad   ]
         return arr
 
 def generarnumfac(doc):

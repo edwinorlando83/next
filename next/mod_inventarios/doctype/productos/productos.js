@@ -15,7 +15,7 @@ frappe.ui.form.on('Productos', {
 		 }
 		 else
 		 {
-			frm.set_value('esservicio', 1);
+			frm.set_value('esservicio', 0);
 		 }
 	},
 });

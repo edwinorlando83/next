@@ -28,15 +28,17 @@ class Productos(Document):
                 itemprod= frappe.get_doc("listaprecios_productos", {"parent":item.lista_precios, "productos":prod.name})
                 itemprod.precio = item.precio 
                 objiva = frappe.get_doc("Impuestos Venta", prod.impuesto)                 
-                itemprod.subtotal =  item.precio / ( 1 + (objiva.tarifa/100))  
+                itemprod.subtotal =  item.precio / ( 1 + (objiva.tarifa/100))
+                itemprod.subtotal = round(itemprod.subtotal,2) 
                 itemprod.ivaporcentaje = objiva.tarifa
                 itemprod.iva = itemprod.precio  - itemprod.subtotal 
                 itemprod.save()
             else:
                 objiva = frappe.get_doc("Impuestos Venta", prod.impuesto)                 
                 subtotal =  item.precio / ( 1 + (objiva.tarifa/100))  
+                subtotal = round(subtotal,2)
                 ivaporcentaje = objiva.tarifa
-                iva = itemprod.precio  - itemprod.subtotal 
+                iva = item.precio  -  subtotal 
                 lisp.append("listaprecios_productos", {"productos":prod.name, "precio":item.precio , "subtotal": subtotal, "ivaporcentaje":ivaporcentaje, "iva":iva})            
                 lisp.save()
 
