@@ -11,7 +11,7 @@
    "fieldname": "ncliente",
    "fieldtype": "Data",
    "label": "Cliente",
-   "width": 0
+   "width": 300
   },
   {
    "fieldname": "num_fac",
@@ -52,7 +52,7 @@
  "filters": [],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2022-07-05 17:21:33.586784",
+ "modified": "2022-07-05 17:24:19.818027",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "reporte_ventas",
