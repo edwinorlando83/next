@@ -1,0 +1,76 @@
+{
+ "add_total_row": 0,
+ "columns": [
+  {
+   "fieldname": "estab",
+   "fieldtype": "Data",
+   "label": "Almacen",
+   "width": 0
+  },
+  {
+   "fieldname": "ncliente",
+   "fieldtype": "Data",
+   "label": "Cliente",
+   "width": 0
+  },
+  {
+   "fieldname": "num_fac",
+   "fieldtype": "Data",
+   "label": "# Factura",
+   "width": 0
+  },
+  {
+   "fieldname": "fechaemision",
+   "fieldtype": "Date",
+   "label": "Fecha",
+   "width": 0
+  },
+  {
+   "fieldname": "totalsinimpuestos",
+   "fieldtype": "Currency",
+   "label": "Subtotal",
+   "width": 0
+  },
+  {
+   "fieldname": "iva_total",
+   "fieldtype": "Currency",
+   "label": "Iva",
+   "width": 0
+  },
+  {
+   "fieldname": "importetotal",
+   "fieldtype": "Currency",
+   "label": "Total",
+   "width": 0
+  }
+ ],
+ "creation": "2022-07-05 16:33:02.696325",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2022-07-05 16:33:40.885236",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "reporte_ventas",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "select  v.estab , v.ncliente, v.num_fac ,v.fechaemision, v.totalsinimpuestos, v.iva_total, v.importetotal \r\n from `tabFactura en Ventas`  v ",
+ "ref_doctype": "Factura en Ventas",
+ "report_name": "reporte_ventas",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "EMPRESA - ADMINISTRADOR"
+  }
+ ]
+}

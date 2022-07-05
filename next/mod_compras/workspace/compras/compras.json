@@ -31,9 +31,26 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reportes",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "reporte_compras",
+   "link_to": "reporte_compras",
+   "link_type": "Report",
+   "onboard": 1,
+   "type": "Link"
   }
  ],
- "modified": "2022-06-14 09:49:42.414293",
+ "modified": "2022-07-05 17:02:17.164058",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Compras",
