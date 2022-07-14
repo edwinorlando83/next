@@ -1,7 +1,6 @@
 {
  "actions": [],
- "allow_rename": 1,
- "autoname": "filed:cuenta",
+ "autoname": "field:cuenta",
  "creation": "2022-07-01 13:54:44.154385",
  "doctype": "DocType",
  "editable_grid": 1,
@@ -19,7 +18,8 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "C\u00f3digo",
-   "reqd": 1
+   "reqd": 1,
+   "unique": 1
   },
   {
    "fieldname": "descripcion",
@@ -53,7 +53,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-07-02 14:25:41.915550",
+ "modified": "2022-07-12 17:42:23.819367",
  "modified_by": "Administrator",
  "module": "Contabilidad",
  "name": "plandecuentas",
@@ -72,7 +72,7 @@
    "write": 1
   }
  ],
- "search_fields": "descripcion",
+ "search_fields": "descripcion,naturaleza,categoria",
  "sort_field": "modified",
  "sort_order": "DESC",
  "title_field": "cuenta"
