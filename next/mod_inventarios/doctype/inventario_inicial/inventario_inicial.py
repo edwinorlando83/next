@@ -17,8 +17,9 @@ class InventarioInicial(Document):
         self.costototal= sumtotal
 
     def on_update (doc): 
-        if doc.docstatus == 1:      
-            insert_kardex( "Inventario Incial", doc.estab,doc.producto,doc.preciounitario, doc.cantidad,doc.name )
+        if doc.docstatus == 1:
+            for pro in doc.ii_producto:      
+                insert_kardex( "Inventario Incial", doc.almacen,pro.producto,pro.precio_valorado, pro.cantidad,doc.name )
              
 
 

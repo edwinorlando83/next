@@ -112,10 +112,11 @@
    "link_to": "Kardex",
    "link_type": "DocType",
    "onboard": 0,
+   "only_for": "",
    "type": "Link"
   }
  ],
- "modified": "2022-07-05 05:41:46.816954",
+ "modified": "2022-08-11 12:03:04.246907",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Inventario",
