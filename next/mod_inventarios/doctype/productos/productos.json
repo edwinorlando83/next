@@ -270,7 +270,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-08-11 10:54:11.426409",
+ "modified": "2022-08-12 10:33:29.205474",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
@@ -310,7 +310,7 @@
    "write": 1
   }
  ],
- "search_fields": "codigo,impuesto,unidad",
+ "search_fields": "codigo,unidad,codbarra",
  "sort_field": "modified",
  "sort_order": "ASC",
  "title_field": "nombre",

@@ -189,9 +189,9 @@ def getPuntoEmision( almacen):
 def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
    
         cantidad =0.0
-        sql=""" select subtotal , ivaporcentaje  from tablistaprecios_productos  p 
+        sql=""" select subtotal as precio , ivaporcentaje  from tablistaprecios_productos  p 
             where p.productos ='{0}' and p.parent ='{1}' """.format(inproducto,listaPrecio)
-        obj_precio_lista = frappe.db.sql(sql)
+        obj_precio_lista = frappe.db.sql(sql,as_dict=1)
 
         prod = frappe.get_doc("Productos",inproducto)
         if prod.esservicio == 0:
@@ -199,11 +199,14 @@ def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
         else:
             sqlCant = """  select cantidad  from tabproducto_almacen pa 
             where pa.almacen ='{0}' and parent='{0}'  """.format(inalmacen,inproducto)
-            obj_precio_lista = frappe.db.sql(sql)
-            if obj_precio_lista:
-                cantidad = obj_precio_lista[0][0]
-         
-        arr = [ float( obj_precio_lista[0][0] ) ,obj_precio_lista[0][1] ,cantidad   ]
+            obj_cantidad = frappe.db.sql(sqlCant,as_dict=1)
+            if obj_cantidad:
+                cantidad = obj_cantidad[0].cantidad
+        #frappe.msgprint("precio {0}".format(obj_precio_lista[0].precio))
+        #precio_sin_iva = float(obj_precio_lista[0].precio) / (1+ ( float(obj_precio_lista[0].ivaporcentaje) / 100))
+        #precio_sin_iva = round(precio_sin_iva,2)
+        precio_sin_iva = float(obj_precio_lista[0].precio)
+        arr = [ precio_sin_iva ,obj_precio_lista[0].ivaporcentaje, cantidad   ]
         return arr
 
 def generarnumfac(doc):

@@ -8,38 +8,39 @@
  "field_order": [
   "estab",
   "cliente",
-  "ncliente",
   "num_fac",
   "col1",
   "fechaemision",
+  "ncliente",
   "ptoemi",
   "propina",
-  "listaprecios",
+  "column_break_10",
   "bajarstock",
   "pagoefectivo",
+  "listaprecios",
   "s001",
-  "bcdb",
-  "colobser",
-  "observacion",
   "secproduc",
+  "bcdb",
   "detalles_facventas",
-  "s002",
-  "infoadicional",
-  "amended_from",
-  "moneda",
   "guiaremision",
   "salto008",
   "totaldescuento",
+  "column_break_20",
   "totalsinimpuestos",
+  "column_break_22",
   "secuencial",
   "iva_total",
   "col009",
   "importetotal",
+  "column_break_27",
   "saldo",
   "salto009",
   "ret_iva",
   "col010",
   "ret_renta",
+  "s002",
+  "infoadicional",
+  "moneda",
   "sec_sri",
   "formapago",
   "clavedeacceso",
@@ -62,7 +63,8 @@
   "naming_series",
   "emisor",
   "sec_interno",
-  "eslectronica"
+  "eslectronica",
+  "amended_from"
  ],
  "fields": [
   {
@@ -153,15 +155,6 @@
    "label": "Buscar por C\u00f3digo de Barras"
   },
   {
-   "fieldname": "colobser",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "observacion",
-   "fieldtype": "Data",
-   "label": "Observaci\u00f3n "
-  },
-  {
    "fieldname": "secproduc",
    "fieldtype": "Section Break"
   },
@@ -182,15 +175,6 @@
    "fieldtype": "Table",
    "label": "infoAdicional",
    "options": "infoAdicional"
-  },
-  {
-   "fieldname": "amended_from",
-   "fieldtype": "Link",
-   "label": "Amended From",
-   "no_copy": 1,
-   "options": "Factura en Ventas",
-   "print_hide": 1,
-   "read_only": 1
   },
   {
    "default": "DOLAR",
@@ -214,13 +198,13 @@
   {
    "fieldname": "totaldescuento",
    "fieldtype": "Currency",
-   "label": "Total Descuentos",
+   "label": "Total descuentos",
    "read_only": 1
   },
   {
    "fieldname": "totalsinimpuestos",
    "fieldtype": "Currency",
-   "label": "Total Sin Impuestos",
+   "label": "Total sin impuestos",
    "read_only": 1
   },
   {
@@ -232,7 +216,7 @@
   {
    "fieldname": "iva_total",
    "fieldtype": "Currency",
-   "label": "IVA TOTAL",
+   "label": "IVA total",
    "read_only": 1
   },
   {
@@ -244,10 +228,11 @@
    "fieldname": "importetotal",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Importe Total",
+   "label": "Importe total",
    "read_only": 1
   },
   {
+   "bold": 1,
    "fieldname": "saldo",
    "fieldtype": "Currency",
    "label": "Saldo ",
@@ -417,12 +402,37 @@
    "fieldtype": "Barcode",
    "hidden": 1,
    "label": "barcode_ca"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Factura en Ventas",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_27",
+   "fieldtype": "Column Break"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-30 16:50:42.941380",
+ "modified": "2022-08-12 05:02:40.552461",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
