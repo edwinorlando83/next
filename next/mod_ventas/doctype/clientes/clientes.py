@@ -7,4 +7,6 @@ import frappe
 from frappe.model.document import Document
 
 class Clientes(Document):
-	pass
+	def validate(self):        
+		if not self.correo:
+			self.correo = 'sin@correo.com'

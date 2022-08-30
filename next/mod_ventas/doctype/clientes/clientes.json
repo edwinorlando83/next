@@ -70,8 +70,7 @@
   {
    "fieldname": "correo",
    "fieldtype": "Data",
-   "label": "Direcci\u00f3n de Correo Electr\u00f3nico",
-   "reqd": 1
+   "label": "Direcci\u00f3n de Correo Electr\u00f3nico"
   },
   {
    "fieldname": "telefono",
@@ -159,7 +158,7 @@
  ],
  "image_field": "foto",
  "links": [],
- "modified": "2022-08-12 06:11:51.318747",
+ "modified": "2022-08-29 17:46:31.341489",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",

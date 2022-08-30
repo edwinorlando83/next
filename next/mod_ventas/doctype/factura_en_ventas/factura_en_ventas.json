@@ -64,7 +64,8 @@
   "emisor",
   "sec_interno",
   "eslectronica",
-  "amended_from"
+  "amended_from",
+  "solicitud"
  ],
  "fields": [
   {
@@ -114,7 +115,8 @@
    "default": "0",
    "fieldname": "pagoefectivo",
    "fieldtype": "Check",
-   "label": "Pago en Efectivo"
+   "label": "Pago en Efectivo",
+   "read_only_depends_on": "eval:doc.solicitud != undefined"
   },
   {
    "fieldname": "propina",
@@ -142,7 +144,8 @@
    "default": "1",
    "fieldname": "bajarstock",
    "fieldtype": "Check",
-   "label": "Bajar Stock"
+   "label": "Bajar Stock",
+   "read_only_depends_on": "eval:doc.solicitud != undefined"
   },
   {
    "fieldname": "s001",
@@ -427,12 +430,19 @@
   {
    "fieldname": "column_break_27",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "solicitud",
+   "fieldtype": "Link",
+   "label": "Solicitud",
+   "options": "Solicitud",
+   "read_only": 1
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-08-12 05:02:40.552461",
+ "modified": "2022-08-30 05:46:58.924349",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",

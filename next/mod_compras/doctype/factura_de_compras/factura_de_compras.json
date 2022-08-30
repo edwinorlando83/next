@@ -15,6 +15,7 @@
   "num_fac",
   "eselectronica",
   "pagoefectivo",
+  "comentario",
   "secuencial",
   "propina",
   "s001",
@@ -219,12 +220,17 @@
    "hidden": 1,
    "label": "codigo_pk",
    "options": "COMP-.YYYY.-"
+  },
+  {
+   "fieldname": "comentario",
+   "fieldtype": "Data",
+   "label": "Comentario"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-24 16:59:50.706787",
+ "modified": "2022-08-29 17:44:43.595276",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",

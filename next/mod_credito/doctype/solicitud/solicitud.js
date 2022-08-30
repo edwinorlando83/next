@@ -4,7 +4,9 @@ var frmVentas;
 frappe.ui.form.on('Solicitud', {
 	refresh: function (frm) {
 		frmVentas = frm;
-
+		cur_frm.add_custom_button(__("Generar Factura"), function() {
+			generarfactura();
+		});
 	},
 	onload: function (frm) {
 		frm.set_query("producto", "detalle_solicitudcred", function (doc, cdt, cdn) {
@@ -20,16 +22,8 @@ frappe.ui.form.on('Solicitud', {
 		});
 
 
-		frm.set_query("listaprecios", function () {
-
-			return {
-
-				filters: {
-					almacen: frm.doc.estab
-				}
-			};
-		});
-
+	 
+	
 
 
 	},
@@ -73,6 +67,27 @@ frappe.ui.form.on('Solicitud', {
 	}
 
 });
+function generarfactura(){
+	frappe.confirm('¿Estas seguro que deseas continuar?',
+    () => {
+		frappe.call({
+			method: "generarfactura",
+			doc: cur_frm.doc,
+			freeze: true,		 
+			callback: (r) => {
+			 
+				frappe.set_route("Form", "Factura en Ventas", r.message);
+			}
+		});
+    }, () => {
+        // action to perform if No is selected
+    })
+
+
+	
+		 
+
+}
 function saldo(){
 	cur_frm.doc.saldo = cur_frm.doc.importetotal - cur_frm.doc.extra - cur_frm.doc.entrada;
 	cur_frm.refresh_field("saldo");
@@ -168,10 +183,17 @@ function calculosTotales() {
 }
 
 function getPrecioEiva(frm, doc, cdt, cdn) {
+	if (cur_frm.doc.listaprecios === undefined){
+		frappe.msgprint("Seleccione una lista de precios");
+		return;
+	  }
+
 	if (doc.producto !== undefined && doc.producto !== null) {
 		frappe.call({
 			method: "next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.getPrecioEiva",
-			args: { inproducto: doc.producto, listaPrecio: frm.doc.listaprecios },
+			args: { inproducto: doc.producto, listaPrecio: frm.doc.listaprecios,
+				inalmacen: cur_frm.doc.estab
+			},
 			callback: r => {
 				frappe.model.set_value(cdt, cdn, "tarifa_iva", r.message[1]);
 				frappe.model.set_value(cdt, cdn, "preciounitario", r.message[0]);

@@ -162,7 +162,14 @@ frappe.ui.form.on("detalles_facventas", {
 });
 
 function getPrecioEiva(frm, doc, cdt, cdn) {
+
+  if (cur_frm.doc.listaprecios === undefined){
+    frappe.msgprint("Seleccione una lista de precios");
+    return;
+  }
   if (doc.producto !== undefined && doc.producto !== null) {
+
+ 
     frappe.call({    
       method: "next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.getPrecioEiva",
       freeze: true,

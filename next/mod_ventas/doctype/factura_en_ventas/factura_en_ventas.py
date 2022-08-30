@@ -9,10 +9,9 @@ import next.next.ecutils as ec
 import random
 import datetime
 from next.utilidades.utils import *
-
+ 
 class FacturaenVentas(Document):
  
-
     @frappe.whitelist()
     def getPrecio(self, inproducto):
         precio = 0.0
@@ -119,6 +118,7 @@ class FacturaenVentas(Document):
             return frappe.get_doc("Clientes",name)
 
     def validate(self):
+            
         ComprobarStock(self)
         if self.eslectronica == 1:
             generarnumfac (self)
@@ -140,12 +140,17 @@ class FacturaenVentas(Document):
 
     def before_insert (doc):
         if doc.eslectronica == 1:
+            if not doc.ptoemi  :
+                doc.ptoemi = getPuntoEmision(doc.estab)
+             
+
             generarnumfac (doc)
         else:
             generarnumfacNoElectronica(doc)
 
         doc.saldo=doc.importetotal
         setEmisor(doc)
+
 
         
         
@@ -180,7 +185,7 @@ def getIvaTarifa (inproducto):
 
 @frappe.whitelist()
 def getPuntoEmision( almacen):
-        puntoemi = " "
+        puntoemi = "001"
         if almacen:
             puntoemi =  frappe.db.sql(""" SELECT establecimiento FROM  tabAlmacenes where name=%s""",almacen)[0][0]
         return puntoemi
@@ -248,7 +253,7 @@ def generarnumfac(doc):
 
         doc.secuencial= numerofac
         numerofac = numerofac.zfill(9)
- 
+      
         numfac_completo = doc.sri_establecimiento + doc.ptoemi +'-'+numerofac
         serie = doc.sri_establecimiento + doc.ptoemi
       

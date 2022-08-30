@@ -17,7 +17,11 @@ class Solicitud(Document):
 			registarCobro(self)
 
 	def validate(self):
-            ComprobarStock(self)
+		ComprobarStock(self)
+	
+	@frappe.whitelist()
+	def generarfactura(self):
+		return generar_factura(self)
         
   
 def registarCobro(doc):
@@ -76,3 +80,43 @@ def insert_cliente_deudas(self):
 
 
 		 
+def generar_factura(doc):
+	existe = frappe.db.exists( "Factura en Ventas", {"solicitud":doc.name})
+	if existe:
+		return existe
+
+	fac = frappe.new_doc("Factura en Ventas")
+	fac.estab = doc.estab
+	fac.eslectronica = usa_facelec()
+	fac.cliente = doc.cliente
+	fac.listaprecios =  doc.listaprecios
+	fac.bajarstock = 0
+	fac.solicitud = doc.name
+	fac.saldo = 0
+	fac.importetotal =  doc.importetotal
+	fac.iva_total  =  doc.iva_total
+	fac.totalsinimpuestos  =  doc.totalsinimpuestos
+	fac.totaldescuento  =  doc.totaldescuento
+	for pro in doc.detalle_solicitudcred:
+		fac.append('detalles_facventas', {
+                    "producto":  pro.producto,
+                    "codigoprincipal":pro.codigoprincipal ,
+                    "codigoauxiliar":pro.codigoauxiliar ,
+                    "descripcion": pro.descripcion,
+                    "cantidad":pro.cantidad ,
+                    "preciounitario":pro.preciounitario ,
+                    "descuento":pro.descuento ,
+                    "preciototalsinimpuesto": pro.preciototalsinimpuesto,
+                    "tarifa_iva": pro.tarifa_iva,
+                    "iva_valor": pro.iva_valor,
+                    "totallinea":pro.totallinea
+                })
+	cli = frappe.get_doc("Clientes",doc.cliente)
+	correo = cli.correo
+	if not correo:
+		correo = 'sin@correo.com'
+    		
+	fac.append('infoadicional', {"nombre":"correo" , "valor": correo})
+	
+	fac.insert()
+	return fac.name

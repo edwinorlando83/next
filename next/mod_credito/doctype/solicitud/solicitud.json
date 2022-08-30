@@ -44,7 +44,8 @@
   "btngenerar",
   "solicitud_coutas",
   "amended_from",
-  "emisor"
+  "emisor",
+  "factura"
  ],
  "fields": [
   {
@@ -280,12 +281,19 @@
    "fieldname": "raz\u00f3n_social",
    "fieldtype": "Data",
    "label": "Raz\u00f3n Social"
+  },
+  {
+   "fieldname": "factura",
+   "fieldtype": "Link",
+   "label": "Factura en Ventas",
+   "options": "Factura en Ventas",
+   "read_only": 1
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-28 17:59:18.988221",
+ "modified": "2022-08-29 17:59:34.999159",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "Solicitud",
