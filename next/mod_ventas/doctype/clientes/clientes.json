@@ -16,6 +16,10 @@
   "telefono",
   "telefonoc",
   "direccion",
+  "otra_informaci\u00f3n_section",
+  "observacion",
+  "lugar_trabajo",
+  "direccion_trabajo",
   "sec01",
   "cliente_contactos",
   "sec02",
@@ -154,11 +158,32 @@
    "label": "codigo",
    "options": "CLIE-.YYYY.-",
    "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "otra_informaci\u00f3n_section",
+   "fieldtype": "Section Break",
+   "label": "Otra Informaci\u00f3n"
+  },
+  {
+   "fieldname": "observacion",
+   "fieldtype": "Small Text",
+   "label": "Observaci\u00f3n"
+  },
+  {
+   "fieldname": "lugar_trabajo",
+   "fieldtype": "Data",
+   "label": "Lugar de Trabajo"
+  },
+  {
+   "fieldname": "direccion_trabajo",
+   "fieldtype": "Data",
+   "label": "Direcci\u00f3n del trabajo"
   }
  ],
  "image_field": "foto",
  "links": [],
- "modified": "2022-08-29 17:46:31.341489",
+ "modified": "2022-08-31 17:55:19.177783",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",
