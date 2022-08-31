@@ -44,6 +44,15 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Cuentas Iniciales x cobrar",
+   "link_to": "cuentasxcobrar",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Reportes",
    "link_type": "DocType",
    "onboard": 0,
@@ -59,7 +68,7 @@
    "type": "Link"
   }
  ],
- "modified": "2022-07-05 16:34:51.279902",
+ "modified": "2022-08-31 18:45:51.143646",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Ventas",
