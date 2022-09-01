@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2022-08-31 21:15:13.852486",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fecha",
+  "numero_doc",
+  "tipo_doc",
+  "ruc",
+  "cliente",
+  "valor",
+  "observaciones",
+  "naming_series"
+ ],
+ "fields": [
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fecha de emisi\u00f3n",
+   "reqd": 1
+  },
+  {
+   "fieldname": "numero_doc",
+   "fieldtype": "Data",
+   "label": "# Documento",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tipo_doc",
+   "fieldtype": "Data",
+   "label": "Tipo Documento",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ruc",
+   "fieldtype": "Data",
+   "label": "ruc",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cliente",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Cliente",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor Adeudado",
+   "reqd": 1
+  },
+  {
+   "fieldname": "observaciones",
+   "fieldtype": "Small Text",
+   "label": "Observaciones"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-08-31 21:15:13.852486",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "cuentasxcobrar_tmp",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}
