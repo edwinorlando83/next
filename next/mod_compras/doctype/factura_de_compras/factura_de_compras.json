@@ -6,16 +6,21 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "documento",
-  "estab",
   "proveedor",
-  "nproveedor",
-  "col1",
   "fechaemision",
+  "num_autorizacion",
+  "tipo_comprobante",
+  "forma_pago",
+  "comentario",
+  "estab",
+  "col1",
+  "nproveedor",
   "num_fac",
+  "fecha_caducidad",
+  "sustento",
+  "data_13",
   "eselectronica",
   "pagoefectivo",
-  "comentario",
   "secuencial",
   "propina",
   "s001",
@@ -39,13 +44,6 @@
  ],
  "fields": [
   {
-   "fieldname": "documento",
-   "fieldtype": "Select",
-   "label": "Documento",
-   "options": "FACTURA\nNOTA DE VENTA\nOTROS\nTALLER",
-   "reqd": 1
-  },
-  {
    "fieldname": "estab",
    "fieldtype": "Link",
    "label": "Almac\u00e9n",
@@ -55,7 +53,7 @@
   {
    "fieldname": "proveedor",
    "fieldtype": "Link",
-   "label": "Proveedor",
+   "label": "Id. de Proveedor",
    "options": "Proveedores",
    "reqd": 1,
    "width": "100"
@@ -79,6 +77,7 @@
    "reqd": 1
   },
   {
+   "description": "000-000-000000000",
    "fieldname": "num_fac",
    "fieldtype": "Data",
    "label": "N\u00famero de Documento",
@@ -205,7 +204,7 @@
    "fieldname": "nproveedor",
    "fieldtype": "Read Only",
    "in_list_view": 1,
-   "label": "Nombre Proveedor",
+   "label": "Raz\u00f3n Social",
    "read_only": 1
   },
   {
@@ -225,12 +224,44 @@
    "fieldname": "comentario",
    "fieldtype": "Data",
    "label": "Comentario"
+  },
+  {
+   "fieldname": "num_autorizacion",
+   "fieldtype": "Data",
+   "label": "# Autorizaci\u00f3n"
+  },
+  {
+   "fieldname": "tipo_comprobante",
+   "fieldtype": "Select",
+   "label": "Tipo Comprobante",
+   "options": "01 - Factura\n02 - Nota o boleta de venta\n03 - Liquidaci\u00f3n compra Bienes o Prestaci\u00f3n servicios\n04 - Nota de cr\u00e9dito\n05 - Nota de d\u00e9bito\n90 - Nota de cr\u00e9dito Interna\n91 - Nota de d\u00e9bito Interna\n92 - Liquidaci\u00f3n de Importaci\u00f3n\n00 - Otros"
+  },
+  {
+   "fieldname": "forma_pago",
+   "fieldtype": "Select",
+   "label": "Forma Pago",
+   "options": "01 - SIN UTILIZACI\u00d3N DEL SISTEMA FINANCIERO\n15 - COMPENSACI\u00d3N DE DEUDAS\n16 - TARJETA DE D\u00c9BITO\n17 - DINERO ELECTR\u00d3NICO\n18 - TARJETA PREPAGO\n19 - TARJETA DE CR\u00c9DITO\n20 - OTROS CON UTILIZACI\u00d3N DEL SISTEMA FINANCIERO\n21 - ENDOSO DE T\u00cdTULOS"
+  },
+  {
+   "fieldname": "fecha_caducidad",
+   "fieldtype": "Date",
+   "label": "Fecha Caducidad"
+  },
+  {
+   "fieldname": "sustento",
+   "fieldtype": "Select",
+   "label": "Sustento Tributario",
+   "options": "99 - NO APLICA\n00 - Casos Especiales cuyo sustento no aplica otra opc.\n01 - Cr\u00e9dito tributario para declaraci\u00f3n. IVA (no IV ni AF)\n02 - Costo o Gasto para declaraci\u00f3n. de IR (no IV ni AF)\n03 - Activo Fijo - Cr\u00e9dito Tributario para declaraci\u00f3n\n04 - Activo Fijo - Costo o Gasto para declaraci\u00f3n de IR\n05 - Liquidaci\u00f3n de Gasto de Viaje (empresa o no empresa)\n06 - IV Cr\u00e9dito tributario. para declaraci\u00f3n de IVA\n07 - Inventario - Costo o Gasto para declaraci\u00f3n de IR\n08 - Valor pagado por solicitar reembolso de gasto\n09 - Reembolso por Siniestros\n10 - Distribuci\u00f3n de Dividendos, Beneficios o Utilidades"
+  },
+  {
+   "fieldname": "data_13",
+   "fieldtype": "Data"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-08-29 17:44:43.595276",
+ "modified": "2022-09-01 05:28:01.151903",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",
