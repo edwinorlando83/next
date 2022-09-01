@@ -18,7 +18,7 @@
  "fields": [
   {
    "fieldname": "fecha",
-   "fieldtype": "Data",
+   "fieldtype": "Date",
    "in_list_view": 1,
    "label": "Fecha de emisi\u00f3n",
    "reqd": 1
@@ -64,7 +64,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-08-31 22:07:04.620252",
+ "modified": "2022-09-01 04:39:21.880809",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "cuentasxcobrar",

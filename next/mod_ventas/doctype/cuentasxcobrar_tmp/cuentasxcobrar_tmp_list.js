@@ -6,14 +6,11 @@ frappe.listview_settings["cuentasxcobrar_tmp"] = {
         listview.page.add_menu_item(__("Sincronizar"), function() {
                 frappe.call({
                     freeze: true,
-                    freeze_message: "Procesando...",
-                    method: "asimed.asimed.doctype.sync_sia_kento.sync_sia_kento.ejecutarJar",
+                    freeze_message: "Procesando...",					 
+                    method: "next.mod_ventas.doctype.cuentasxcobrar_tmp.cuentasxcobrar_tmp.sincronizar",
                     callback: (r) => {
-                        console.log(r.message)
-                        if (r.message == true) {
-                            addError()
-                            listview.refresh()
-                        }
+                        alert(r.message);
+                        
                     }
                 });
             }) 
