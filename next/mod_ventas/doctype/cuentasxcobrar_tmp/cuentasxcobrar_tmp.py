@@ -11,7 +11,7 @@ class cuentasxcobrar_tmp(Document):
 def sincronizar():    		
 	lstcc = frappe.get_all('cuentasxcobrar_tmp',fields=["name","fecha","numero_doc","tipo_doc","cliente","ruc","valor","observaciones"] )
 	tt = len(lstcc)
-	contador = 1
+	contador = 0
 	for item in lstcc:
 		existe = frappe.db.exists("Clientes", { "ruc":item.ruc})
 		if not existe:
