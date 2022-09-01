@@ -40,6 +40,7 @@
   {
    "fieldname": "ruc",
    "fieldtype": "Data",
+   "in_standard_filter": 1,
    "label": "ruc",
    "reqd": 1
   },
@@ -47,6 +48,7 @@
    "fieldname": "cliente",
    "fieldtype": "Data",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Cliente",
    "reqd": 1
   },
@@ -71,13 +73,14 @@
   {
    "fieldname": "cuentasxcobrar",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "cuentasxcobrar",
    "options": "cuentasxcobrar"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-09-01 04:33:34.088677",
+ "modified": "2022-09-01 18:30:19.739865",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "cuentasxcobrar_tmp",
