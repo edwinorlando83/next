@@ -14,7 +14,8 @@
   "cliente",
   "valor",
   "observaciones",
-  "naming_series"
+  "naming_series",
+  "cuentasxcobrar"
  ],
  "fields": [
   {
@@ -66,11 +67,17 @@
    "fieldtype": "Code",
    "hidden": 1,
    "options": "TMP-"
+  },
+  {
+   "fieldname": "cuentasxcobrar",
+   "fieldtype": "Link",
+   "label": "cuentasxcobrar",
+   "options": "cuentasxcobrar"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-08-31 22:06:45.547530",
+ "modified": "2022-08-31 22:11:35.428831",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "cuentasxcobrar_tmp",
