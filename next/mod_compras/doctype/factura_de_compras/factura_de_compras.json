@@ -18,7 +18,7 @@
   "num_fac",
   "fecha_caducidad",
   "sustento",
-  "data_13",
+  "factura_aplica",
   "eselectronica",
   "pagoefectivo",
   "secuencial",
@@ -254,14 +254,18 @@
    "options": "99 - NO APLICA\n00 - Casos Especiales cuyo sustento no aplica otra opc.\n01 - Cr\u00e9dito tributario para declaraci\u00f3n. IVA (no IV ni AF)\n02 - Costo o Gasto para declaraci\u00f3n. de IR (no IV ni AF)\n03 - Activo Fijo - Cr\u00e9dito Tributario para declaraci\u00f3n\n04 - Activo Fijo - Costo o Gasto para declaraci\u00f3n de IR\n05 - Liquidaci\u00f3n de Gasto de Viaje (empresa o no empresa)\n06 - IV Cr\u00e9dito tributario. para declaraci\u00f3n de IVA\n07 - Inventario - Costo o Gasto para declaraci\u00f3n de IR\n08 - Valor pagado por solicitar reembolso de gasto\n09 - Reembolso por Siniestros\n10 - Distribuci\u00f3n de Dividendos, Beneficios o Utilidades"
   },
   {
-   "fieldname": "data_13",
-   "fieldtype": "Data"
+   "depends_on": "eval:doc.tipo_comprobante=='04 - Nota de cr\u00e9dito'  ||\r\ndoc.tipo_comprobante=='05 - Nota de d\u00e9bito'",
+   "fieldname": "factura_aplica",
+   "fieldtype": "Link",
+   "label": "Factura Aplica",
+   "mandatory_depends_on": "eval:doc.tipo_comprobante=='04 - Nota de cr\u00e9dito'  ||\r\ndoc.tipo_comprobante=='05 - Nota de d\u00e9bito'",
+   "options": "Factura de Compras"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-09-01 05:28:01.151903",
+ "modified": "2022-09-01 05:38:59.394461",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",

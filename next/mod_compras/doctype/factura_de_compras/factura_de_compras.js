@@ -4,6 +4,22 @@ var frmCompras;
 frappe.ui.form.on("Factura de Compras", {
   refresh: function(frm) {
     frmCompras = frm;
+
+    
+
+    frm.set_query("factura_aplica" , function ( ) {
+      return {
+
+        filters:[ 
+          ['tipo_comprobante', '=', '01 - Factura' ],
+          ['proveedor', '=', cur_frm.doc.proveedor ],
+       
+        ]
+      };
+    }); 
+    
+ 
+
   },
   num_fac: function(frm) {
    // validadNumerofactura(frm.doc.num_fac);
