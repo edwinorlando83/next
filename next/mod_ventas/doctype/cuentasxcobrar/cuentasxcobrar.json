@@ -11,6 +11,7 @@
   "numero_doc",
   "tipo_doc",
   "cliente",
+  "cliente_nombre",
   "valor",
   "observaciones",
   "naming_series"
@@ -60,11 +61,18 @@
    "fieldtype": "Data",
    "label": "Tipo Documento",
    "reqd": 1
+  },
+  {
+   "fetch_from": "cliente.nombres",
+   "fieldname": "cliente_nombre",
+   "fieldtype": "Data",
+   "label": "Nombre Cliente",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-09-01 04:39:21.880809",
+ "modified": "2022-09-01 18:21:32.017317",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "cuentasxcobrar",
