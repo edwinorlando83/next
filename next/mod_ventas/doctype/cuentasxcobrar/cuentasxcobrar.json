@@ -13,8 +13,10 @@
   "cliente",
   "cliente_nombre",
   "valor",
+  "saldo",
   "observaciones",
-  "naming_series"
+  "naming_series",
+  "amended_from"
  ],
  "fields": [
   {
@@ -27,7 +29,6 @@
   {
    "fieldname": "cliente",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Cliente",
    "options": "Clientes",
@@ -37,7 +38,7 @@
    "fieldname": "valor",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Valor Adeudado",
+   "label": "Valor incial",
    "reqd": 1
   },
   {
@@ -54,6 +55,7 @@
   {
    "fieldname": "numero_doc",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "# Documento",
    "reqd": 1
   },
@@ -70,11 +72,27 @@
    "in_standard_filter": 1,
    "label": "Nombre Cliente",
    "read_only": 1
+  },
+  {
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "label": "Saldo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "cuentasxcobrar",
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
+ "is_submittable": 1,
  "links": [],
- "modified": "2022-09-01 18:30:51.675293",
+ "modified": "2022-09-06 04:43:18.127209",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "cuentasxcobrar",
@@ -105,6 +123,8 @@
    "write": 1
   }
  ],
+ "search_fields": "cliente_nombre,numero_doc,saldo",
  "sort_field": "modified",
- "sort_order": "DESC"
+ "sort_order": "DESC",
+ "title_field": "cliente_nombre"
 }

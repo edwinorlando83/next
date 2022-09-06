@@ -25,6 +25,7 @@ def sincronizar():
 			cc.cliente = existe
 			cc.valor = item.valor
 			cc.observaciones = item.observaciones
+			cc.saldo = cc.valor
 			cc.insert()
 			cct = frappe.get_doc("cuentasxcobrar_tmp",item.name)
 			cct.cuentasxcobrar = cc.name

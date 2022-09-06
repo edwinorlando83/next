@@ -6,4 +6,8 @@ from frappe.model.document import Document
 
 class cliente_deudas(Document):
 	def before_insert(self):
-		self.codigo = self.solicitud + "-" + str(self.cuota_numero)
+		if self.solicitud :
+			self.codigo = self.solicitud + "-" + str(self.cuota_numero)
+		else:
+			if self.cuentasxcobrar :
+				self.codigo = self.cuentasxcobrar + "-" + str(self.cuota_numero)

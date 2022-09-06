@@ -15,7 +15,9 @@
   "fecha_pago",
   "saldo",
   "codigo",
-  "emisor"
+  "emisor",
+  "cuentasxcobrar",
+  "descripcion"
  ],
  "fields": [
   {
@@ -56,7 +58,6 @@
    "fieldtype": "Link",
    "label": "Solicitud",
    "options": "Solicitud",
-   "reqd": 1,
    "set_only_once": 1
   },
   {
@@ -91,12 +92,24 @@
    "fieldtype": "Data",
    "label": "Nombre Cliente",
    "read_only": 1
+  },
+  {
+   "fieldname": "cuentasxcobrar",
+   "fieldtype": "Link",
+   "label": "cuentasxcobrar",
+   "options": "cuentasxcobrar",
+   "read_only": 1
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Data",
+   "label": "Descripci\u00f3n"
   }
  ],
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-06-19 18:51:23.750412",
+ "modified": "2022-09-06 04:48:11.622926",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "cliente_deudas",

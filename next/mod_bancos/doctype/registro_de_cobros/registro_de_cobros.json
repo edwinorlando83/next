@@ -5,13 +5,15 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "tipo",
-  "naming_series",
-  "fecha",
-  "col001",
   "clientes",
+  "tipo",
   "descripcion",
+  "naming_series",
+  "col001",
+  "nombre_cliente",
+  "fecha",
   "sec004",
+  "registro_cobros_cxc_iniciales",
   "cargo",
   "detallepago_fac_ventas",
   "total_fac",
@@ -30,7 +32,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Tipo",
-   "options": "ANTICIPO\nFACTURA\nCUOTAS\nOTROS"
+   "options": "ANTICIPO\nFACTURA\nCUOTAS\nCXC INICIALES\nOTROS"
   },
   {
    "fieldname": "naming_series",
@@ -56,14 +58,14 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Cliente",
+   "label": "Id. de Cliente",
    "options": "Clientes",
    "print_hide": 1,
    "reqd": 1
   },
   {
    "fieldname": "descripcion",
-   "fieldtype": "Small Text",
+   "fieldtype": "Data",
    "label": "Descripci\u00f3n",
    "mandatory_depends_on": "eval:doc.tipo=='ANTICIPO'"
   },
@@ -91,7 +93,8 @@
    "fieldname": "total_fac",
    "fieldtype": "Currency",
    "label": "Total a pagar en facturas",
-   "print_hide": 1
+   "print_hide": 1,
+   "read_only": 1
   },
   {
    "depends_on": "eval:doc.tipo=='CUOTAS'",
@@ -142,11 +145,25 @@
    "label": "Emisor",
    "options": "Emisor",
    "print_hide": 1
+  },
+  {
+   "fetch_from": "clientes.nombres",
+   "fieldname": "nombre_cliente",
+   "fieldtype": "Read Only",
+   "label": "Raz\u00f3n Social"
+  },
+  {
+   "depends_on": "eval:doc.tipo=='CXC INICIALES'",
+   "fieldname": "registro_cobros_cxc_iniciales",
+   "fieldtype": "Table",
+   "label": "CXC Inicial",
+   "mandatory_depends_on": "eval:doc.tipo=='CXC INICIALES'",
+   "options": "registro_cobros_cxc_iniciales"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-29 11:00:38.276035",
+ "modified": "2022-09-06 03:56:43.952166",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "Registro de Cobros",

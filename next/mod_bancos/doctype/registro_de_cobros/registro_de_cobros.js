@@ -19,6 +19,28 @@ frappe.ui.form.on('Registro de Cobros', {
             }
         });
 
+		frm.set_query("cuentasxcobrar","registro_cobros_cxc_iniciales", function() {
+            return {
+                filters: [
+                    ['cliente', '=', frm.doc.clientes],
+					['saldo', '>', 0]
+					['docstatus', '=', 1]
+                ]
+            }
+        });
+
+		frm.set_query("cheque_postfechado","detalle_pagos", function() {
+            return {
+                filters: [
+                    ['cliente', '=', frm.doc.clientes],
+					['saldo', '>', 0],
+					['docstatus', '=', 1]
+                ]
+            }
+        });
+	 
+
+
 	} 
 	,validate:function(frm){
 		validaciones();

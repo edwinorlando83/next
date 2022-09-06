@@ -11,7 +11,7 @@ def get_saldo_otros_egresos(cliente):
 @frappe.whitelist()
 def getSaldoCLiente(cliente):
     sql1 =""" select   IFNULL(  sum(saldo),0)   from tabcliente_deudas  where saldo > 0 and cliente ='{0}' """.format(cliente)
-    sql2 = """ select IFNULL(  sum(saldo),0)  from `tabFactura en Ventas`   where cliente ='{0}' """.format(cliente)
+    sql2 = """ select IFNULL(  sum(saldo),0)  from `tabFactura en Ventas`   where saldo > 0 and cliente ='{0}' """.format(cliente)
     res1 = frappe.db.sql(sql1)
     res2 = frappe.db.sql(sql2)
     objcliente = frappe.get_doc("Clientes",cliente)

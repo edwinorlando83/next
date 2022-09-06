@@ -4,5 +4,5 @@
 # import frappe
 import unittest
 
-class Testcheques_postfechados(unittest.TestCase):
+class Testregistro_cobros_cxc_iniciales(unittest.TestCase):
 	pass

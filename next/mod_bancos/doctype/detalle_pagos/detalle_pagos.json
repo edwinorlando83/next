@@ -6,7 +6,7 @@
  "field_order": [
   "tipo",
   "voucher",
-  "banco",
+  "cheque_postfechado",
   "cheque",
   "dep_cuenta",
   "dep_numero",
@@ -16,7 +16,6 @@
   "banco_deposito",
   "cheque_fecha",
   "tarjeta",
-  "beneficiario",
   "ret_observacion",
   "cheque_fecha_cobro"
  ],
@@ -37,15 +36,9 @@
   },
   {
    "depends_on": "eval:doc.tipo=='CHEQUE'",
-   "fieldname": "banco",
-   "fieldtype": "Link",
-   "label": " Cuenta Bancaria",
-   "options": "Cuentas Bancarias"
-  },
-  {
-   "depends_on": "eval:doc.tipo=='CHEQUE'",
+   "fetch_from": "cheque_postfechado.numero_cheque",
    "fieldname": "cheque",
-   "fieldtype": "Data",
+   "fieldtype": "Read Only",
    "label": "#Cheque"
   },
   {
@@ -101,12 +94,6 @@
    "print_hide": 1
   },
   {
-   "depends_on": "eval:doc.tipo==='CHEQUE'",
-   "fieldname": "beneficiario",
-   "fieldtype": "Data",
-   "label": "Beneficiario"
-  },
-  {
    "fieldname": "ret_observacion",
    "fieldtype": "Data",
    "label": "Observaci\u00f3n",
@@ -117,11 +104,19 @@
    "fieldtype": "Date",
    "hidden": 1,
    "label": "cheque_fecha_cobro"
+  },
+  {
+   "depends_on": "eval:doc.tipo=='CHEQUE'",
+   "fieldname": "cheque_postfechado",
+   "fieldtype": "Link",
+   "label": "cheque_postfechado",
+   "mandatory_depends_on": "eval:doc.tipo=='CHEQUE'",
+   "options": "cheque_postfechado"
   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2022-06-29 11:06:48.062294",
+ "modified": "2022-09-06 04:36:11.483237",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "detalle_pagos",

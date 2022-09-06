@@ -1,0 +1,147 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2022-09-06 04:24:45.223468",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cliente",
+  "fecha_entrega",
+  "chequera",
+  "numero_cheque",
+  "comentario",
+  "column_break_6",
+  "nombre_cliente",
+  "fecha_deposito",
+  "banco_emisor",
+  "total",
+  "saldo",
+  "naming_series",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "cliente",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Id. de Cliente",
+   "options": "Clientes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fecha_entrega",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha Entrega",
+   "reqd": 1
+  },
+  {
+   "fieldname": "chequera",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Chequera"
+  },
+  {
+   "fieldname": "numero_cheque",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Numero Cheque",
+   "reqd": 1
+  },
+  {
+   "fieldname": "comentario",
+   "fieldtype": "Data",
+   "label": "Comentario"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "cliente.nombres",
+   "fieldname": "nombre_cliente",
+   "fieldtype": "Read Only",
+   "label": " Raz\u00f3n Social"
+  },
+  {
+   "fieldname": "fecha_deposito",
+   "fieldtype": "Date",
+   "label": "Fecha Deposito",
+   "reqd": 1
+  },
+  {
+   "fieldname": "banco_emisor",
+   "fieldtype": "Data",
+   "label": "Banco Emisor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total",
+   "reqd": 1
+  },
+  {
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "label": "Saldo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "options": "CH-"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "cheque_postfechado",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2022-09-06 04:40:06.569612",
+ "modified_by": "Administrator",
+ "module": "mod_bancos",
+ "name": "cheque_postfechado",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "cliente,banco_emisor,numero_cheque,total",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "nombre_cliente"
+}

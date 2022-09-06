@@ -26,6 +26,8 @@ class RegistrodeCobros(Document):
 				updateSaldoFactura(doc)
 			if doc.tipo == "CUOTAS":
 				updateSaldoCuotas(doc)
+			if doc.tipo=="CXC INICIALES":
+				updateSaldoCXC(doc)
 
 	@frappe.whitelist()
 	def getdatosFactura(self,name):
@@ -53,13 +55,30 @@ def updateSaldoFactura(doc):
 
 def updateSaldoCuotas(self):
 	#obj = frappe.get_doc('Registro de Cobros',self.name)
+	escxci=False
 	for row in self.detalle_cuotas_cobros:
 		cd = frappe.get_doc("cliente_deudas", row.cliente_deudas)
 		cd.saldo = cd.saldo - row.valor_pagado
+
 		cd.save()
+
+		if cd.cuentasxcobrar:			 
+			sql = """ update tabcuentasxcobrar set saldo = saldo - {0}  where name='{1}'  """.format( row.valor_pagado, cd.cuentasxcobrar)
+			frappe.db.sql(sql)
+			escxci = True
 	
+	if escxci==True:
+		descripcion = "CXC   " + self.descripcion 
+		sql_rc =""" update  `tabRegistro de Cobros` set descripcion='{0}' where name ='{1}' """.format(descripcion,self.name)
+		frappe.db.sql(sql_rc)
+
 	sql =""" select distinct solicitud from tabdetalle_cuotas_cobros tcc  where parent ='{0}' """.format(self.parent)
 	res = frappe.db.sql(sql, as_dict=True)
 	for rw in res:
 		doc = frappe.get_doc("Solicitud", rw.solicitud )
 		doc.reload()
+
+def updateSaldoCXC(self):
+	for row in self.registro_cobros_cxc_iniciales:
+		sql = """ update tabcuentasxcobrar set saldo = saldo - {0}  where name='{1}'  """.format( row.valor, row.cuentasxcobrar)
+		frappe.db.sql(sql)

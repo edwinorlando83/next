@@ -4,5 +4,6 @@
 # import frappe
 from frappe.model.document import Document
 
-class cheques_postfechados(Document):
-	pass
+class cheque_postfechado(Document):
+	def validate(self):
+		self.saldo = self.total
