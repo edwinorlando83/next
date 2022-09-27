@@ -18,7 +18,9 @@
   "iva_valor",
   "totallinea",
   "stok_producto",
-  "esservicio"
+  "esservicio",
+  "stock_section",
+  "html_stock"
  ],
  "fields": [
   {
@@ -124,11 +126,20 @@
    "fieldtype": "Read Only",
    "in_list_view": 1,
    "label": "Producto Nombre"
+  },
+  {
+   "fieldname": "stock_section",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "fieldname": "html_stock",
+   "fieldtype": "HTML"
   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2022-08-12 04:34:24.690555",
+ "modified": "2022-09-26 21:37:26.093586",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "detalles_facventas",

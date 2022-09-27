@@ -20,6 +20,25 @@ frappe.ui.form.on('Productos', {
 	},
 });
 
+frappe.ui.form.on("productos_precios", {
+	
+	precio_siniva:function(frm, cdt, cdn){		  
+		const docpp = frappe.get_doc(cdt, cdn);
+		 frappe.db.get_doc('Impuestos Venta', frm.doc.impuesto)
+         .then(doc => {
+			
+      
+		let total = docpp.precio_siniva +( docpp.precio_siniva * doc.tarifa  /100)
+        total = roundNumber(total, 2)
+		docpp.precio = total;
+		cur_frm.refresh_field("productos_precios");
+
+    })
+
+	}
+
+});
+
 function getAlmacenes(frm) {
 	if (frm.is_new()) {
 		frappe.db.get_list('Almacenes',

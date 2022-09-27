@@ -114,9 +114,35 @@
    "onboard": 0,
    "only_for": "",
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Precios",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de precios",
+   "link_to": "Lista de Precios",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "frmproductos_precios",
+   "link_to": "frmproductos_precios",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-08-11 12:03:04.246907",
+ "modified": "2022-09-21 17:01:58.476550",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Inventario",

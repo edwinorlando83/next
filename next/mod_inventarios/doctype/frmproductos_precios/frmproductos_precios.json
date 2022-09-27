@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2022-09-21 15:45:46.197882",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lista_de_precios",
+  "productos",
+  "precio_siniva",
+  "precio_coniva",
+  "col1",
+  "impuestos_venta",
+  "nproducto",
+  "iva",
+  "ivaporcentaje",
+  "naming_series"
+ ],
+ "fields": [
+  {
+   "fieldname": "productos",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Producto",
+   "options": "Productos",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "productos.nombre",
+   "fieldname": "nproducto",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Nombre Producto"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "iva",
+   "fieldtype": "Currency",
+   "label": "IVA",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "impuestos_venta.tarifa",
+   "fieldname": "ivaporcentaje",
+   "fieldtype": "Float",
+   "label": "% IVA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lista_de_precios",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Lista de Precios",
+   "options": "Lista de Precios",
+   "reqd": 1
+  },
+  {
+   "fieldname": "precio_siniva",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Precio (Sin IVA)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "options": "PRC-"
+  },
+  {
+   "fetch_from": "productos.impuesto",
+   "fieldname": "impuestos_venta",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Impuestos Venta",
+   "options": "Impuestos Venta",
+   "read_only": 1
+  },
+  {
+   "fieldname": "precio_coniva",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Precio (Con IVA)",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2022-09-21 17:19:35.580967",
+ "modified_by": "Administrator",
+ "module": "mod_inventarios",
+ "name": "frmproductos_precios",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "CONTABILIDAD",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "title_field": "nproducto",
+ "track_changes": 1
+}

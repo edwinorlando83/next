@@ -10,25 +10,16 @@ import random
 import datetime
 from next.utilidades.utils import *
  
-class FacturaenVentas(Document):
- 
-    @frappe.whitelist()
-    def getPrecio(self, inproducto):
-        precio = 0.0
-        obj_precio_lista = frappe.db.sql(""" SELECT precio  FROM tablistaprecios_productos where productos=%s and parent ='Precios 1' """,inproducto)
-        if obj_precio_lista:
-            precio = obj_precio_lista[0][0]
-        else:
-            obj_precio_producto= frappe.db.sql(""" SELECT precio FROM  tabProductos where name=%s """,inproducto)
-            if obj_precio_producto:
-                precio = obj_precio_producto[0][0]
-
-        return precio
+class FacturaenVentas(Document): 
     
     @frappe.whitelist()
     def getIvaTarifa(self, inproducto):
         if inproducto:
          getIvaTarifa(inproducto)
+    @frappe.whitelist()
+    def stock_por_producto(self, producto):
+        sql = """ select almacen , cantidad  from tabproducto_almacen  where  parent ='{0}'   """.format(producto)
+        return frappe.db.sql(sql,as_dict=True)
 
     @frappe.whitelist()
     def generarxml(self ):         
@@ -164,12 +155,12 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
     sql = """ 	select p.name,  nombre, codigo , p.impuesto ,pa.cantidad 
             from tabProductos p 
             inner join tabproducto_almacen pa on  ( p.name = pa.parent  )
-            LEFT join tablistaprecios_productos lp on ( lp.productos = p.name  )
+            LEFT join tabfrmproductos_precios lp on ( lp.productos = p.name  )
            where lp.parent = '{0}'   and  pa.almacen = '{1}'   {2}        
 			union all         
           select p.name, p.nombre, p.codigo  , p.impuesto , 0
             from tabProductos p        
-            inner join tablistaprecios_productos lp on ( lp.productos = p.name  )
+            inner join tabfrmproductos_precios lp on ( lp.productos = p.name  )
             inner join `tabLista de Precios` pre on ( pre.name = lp.parent  )
             where  p.esservicio = 1
                 {2} 
@@ -190,12 +181,13 @@ def getPuntoEmision( almacen):
             puntoemi =  frappe.db.sql(""" SELECT establecimiento FROM  tabAlmacenes where name=%s""",almacen)[0][0]
         return puntoemi
 
+
+
 @frappe.whitelist()
-def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
-   
+def getPrecioEiva( inproducto,listaPrecio , inalmacen ):   
         cantidad =0.0
-        sql=""" select subtotal as precio , ivaporcentaje  from tablistaprecios_productos  p 
-            where p.productos ='{0}' and p.parent ='{1}' """.format(inproducto,listaPrecio)
+        sql=""" select precio_siniva  , ivaporcentaje  from tabfrmproductos_precios  p 
+            where p.productos ='{0}' and p.lista_de_precios ='{1}'  """.format(inproducto,listaPrecio)
         obj_precio_lista = frappe.db.sql(sql,as_dict=1)
 
         prod = frappe.get_doc("Productos",inproducto)
@@ -203,15 +195,21 @@ def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
             cantidad = 99999
         else:
             sqlCant = """  select cantidad  from tabproducto_almacen pa 
-            where pa.almacen ='{0}' and parent='{0}'  """.format(inalmacen,inproducto)
+            where pa.almacen ='{0}' and parent='{1}'  """.format(inalmacen,inproducto)
             obj_cantidad = frappe.db.sql(sqlCant,as_dict=1)
             if obj_cantidad:
                 cantidad = obj_cantidad[0].cantidad
-        #frappe.msgprint("precio {0}".format(obj_precio_lista[0].precio))
-        #precio_sin_iva = float(obj_precio_lista[0].precio) / (1+ ( float(obj_precio_lista[0].ivaporcentaje) / 100))
-        #precio_sin_iva = round(precio_sin_iva,2)
-        precio_sin_iva = float(obj_precio_lista[0].precio)
-        arr = [ precio_sin_iva ,obj_precio_lista[0].ivaporcentaje, cantidad   ]
+                
+
+        if obj_precio_lista:
+            precio_sin_iva = float(obj_precio_lista[0].precio_siniva)
+            ivaporcentaje = obj_precio_lista[0].ivaporcentaje
+        else:
+            precio_sin_iva = 0
+            ivaporcentaje = 0
+        
+         
+        arr = [ precio_sin_iva , ivaporcentaje, cantidad   ]
         return arr
 
 def generarnumfac(doc):

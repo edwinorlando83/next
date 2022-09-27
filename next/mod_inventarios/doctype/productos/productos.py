@@ -15,32 +15,20 @@ class Productos(Document):
         #self.sec_interno = int(intcodigo_pk)
         #self.codigo_pk = 'PROD-'+ intcodigo_pk.zfill(6)
     def on_update(self):
-        prod = frappe.get_doc("Productos", self.name)
+        prod = frappe.get_doc("Productos", self.name)         
+        for item in prod.productos_precios:            
+            if frappe.db.exists("frmproductos_precios", { "lista_de_precios":item.lista_precios,  "productos":self.name}):                
+                itemprod = frappe.get_doc("frmproductos_precios", { "lista_de_precios":item.lista_precios,  "productos":self.name})     
+                itemprod.precio_siniva = item.precio_siniva                
+                itemprod.save()                
 
-        for item in prod.productos_precios:
-            lisp = frappe.get_doc("Lista de Precios", item.lista_precios)
-            existe= False
-            for rw in lisp.listaprecios_productos:
-                if rw.productos == prod.name  :
-                    existe = True
-                    break
-            if existe :
-                itemprod= frappe.get_doc("listaprecios_productos", {"parent":item.lista_precios, "productos":prod.name})
-                itemprod.precio = item.precio 
-                objiva = frappe.get_doc("Impuestos Venta", prod.impuesto)                 
-                itemprod.subtotal =  item.precio / ( 1 + (objiva.tarifa/100))
-                itemprod.subtotal = round(itemprod.subtotal,2) 
-                itemprod.ivaporcentaje = objiva.tarifa
-                itemprod.iva = itemprod.precio  - itemprod.subtotal 
-                itemprod.save()
             else:
-                objiva = frappe.get_doc("Impuestos Venta", prod.impuesto)                 
-                subtotal =  item.precio / ( 1 + (objiva.tarifa/100))  
-                subtotal = round(subtotal,2)
-                ivaporcentaje = objiva.tarifa
-                iva = item.precio  -  subtotal 
-                lisp.append("listaprecios_productos", {"productos":prod.name, "precio":item.precio , "subtotal": subtotal, "ivaporcentaje":ivaporcentaje, "iva":iva})            
-                lisp.save()
+                itemprod = frappe.new_doc("frmproductos_precios")
+                itemprod.productos = self.name
+                itemprod.lista_de_precios = item.lista_precios
+                itemprod.precio_siniva  = item.precio_siniva        
+                itemprod.insert()  
+            
 
 
 

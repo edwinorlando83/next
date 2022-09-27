@@ -34,10 +34,10 @@
   "naming_series",
   "almacenes__bodegas_section",
   "producto_en_almacen",
-  "sec002",
-  "producto_almacen",
   "precios_section",
   "productos_precios",
+  "sec002",
+  "producto_almacen",
   "section_break_29",
   "producto_proveedores",
   "ldm_section",
@@ -129,13 +129,12 @@
    "label": "C\u00f3digo de Barras"
   },
   {
-   "depends_on": "eval:doc.esservicio===0",
    "fieldname": "sec002",
    "fieldtype": "Section Break",
-   "label": "Existencias"
+   "label": "Existencias / Cantidades",
+   "read_only": 1
   },
   {
-   "depends_on": "eval:doc.esservicio===0",
    "fieldname": "producto_almacen",
    "fieldtype": "Table",
    "label": "Cantidad Existente",
@@ -208,6 +207,7 @@
   {
    "fieldname": "almacenes__bodegas_section",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "ALMACENES / BODEGAS"
   },
   {
@@ -270,7 +270,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-08-12 10:33:29.205474",
+ "modified": "2022-09-26 05:24:44.881260",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

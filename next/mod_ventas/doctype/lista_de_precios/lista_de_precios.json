@@ -11,9 +11,6 @@
   "preciomovil",
   "col1",
   "fecha",
-  "sec001",
-  "btnimportar",
-  "listaprecios_productos",
   "emisor"
  ],
  "fields": [
@@ -55,22 +52,6 @@
    "reqd": 1
   },
   {
-   "fieldname": "sec001",
-   "fieldtype": "Section Break",
-   "label": "Productos"
-  },
-  {
-   "fieldname": "btnimportar",
-   "fieldtype": "Button",
-   "hidden": 1,
-   "label": "Importar"
-  },
-  {
-   "fieldname": "listaprecios_productos",
-   "fieldtype": "Table",
-   "options": "listaprecios_productos"
-  },
-  {
    "fieldname": "emisor",
    "fieldtype": "Link",
    "hidden": 1,
@@ -80,7 +61,7 @@
  ],
  "in_create": 1,
  "links": [],
- "modified": "2022-07-04 22:01:56.351083",
+ "modified": "2022-09-26 05:44:37.328896",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Lista de Precios",

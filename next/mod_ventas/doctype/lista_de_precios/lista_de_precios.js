@@ -4,7 +4,7 @@ frappe.ui.form.on('Lista de Precios', {
 	}
 });
 
-
+/*
 frappe.ui.form.on('listaprecios_productos', {
 	productos: function (frm, cdt, cdn) {
 		const doc = frappe.get_doc(cdt, cdn);
@@ -36,5 +36,5 @@ frappe.ui.form.on('listaprecios_productos', {
 	}
 
 });
-
+*/
 

@@ -9,17 +9,24 @@ frappe.ui.form.on("Factura en Ventas", {
 
     frm.set_query("producto", "detalles_facventas", function (doc, cdt, cdn) {
       return {
-
         filters: {
           deshabilitado: 0
-
         }
       };
     }); 
 
 
   },
-  
+  detalles_facventas_on_form_rendered: function(frm, grid_row) {
+	//	var grid_row1 = cur_frm.fields_dict['detalles_facventas'].grid.get_row(0);
+    
+   
+    // $('div[data-fieldname="sublimite_dentro"]').css("color", "red");
+    //$('div[data-fieldname="sublimite_dentro"]').css("cursor", "pointer");
+    
+   //  $(frm.fields_dict['age_html'].wrapper).html(`${__('AGE')} : ${get_age(frm.doc.dob)}`);
+
+	},
 	
   refresh: function (frm) {
     frmVentas = frm;
@@ -151,6 +158,7 @@ frappe.ui.form.on("detalles_facventas", {
     const doc = frappe.get_doc(cdt, cdn);
     if (doc !== undefined && doc !== null) {
       getPrecioEiva(frm, doc, cdt, cdn);
+      stock_por_producto(frm, doc, cdt, cdn);
     }
   },
   detalles_facventas_remove: (frm) => {
@@ -188,6 +196,38 @@ function getPrecioEiva(frm, doc, cdt, cdn) {
     });
   }
 }
+
+function stock_por_producto(frm, doc, cdt, cdn) {
+
+  if (cur_frm.doc.listaprecios === undefined){
+    frappe.msgprint("Seleccione una lista de precios");
+    return;
+  }
+  if (doc.producto !== undefined && doc.producto !== null) {
+
+ 
+    frappe.call({    
+      method: "stock_por_producto",
+      doc: frm.doc,
+      freeze: true,
+      args: {
+        producto: doc.producto        
+      },
+      callback: r => {    
+        let html = `<table border=1 style = 'width:100%'>  <tr>   <td> ALMACEN </td>   <td>  CANTIDAD  </td>  </tr>     `;    
+        $.each(r.message, function (i, row) {
+          html += `  <tr>   <td>  ${row.almacen}  </td>   <td>  ${row.cantidad}  </td>  </tr>  `;
+        });
+         html += `  </table>`;    
+     console.log(html);
+        $(frm.fields_dict.detalles_facventas.wrapper).find("[data-fieldname=html_stock]").html(html)     
+        cur_frm.refresh_fields();
+      
+      }
+    });
+  }
+}
+
 function calcular_valores(){
   var totalDescuentos = 0;
   var totalSinImpuestos = 0;
