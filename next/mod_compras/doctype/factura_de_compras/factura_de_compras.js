@@ -58,11 +58,17 @@ function calculaPrecioTotalxLinea(doc, cdt, cdn) {
   
   var preciounitario = doc.preciounitario;
   var descuento = doc.descuento;
-  var tarifa_iva = doc.tarifa_iva;
+  var tarifa_iva = 0;
+  var iva_valor = 0;
+  if( cur_frm.doc.tipo_comprobante !='02 - Nota o boleta de venta')
+  {
+    tarifa_iva = doc.tarifa_iva;
+    iva_valor = ((preciounitario - descuento) * cantidad * tarifa_iva) / 100;
+    iva_valor =  roundNumber(iva_valor,2);
+  
+  }
 
-  var iva_valor = ((preciounitario - descuento) * cantidad * tarifa_iva) / 100;
 
-  iva_valor =  roundNumber(iva_valor,2);
   var preciototalsinimpuesto = (preciounitario - descuento) * cantidad;
   var totallinea = preciototalsinimpuesto + iva_valor;
  
