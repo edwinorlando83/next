@@ -156,7 +156,7 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
             from tabProductos p 
             inner join tabproducto_almacen pa on  ( p.name = pa.parent  )
             LEFT join tabfrmproductos_precios lp on ( lp.productos = p.name  )
-           where lp.parent = '{0}'   and  pa.almacen = '{1}'   {2}        
+           where lp.lista_de_precios = '{0}'   and  pa.almacen = '{1}'   {2}        
 			union all         
           select p.name, p.nombre, p.codigo  , p.impuesto , 0
             from tabProductos p        

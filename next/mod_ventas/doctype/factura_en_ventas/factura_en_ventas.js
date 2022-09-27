@@ -7,17 +7,29 @@ frappe.ui.form.on("Factura en Ventas", {
   onload: function (frm) {
     usa_facelec();
 
-    frm.set_query("producto", "detalles_facventas", function (doc, cdt, cdn) {
+   /* frm.set_query("producto", "detalles_facventas", function (doc, cdt, cdn) {
       return {
         filters: {
           deshabilitado: 0
         }
       };
-    }); 
+    }); */
+
+    frm.set_query("producto", "detalles_facventas", function(doc, cdt, cdn) {
+    
+      return {
+        query:
+          "next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.get_productos",
+        filters: {
+          listaprecio: frm.doc.listaprecios,
+          almacen: frm.doc.estab
+        }
+      };
+    });
 
 
   },
-  detalles_facventas_on_form_rendered: function(frm, grid_row) {
+  detalles_facventas_on_form_rendered: function(frm, doc, cdt, cdn) {
 	//	var grid_row1 = cur_frm.fields_dict['detalles_facventas'].grid.get_row(0);
     
    
@@ -25,7 +37,7 @@ frappe.ui.form.on("Factura en Ventas", {
     //$('div[data-fieldname="sublimite_dentro"]').css("cursor", "pointer");
     
    //  $(frm.fields_dict['age_html'].wrapper).html(`${__('AGE')} : ${get_age(frm.doc.dob)}`);
-
+   stock_por_producto(frm, doc, cdt, cdn);
 	},
 	
   refresh: function (frm) {
