@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">mod_inventarios</span>\",\"col\":12}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Productos\",\"col\":3}},{\"type\":\"card\",\"data\":{\"card_name\":\"Almacen\",\"col\":4}}]",
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">mod_inventarios</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Mestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Precios\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Movimientos\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}}]",
  "creation": "2022-10-03 10:20:08.051212",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -12,23 +12,137 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Almacen",
-   "link_count": 1,
+   "label": "Mestros",
+   "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Ventas",
+   "label": "Familia",
    "link_count": 0,
    "link_to": "Factura en Ventas",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Almacenes",
+   "link_count": 0,
+   "link_to": "Almacenes",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Productos",
+   "link_count": 0,
+   "link_to": "Productos",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Grupos de productos",
+   "link_count": 0,
+   "link_to": "Grupo Productos",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Precios",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de precios",
+   "link_count": 0,
+   "link_to": "Lista de Precios",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "frmproductos_precios",
+   "link_count": 0,
+   "link_to": "frmproductos_precios",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Movimientos",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transferencias",
+   "link_count": 0,
+   "link_to": "Movimiento de Inventarios",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inventario Incial",
+   "link_count": 0,
+   "link_to": "Inventario Inicial",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reportes",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock",
+   "link_count": 0,
+   "link_to": "stock",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "kardex",
+   "link_count": 0,
+   "link_to": "Kardex",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-10-03 10:37:08.068081",
+ "modified": "2022-10-03 14:47:28.388435",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "mod_inventarios",
@@ -41,15 +155,7 @@
    "role": "All"
   }
  ],
- "sequence_id": 10.0,
- "shortcuts": [
-  {
-   "color": "Green",
-   "doc_view": "New",
-   "label": "Productos",
-   "link_to": "Productos",
-   "type": "DocType"
-  }
- ],
+ "sequence_id": 2.0,
+ "shortcuts": [],
  "title": "mod_inventarios"
 }
