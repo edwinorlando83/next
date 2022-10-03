@@ -161,8 +161,8 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
           select p.name, p.nombre, p.codigo  , p.impuesto , 0
             from tabProductos p        
             inner join tabfrmproductos_precios lp on ( lp.productos = p.name  )
-             lp.lista_de_precios = '{0}'
-            where  p.esservicio = 1
+           WHERE  lp.lista_de_precios = '{0}'
+            AND  p.esservicio = 1
                 {2} 
             order by 1 """.format(filters.get('listaprecio'),filters.get('almacen'),cond)
     
