@@ -1,0 +1,42 @@
+{
+ "actions": [],
+ "autoname": "format:{parent}-{atri_valor}",
+ "creation": "2022-10-03 18:46:47.088343",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "atri_valor",
+  "atri_abr"
+ ],
+ "fields": [
+  {
+   "fieldname": "atri_valor",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Valor del Atributo",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "atri_abr",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Abreviaci\u00f3n",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2022-10-06 05:52:04.290094",
+ "modified_by": "Administrator",
+ "module": "mod_inventarios",
+ "name": "atributo_valor",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
