@@ -17,17 +17,18 @@ class Productos(Document):
     def on_update(self):
         prod = frappe.get_doc("Productos", self.name)         
         for item in prod.productos_precios:            
-            if frappe.db.exists("frmproductos_precios", { "lista_de_precios":item.lista_precios,  "productos":self.name}):                
-                itemprod = frappe.get_doc("frmproductos_precios", { "lista_de_precios":item.lista_precios,  "productos":self.name})     
-                itemprod.precio_siniva = item.precio_siniva                
-                itemprod.save()                
+            if self.posee_variantes == False:
+                if frappe.db.exists("frmproductos_precios", { "lista_de_precios":item.lista_precios,  "productos":self.name}):                
+                    itemprod = frappe.get_doc("frmproductos_precios", { "lista_de_precios":item.lista_precios,  "productos":self.name})     
+                    itemprod.precio_siniva = item.precio_siniva                
+                    itemprod.save()                
 
-            else:
-                itemprod = frappe.new_doc("frmproductos_precios")
-                itemprod.productos = self.name
-                itemprod.lista_de_precios = item.lista_precios
-                itemprod.precio_siniva  = item.precio_siniva        
-                itemprod.insert()  
+                else:
+                    itemprod = frappe.new_doc("frmproductos_precios")
+                    itemprod.productos = self.name
+                    itemprod.lista_de_precios = item.lista_precios
+                    itemprod.precio_siniva  = item.precio_siniva        
+                    itemprod.insert()  
             
 
 
