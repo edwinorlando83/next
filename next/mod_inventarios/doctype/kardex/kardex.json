@@ -131,16 +131,18 @@
    "fetch_from": "producto.nombre",
    "fieldname": "nproducto",
    "fieldtype": "Read Only",
+   "in_list_view": 1,
    "label": "Nombre Producto "
   }
  ],
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-25 10:25:28.943027",
+ "modified": "2022-10-08 11:00:54.228117",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Kardex",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -171,5 +173,6 @@
  ],
  "sort_field": "fecha",
  "sort_order": "ASC",
- "title_field": "producto"
+ "states": [],
+ "title_field": "nproducto"
 }
