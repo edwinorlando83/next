@@ -33,6 +33,22 @@ class RegistrodeCobros(Document):
 	def getdatosFactura(self,name):
 		factura=frappe.get_doc('Factura en Ventas',name)
 		return factura
+	
+	@frappe.whitelist()
+	def borrarcobro(self):
+		sql =""" update `tabRegistro de Cobros`   set docstatus = 2  where name = '{0}' """.format( self.name)
+		frappe.db.sql(sql)	 
+		if self.tipo == "FACTURA": 			
+			updateSaldoFactura_anular(self)
+		if self.tipo == "CUOTAS":
+			updateSaldoCuotas_anular(self)
+		if self.tipo=="CXC INICIALES":
+			updateSaldoCXC_anular(self)
+
+ 
+		
+
+
 
 @frappe.whitelist()
 def getdatosFactura(name):
@@ -52,6 +68,12 @@ def updateSaldoFactura(doc):
 			doc = frappe.get_doc("Factura en Ventas", rw.factura )
 			doc.reload()
 
+def updateSaldoFactura_anular(doc):   
+		sqlup="UPDATE  `tabFactura en Ventas` T1  INNER JOIN   `tabdetallepago_fac_ventas` T2    ON T1.name = T2.factura SET T1.saldo= T1.saldo + T2.cantidad WHERE T2.parent =   '"+doc.name+"' "
+		frappe.db.sql(sqlup)
+		for rw in doc.detallepago_fac_ventas:
+			doc = frappe.get_doc("Factura en Ventas", rw.factura )
+			doc.reload()
 
 def updateSaldoCuotas(self):
 	#obj = frappe.get_doc('Registro de Cobros',self.name)
@@ -78,7 +100,38 @@ def updateSaldoCuotas(self):
 		doc = frappe.get_doc("Solicitud", rw.solicitud )
 		doc.reload()
 
+def updateSaldoCuotas_anular(self):
+	#obj = frappe.get_doc('Registro de Cobros',self.name)
+	escxci=False
+	for row in self.detalle_cuotas_cobros:
+		cd = frappe.get_doc("cliente_deudas", row.cliente_deudas)
+		cd.saldo = cd.saldo - row.valor_pagado
+
+		cd.save()
+
+		if cd.cuentasxcobrar:			 
+			sql = """ update tabcuentasxcobrar set saldo = saldo + {0}  where name='{1}'  """.format( row.valor_pagado, cd.cuentasxcobrar)
+			frappe.db.sql(sql)
+			escxci = True
+	
+	if escxci==True:
+		descripcion = "CXC   " + self.descripcion 
+		sql_rc =""" update  `tabRegistro de Cobros` set descripcion='ANULADO' where name ='{1}' """.format(descripcion,self.name)
+		frappe.db.sql(sql_rc)
+
+	sql =""" select distinct solicitud from tabdetalle_cuotas_cobros tcc  where parent ='{0}' """.format(self.parent)
+	res = frappe.db.sql(sql, as_dict=True)
+	for rw in res:
+		doc = frappe.get_doc("Solicitud", rw.solicitud )
+		doc.reload()
+		
+
 def updateSaldoCXC(self):
 	for row in self.registro_cobros_cxc_iniciales:
 		sql = """ update tabcuentasxcobrar set saldo = saldo - {0}  where name='{1}'  """.format( row.valor, row.cuentasxcobrar)
+		frappe.db.sql(sql)
+
+def updateSaldoCXC_anular(self):
+	for row in self.registro_cobros_cxc_iniciales:
+		sql = """ update tabcuentasxcobrar set saldo = saldo + {0}  where name='{1}'  """.format( row.valor, row.cuentasxcobrar)
 		frappe.db.sql(sql)

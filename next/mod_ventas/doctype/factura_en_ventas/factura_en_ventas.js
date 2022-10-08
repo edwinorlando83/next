@@ -166,6 +166,12 @@ frappe.ui.form.on("detalles_facventas", {
     
     calcular_valores();
   },
+  preciounitario: function (frm, cdt, cdn) {
+    const doc = frappe.get_doc(cdt, cdn);
+    
+    calcular_valores();
+  },
+  
   desporcentaje: function (frm, cdt, cdn) {
     const doc = frappe.get_doc(cdt, cdn);
    
