@@ -3,7 +3,6 @@
 # For license information, please see license.txt
 
 from __future__ import unicode_literals
-from typing_extensions import Self
 import frappe
 from frappe.model.document import Document
 import next.next.ecutils as ec
