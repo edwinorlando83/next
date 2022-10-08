@@ -6,6 +6,7 @@
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 0,
+ "icon": "assets",
  "idx": 0,
  "label": "mod_compras",
  "links": [
@@ -67,7 +68,7 @@
    "type": "Link"
   }
  ],
- "modified": "2022-10-03 15:48:15.003315",
+ "modified": "2022-10-08 05:07:11.175521",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "mod_compras",
