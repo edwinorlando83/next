@@ -260,11 +260,13 @@ function calcular_valores(){
 
   $.each(cur_frm.doc.detalles_facventas, function (i, row) {
     //calcula descuento
-    var valordescuento = (row.preciounitario * row.desporcentaje) / 100;
+    var valordescuento = 0;
+    if  (row.desporcentaje > 0)
+        valordescuento = (row.preciounitario * row.desporcentaje) / 100;
     row.descuento = valordescuento;
     //iva
     var iva_valor = ((row.preciounitario - valordescuento) * row.cantidad * row.tarifa_iva) / 100;
-
+    console.log(iva_valor);
     row.iva_valor = roundNumber(iva_valor,2);
    
     row.preciototalsinimpuesto = (row.preciounitario - valordescuento) * row.cantidad;

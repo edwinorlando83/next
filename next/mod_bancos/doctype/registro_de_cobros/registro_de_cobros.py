@@ -44,6 +44,7 @@ class RegistrodeCobros(Document):
 			updateSaldoCuotas_anular(self)
 		if self.tipo=="CXC INICIALES":
 			updateSaldoCXC_anular(self)
+		return "Anulado correctamente"
 
  
 		

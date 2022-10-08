@@ -13,54 +13,6 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Mestros",
-   "link_count": 4,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Familia",
-   "link_count": 0,
-   "link_to": "Factura en Ventas",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Almacenes",
-   "link_count": 0,
-   "link_to": "Almacenes",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Productos",
-   "link_count": 0,
-   "link_to": "Productos",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Grupos de productos",
-   "link_count": 0,
-   "link_to": "Grupo Productos",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Precios",
    "link_count": 2,
    "onboard": 0,
@@ -141,9 +93,47 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mestros",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Almacenes",
+   "link_count": 0,
+   "link_to": "Almacenes",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Productos",
+   "link_count": 0,
+   "link_to": "Productos",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Grupos de productos",
+   "link_count": 0,
+   "link_to": "Grupo Productos",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-10-08 11:02:37.668262",
+ "modified": "2022-10-08 17:40:15.252582",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "mod_inventarios",

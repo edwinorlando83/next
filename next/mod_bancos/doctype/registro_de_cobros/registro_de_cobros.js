@@ -122,12 +122,23 @@ function calcula_total () {
 }
 function borrarCobro () {
   if (cur_frm.doc.docstatus == 1) {
-
-	frm.page.add_menu_item('ELIMINAR COBRO', function() {
-		frappe.confirm('¿Esta seguro de ELIMINAR el cobro seleccionado?',
+ 
+	cur_frm.page.add_menu_item('ANULAR/CANCELAR COBRO', function() {
+		frappe.confirm('¿Esta seguro de ANULAR/CANCELAR  el cobro seleccionado?',
 			() => {
+
+
+				frappe.call({
+					doc: cur_frm.doc,
+					method: 'borrarcobro',
+				 	callback: r => {
+						frappe.msgprint( r.message);
+						cur_frm.refresh_fields();
+			  
+					}
+				  });
 				 
-			 
+			
 			}, () => {
 				 
 			});

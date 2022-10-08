@@ -70,7 +70,6 @@
   {
    "fieldname": "codigo",
    "fieldtype": "Data",
-   "in_list_view": 1,
    "label": "C\u00f3digo"
   },
   {
@@ -334,7 +333,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-10-06 08:31:27.071284",
+ "modified": "2022-10-08 11:51:29.748068",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
