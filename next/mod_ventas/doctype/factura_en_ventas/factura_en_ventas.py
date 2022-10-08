@@ -3,6 +3,7 @@
 # For license information, please see license.txt
 
 from __future__ import unicode_literals
+from typing_extensions import Self
 import frappe
 from frappe.model.document import Document
 import next.next.ecutils as ec
@@ -108,22 +109,16 @@ class FacturaenVentas(Document):
         if name:           
             return frappe.get_doc("Clientes",name)
 
-    def validate(self):
-            
+    def validate(self):            
         ComprobarStock(self)
-        if self.eslectronica == 1:
-            generarnumfac (self)
-        else:
-            generarnumfacNoElectronica(self)
-
                  
 
-    def on_update(self):
-        
+    def on_update(self):        
         if self.docstatus==1:                      
             RegistarSalidaProductos(self)
-            if self.eslectronica == 1:
-                ec.genenarXmlFacturas(self.clavedeacceso)   
+            if self.eslectronica == 1:                 
+                clavedeacceso =  generarnumfac (self)
+                ec.genenarXmlFacturas(clavedeacceso)   
                 
             if self.pagoefectivo == 1:
                 registarCobro(self)
@@ -132,12 +127,7 @@ class FacturaenVentas(Document):
     def before_insert (doc):
         if doc.eslectronica == 1:
             if not doc.ptoemi  :
-                doc.ptoemi = getPuntoEmision(doc.estab)
-             
-
-            generarnumfac (doc)
-        else:
-            generarnumfacNoElectronica(doc)
+                doc.ptoemi = getPuntoEmision(doc.estab)  
 
         doc.saldo=doc.importetotal
         setEmisor(doc)
@@ -212,7 +202,8 @@ def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
         arr = [ precio_sin_iva , ivaporcentaje, cantidad   ]
         return arr
 
-def generarnumfac(doc):
+
+def generarnumfac(self):
         random.seed()
         obj_ambiente = frappe.db.sql("""select tipo_ambiente from tabEmisor """)
         if not obj_ambiente:
@@ -230,11 +221,11 @@ def generarnumfac(doc):
             frappe.throw("El ruc para la firma electrónica no tiene 13 dígitos, Por favor diríjase al módulo de facturación,en la sección SRI y emisor para configurarlo correctamente")
 
 
-        obj_estab = frappe.db.sql("""SELECT establecimiento FROM  tabAlmacenes where name = %s """,doc.estab)
+        obj_estab = frappe.db.sql("""SELECT establecimiento FROM  tabAlmacenes where name = %s """,self.estab)
 
         if not obj_estab:
             frappe.throw("EL establecimiento no se ha establecido en el Almacen")
-        doc.sri_establecimiento = obj_estab[0][0]
+        sri_establecimiento = obj_estab[0][0]
 
 
         if str( sri_ambiente ).strip() == 'Pruebas':
@@ -244,26 +235,38 @@ def generarnumfac(doc):
 
         tipoComprobante='01' 
 
-        sqlnumfac="SELECT case when max(secuencial) is null then 1 else max(secuencial) + 1 end    FROM `tabFactura en Ventas` where sri_ambiente='{0}' and sri_establecimiento='{1}' and ptoemi='{2}' ".format(sri_ambiente, doc.sri_establecimiento,doc.ptoemi)
+        sqlnumfac="SELECT case when max(secuencial) is null then 1 else max(secuencial) + 1 end    FROM `tabFactura en Ventas` where sri_ambiente='{0}' and sri_establecimiento='{1}' and ptoemi='{2}' ".format(sri_ambiente,  sri_establecimiento,self.ptoemi)
          
         objnumerofac =  frappe.db.sql(sqlnumfac)
         numerofac = str (int(objnumerofac[0][0]))     
 
-        doc.secuencial= numerofac
+        #doc.secuencial= numerofac
         numerofac = numerofac.zfill(9)
       
-        numfac_completo = doc.sri_establecimiento + doc.ptoemi +'-'+numerofac
-        serie = doc.sri_establecimiento + doc.ptoemi
+        numfac_completo =  sri_establecimiento + self.ptoemi +'-'+numerofac
+        serie =  sri_establecimiento + self.ptoemi
       
-        doc.num_fac = numfac_completo
+        #doc.num_fac = numfac_completo
         
-        doc.sri_establecimiento = doc.sri_establecimiento
-        doc.sri_ambiente = sri_ambiente
+         
+        #doc.sri_ambiente = sri_ambiente
 
 
-        claveacceso = ec.generarClaveAcesso( doc.fechaemision,tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
-        doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
-        doc.clavedeacceso=claveacceso
+        claveacceso = ec.generarClaveAcesso( self.fechaemision,tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
+        #doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
+        #doc.clavedeacceso=claveacceso
+
+        sql = """ update  `tabFactura en Ventas`  set  clavedeacceso = '{0}' , barcode_ca='{1}' ,
+        sri_ambiente='{2}',sri_establecimiento='{3}' , secuencial ={4} , num_fac='{5}' ,estado='GENERADO'
+         where name = '{6}'
+
+        """.format(claveacceso, ec.get_svg_from_text_code128(claveacceso), 
+        sri_ambiente,sri_establecimiento,numerofac,numfac_completo,self.name
+        )
+
+        frappe.db.sql(sql)
+        return  claveacceso
+
         #ruta = os.path.dirname(__file__)
         #ruta = frappe.local.site
         # ruta = os.path.abspath(frappe.get_site_path("public", "files"))

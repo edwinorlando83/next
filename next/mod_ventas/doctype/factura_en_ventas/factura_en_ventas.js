@@ -41,7 +41,12 @@ frappe.ui.form.on("Factura en Ventas", {
 	},
 	
   refresh: function (frm) {
-    frmVentas = frm;
+ 
+   // frm.doc.fechaemision= frappe.datetime.get_today();
+
+   
+
+   
   },
   validate(frm) {
 
@@ -73,6 +78,7 @@ frappe.ui.form.on("Factura en Ventas", {
         frappe.call({
           doc: frm.doc,
           method: "generarxml",
+          freeze:true,
           args: { clavedeacceso: frm.doc.clavedeacceso },
           callback: r => {
             frappe.show_alert({

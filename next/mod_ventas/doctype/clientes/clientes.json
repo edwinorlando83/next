@@ -73,6 +73,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "allow_in_quick_entry": 1,
    "fieldname": "correo",
    "fieldtype": "Data",
    "label": "Direcci\u00f3n de Correo Electr\u00f3nico"
@@ -184,10 +185,11 @@
  ],
  "image_field": "foto",
  "links": [],
- "modified": "2022-08-31 22:18:45.125884",
+ "modified": "2022-10-08 04:08:36.974109",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -242,6 +244,7 @@
  "search_fields": "ruc,nombres,nombre_comercial",
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "title_field": "nombres",
  "track_changes": 1
 }

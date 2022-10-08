@@ -3,16 +3,15 @@
 
 frappe.ui.form.on('Productos', {
   refresh: function (frm) {
-    crearvariante();
-	 
- 
-		frm.set_df_property("posee_variantes", "read_only", frm.doc.variante_de != undefined);
-  },
-  validate(frm){
+    crearvariante()
 
-	 if ( frm.doc.productos_lista_variantes.length > 2){
-		frappe.throw("Esta version solo puede aceptar hasta 2 variantes");
-	 }
+
+    frm.set_df_property('posee_variantes', 'read_only', frm.doc.variante_de != undefined)
+  },
+  validate(frm) {
+    if (frm.doc.productos_lista_variantes && frm.doc.productos_lista_variantes.length > 2) {
+      frappe.throw('Esta version solo puede aceptar hasta 2 variantes')
+    }
   },
   onload: function (frm) {
     getAlmacenes(frm)
@@ -85,19 +84,18 @@ function crearvariante () {
 
       frappe.confirm('Esta seguro de crear las variantes con los atributos de: ' + lstvariantes,
         () => {
-          
-			frappe.call({
-				doc: cur_frm.doc,
-				method: "crearvariantes",
-			 
-				callback: r => {
-				  frappe.show_alert({
-					indicator: 'green',
-					message: __(r.message)
-				  });
-				}
-			  });
 
+          frappe.call({
+            doc: cur_frm.doc,
+            method: 'crearvariantes',
+
+            callback: r => {
+              frappe.show_alert({
+                indicator: 'green',
+                message: __(r.message)
+              })
+            }
+          })
         }, () => {
           // action to perform if No is selected
         })

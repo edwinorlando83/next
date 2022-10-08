@@ -1,7 +1,10 @@
 let producto;
 let cantidad;
 let lstItems = [];
-
+this.almacen;
+let cliente;
+let lista_precio; 
+let  num_fac= sessionStorage.getItem("num_fac")== undefined?"None":sessionStorage.getItem("num_fac");
  
 
 frappe.pages['factura_rapida'].on_page_load = function(wrapper) {
@@ -25,13 +28,33 @@ frappe.pages['factura_rapida'].on_page_load = function(wrapper) {
 
  
 function agregar_linea( ) {
-	let row_prod ={"producto":this.producto.get_value(),"cantidad":this.cantidad.get_value()};
-	this.lstItems =JSON.parse(sessionStorage.getItem("row_prod"));
-	console.log(this.lstItems);
-	//sessionStorage.setItem("row_prod", JSON.stringify(this.lstItems));
+   
+    frappe.call({       
+        method: "next.mod_inventarios.page.factura_rapida.factura_rapida.agregarProductos",
+        freeze:true,
+        args: { num_fac : num_fac
+            ,producto : this.producto.get_value()
+            , cantidad : 1
+            , preciounitario : 10
+            ,cliente:  this.cliente.get_value()
+            ,almacen  : this.almacen.get_value()
+            ,listaprecios : this.lista_precio.get_value()
+        },
+        callback: r => {
+          frappe.show_alert({
+            indicator: 'green',
+            message:  r.message
+          });
+
+          sessionStorage.setItem("num_fac", r.message )
+
+        }
+      });
+
+    
 }
 function create_field_almacen(page){
-	var almacen = frappe.ui.form.make_control({
+	  this.almacen = frappe.ui.form.make_control({
         parent: page.main.find(".div_almacen"),
         df: {
             fieldtype: "Link",
@@ -42,7 +65,7 @@ function create_field_almacen(page){
         },   only_input: true,
     
     });
-    almacen.refresh();
+    this.almacen.refresh();
 }
 function create_field_lector(page){
 
@@ -76,9 +99,8 @@ function create_field_cantidad(page){
 	this.cantidad.refresh();
 }
 
-
 function create_field_cliente(page){
-	var cliente = frappe.ui.form.make_control({
+	  this.cliente = frappe.ui.form.make_control({
         parent: page.main.find(".div_cliente"),
         df: {
             fieldtype: "Link",
@@ -90,11 +112,11 @@ function create_field_cliente(page){
 
         only_input: true,
     });
-    cliente.refresh();
+    this.cliente.refresh();
 }
 
 function create_field_lista_precio(page){
-	var lista_precio = frappe.ui.form.make_control({
+	this.lista_precio = frappe.ui.form.make_control({
         parent: page.main.find(".div_listaPrecios"),
         df: {
             fieldtype: "Link",
@@ -106,7 +128,7 @@ function create_field_lista_precio(page){
         },
         only_input: true,
     });
-    lista_precio.refresh();
+    this.lista_precio.refresh();
 }
 
 function create_field_lista_esfacelec(page){

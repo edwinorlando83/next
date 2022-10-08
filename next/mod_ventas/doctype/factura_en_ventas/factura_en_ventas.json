@@ -276,7 +276,7 @@
   },
   {
    "allow_on_submit": 1,
-   "depends_on": "eval:doc.estado!='AUTORIZADO'",
+   "depends_on": "eval:doc.estado=='ERROR' ",
    "fieldname": "generarxml",
    "fieldtype": "Button",
    "label": "Re-Generar XML ( En Caso de Error)"
@@ -307,7 +307,6 @@
   },
   {
    "columns": 1,
-   "default": "GENERADO",
    "fieldname": "estado",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -398,7 +397,7 @@
   {
    "fieldname": "sec_sri",
    "fieldtype": "Section Break",
-   "label": "SRI - Estado de Facturaci\u00f3n electr\u00f3nica  "
+   "label": "SRI - Facturaci\u00f3n electr\u00f3nica  "
   },
   {
    "fieldname": "barcode_ca",
@@ -442,10 +441,11 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-08-30 05:46:58.924349",
+ "modified": "2022-10-07 05:50:53.948643",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -491,6 +491,7 @@
  "search_fields": "cliente,ncliente",
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "title_field": "ncliente",
  "track_changes": 1
 }
