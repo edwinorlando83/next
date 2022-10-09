@@ -68,11 +68,11 @@
    "label": "Nombre Cliente"
   },
   {
-   "default": "GENERADO",
+   "default": "SOLICITADO",
    "fieldname": "ordp_estado",
    "fieldtype": "Select",
    "label": "Estado",
-   "options": "GENERADO\nEN PRODUCCI\u00d3N\nPRODUCIDO",
+   "options": "SOLICITADO\nEN PRODUCCI\u00d3N\nPRODUCIDO",
    "reqd": 1
   },
   {
@@ -101,7 +101,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-10-09 05:03:16.234016",
+ "modified": "2022-10-09 17:15:22.570596",
  "modified_by": "Administrator",
  "module": "mod_producion",
  "name": "bom_orden",

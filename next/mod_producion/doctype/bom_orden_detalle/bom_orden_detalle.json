@@ -23,6 +23,7 @@
   },
   {
    "columns": 4,
+   "fetch_from": "bodp_producto.nombre",
    "fieldname": "bodp_nproducto",
    "fieldtype": "Read Only",
    "in_filter": 1,
@@ -49,7 +50,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2022-10-09 05:05:22.390935",
+ "modified": "2022-10-09 17:16:12.037814",
  "modified_by": "Administrator",
  "module": "mod_producion",
  "name": "bom_orden_detalle",
