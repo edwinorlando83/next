@@ -247,7 +247,7 @@ def genenarXmlFacturas(clave_acceso):
     tree = ET.ElementTree(factura)
     tree.write(rutafile, xml_declaration=True, encoding='utf-8', method="xml")
     #frappe.throw("fin   "+rutafile)     
-    os.system(""" /home/frappe/frappe-bench/callfac.sh {0} {1} """.format(frappe.get_site_config().db_name , ruc) )
+    os.system("""/home/frappe/frappe-bench/callfac.sh {0} {1} """.format(frappe.get_site_config().db_name , ruc) )
     return rutafile
 
 def genenarXmlNC(clave_acceso,docnc):

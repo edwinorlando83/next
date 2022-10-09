@@ -7,50 +7,105 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "fecha",
-  "detalle",
+  "ordp_fecha",
+  "ordp_cliente",
+  "ordp_nombrecliente",
+  "ordp_almacen",
+  "ordp_estado",
+  "column_break_3",
+  "ordp_fecha_entrega",
+  "ordp_observacion",
   "naming_series",
+  "section_break_7",
   "bom_orden_detalle",
-  "emisor"
+  "amended_from"
  ],
  "fields": [
-  {
-   "fieldname": "fecha",
-   "fieldtype": "Date",
-   "label": "Fecha"
-  },
-  {
-   "fieldname": "detalle",
-   "fieldtype": "Data",
-   "label": "Detalle"
-  },
   {
    "fieldname": "naming_series",
    "fieldtype": "Code",
    "label": "codigo",
-   "options": "ORD-PROD-",
+   "options": "ORD-PROD-.YYYY.-",
    "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "ordp_fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ordp_fecha_entrega",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha de Entrega"
+  },
+  {
+   "fieldname": "ordp_cliente",
+   "fieldtype": "Link",
+   "label": "C\u00f3digo Cliente",
+   "options": "Clientes"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ordp_observacion",
+   "fieldtype": "Small Text",
+   "label": "Observaci\u00f3n"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "ordp_cliente.nombres",
+   "fieldname": "ordp_nombrecliente",
+   "fieldtype": "Read Only",
+   "label": "Nombre Cliente"
+  },
+  {
+   "default": "GENERADO",
+   "fieldname": "ordp_estado",
+   "fieldtype": "Select",
+   "label": "Estado",
+   "options": "GENERADO\nEN PRODUCCI\u00d3N\nPRODUCIDO",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "bom_orden",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ordp_almacen",
+   "fieldtype": "Link",
+   "label": "Almacen",
+   "options": "Almacenes",
+   "reqd": 1
   },
   {
    "fieldname": "bom_orden_detalle",
    "fieldtype": "Table",
    "label": "bom_orden",
    "options": "bom_orden_detalle"
-  },
-  {
-   "fieldname": "emisor",
-   "fieldtype": "Link",
-   "hidden": 1,
-   "label": "Emisor",
-   "options": "Emisor"
   }
  ],
  "index_web_pages_for_search": 1,
+ "is_submittable": 1,
  "links": [],
- "modified": "2022-06-17 20:08:46.090464",
+ "modified": "2022-10-09 05:03:16.234016",
  "modified_by": "Administrator",
  "module": "mod_producion",
  "name": "bom_orden",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -63,9 +118,26 @@
    "report": 1,
    "role": "System Manager",
    "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "submit": 1,
    "write": 1
   }
  ],
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
- "sort_order": "DESC"
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "ordp_nombrecliente"
 }

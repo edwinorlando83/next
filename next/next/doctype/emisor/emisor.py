@@ -7,7 +7,7 @@ import frappe, os
 from frappe.model.document import Document
 
 class Emisor(Document):
-    def before_insert(self):
+    def validate(self):
         ruta = os.path.abspath(frappe.get_site_path("public", "files"))
         directorio = ruta + "/xmls/"
         self.rutaxml = directorio
