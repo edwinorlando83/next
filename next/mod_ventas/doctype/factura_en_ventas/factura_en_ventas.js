@@ -245,7 +245,7 @@ function usa_facelec () {
 }
 
 function generarNotaCredito () {
-  if (cur_frm.doc.docstatus == 1 && cur_frm.doc.estado == 'AUTORIZADO') {
+ // if (cur_frm.doc.docstatus == 1 && cur_frm.doc.estado == 'AUTORIZADO') {
     cur_frm.page.add_menu_item('ANULAR FACTURA', function () {
       frappe.confirm('¿Esta seguro de ANULAR esta factura, se generar una nota de credito?',
         () => {
@@ -269,5 +269,5 @@ function generarNotaCredito () {
         }, () => {
         })
     })
-  }
+ // }
 }
