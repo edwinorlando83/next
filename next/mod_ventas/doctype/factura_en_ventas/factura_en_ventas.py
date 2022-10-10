@@ -24,6 +24,8 @@ class FacturaenVentas(Document):
     @frappe.whitelist()
     def generarxml(self ):         
           ec.genenarXmlFacturas(self.clavedeacceso)
+    
+    @frappe.whitelist()
     def generarNotaCredito(self, tipo):
         notac = frappe.new_doc("notasCredito")
         notac.fechaemision = self.fechaemision
@@ -32,7 +34,7 @@ class FacturaenVentas(Document):
         notac.cliente = self.cliente
         notac.facturaventa = self.name
         notac.estab = self.estab      
-        notac.razonmodificacion = tipo;
+        notac.razonmodificacion = tipo
         notac.sri_establecimiento = self.sri_establecimiento
         generarnumNC(notac)      
         notac.totaldescuento =0.0
@@ -81,9 +83,8 @@ class FacturaenVentas(Document):
             for pro in self.detalles_facventas:
                 notac.append('detalles_notascredito', {
                     "producto":  pro.producto,
-                    "codigoprincipal":pro.codigoprincipal ,
-                    "codigoauxiliar":pro.codigoauxiliar ,
-                    "descripcion": pro.descripcion,
+                    "codigoprincipal":pro.codigoprincipal ,                   
+                   
                     "cantidad":pro.cantidad ,
                     "preciounitario":pro.preciounitario ,
                     "descuento":pro.descuento ,

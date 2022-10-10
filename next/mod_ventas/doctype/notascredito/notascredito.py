@@ -3,12 +3,18 @@
 # For license information, please see license.txt
 
 from __future__ import unicode_literals
+from nis import cat
 import frappe
 from frappe.model.document import Document
 import next.next.ecutils as ec
+from next.utilidades.utils import *
 class notasCredito(Document):
     def on_update(self):
         if self.docstatus==1:
+            for item in self.detalles_notascredito:
+                cant = item.cantidad * -1
+                insert_kardex( "DEVOLUCIÓN - NC", self.estab,item.producto,item.preciounitario, cant,item.name )
+
             ec.genenarXmlNC(self.clavedeacceso,self)
 
         

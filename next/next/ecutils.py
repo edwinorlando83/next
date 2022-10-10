@@ -311,7 +311,7 @@ def genenarXmlNC(clave_acceso,docnc):
 
     #guiaRemision = ET.SubElement(factura, "guiaRemision")
     #guiaRemision.text = ""
-    datosComprador = getComprador(clave_acceso)
+    datosComprador = getComprador_NC(clave_acceso)
     tipoIdenComprador = datosComprador[0][0]
     rucComprador = datosComprador[0][1]
     nombreComprador = datosComprador[0][2]
@@ -332,7 +332,7 @@ def genenarXmlNC(clave_acceso,docnc):
     direccionComprador.text = direcciondelComprador
 
     #totaldescuento,totalsinimpuestos,importetotal,formapago,iva_valor
-    datosSubyDesc = getSubtotalyDesc(clave_acceso)
+    datosSubyDesc = getSubtotalyDesc_NC(clave_acceso)
 
     codDocModificado = ET.SubElement(infoFactura, "codDocModificado")
     codDocModificado.text = "01"
@@ -378,14 +378,14 @@ def genenarXmlNC(clave_acceso,docnc):
     moneda = ET.SubElement(infoFactura, "moneda")
     moneda.text = "DOLAR"
 
-    formapago = str(datosSubyDesc[0][3])
-    codfp,txt = formapago.split('-')
-    pagos  = ET.SubElement(infoFactura, "pagos")
-    pago = ET.SubElement(pagos, "pago")
-    formaPago = ET.SubElement(pago, "formaPago")
-    formaPago.text = codfp
-    total = ET.SubElement(pago, "total")
-    total.text =  '{0:.2f}'.format(datosSubyDesc[0][2])
+    #formapago = str(datosSubyDesc[0][3])
+    #codfp,txt = formapago.split('-')
+    #pagos  = ET.SubElement(infoFactura, "pagos")
+    #pago = ET.SubElement(pagos, "pago")
+    #formaPago = ET.SubElement(pago, "formaPago")
+    #formaPago.text = codfp
+    #total = ET.SubElement(pago, "total")
+    #total.text =  '{0:.2f}'.format(datosSubyDesc[0][2])
 
     detalles = ET.SubElement(factura, "detalles")
    
@@ -485,11 +485,26 @@ def getEspecial(ruc):
     return obj_especial
 
 def getComprador(clave_acceso):
-    obj_comprador = frappe.db.sql("""select  tipo_identificacion, ruc,nombres,correo,direccion from tabClientes  where name =(SELECT cliente FROM  `tabFactura en Ventas` where clavedeacceso=%s)""",clave_acceso)
+    sql = """select  tipo_identificacion, ruc,nombres,correo,direccion 
+    from tabClientes  
+    where name =(SELECT cliente FROM  `tabFactura en Ventas` where clavedeacceso='{0}') """.format(clave_acceso)
+    obj_comprador = frappe.db.sql(sql)
     return obj_comprador
+
+def getComprador_NC(clave_acceso):
+    sql = """select  tipo_identificacion, ruc,nombres,correo,direccion 
+    from tabClientes  
+    where name =(SELECT cliente FROM  tabnotasCredito  where clavedeacceso='{0}') """.format(clave_acceso)
+    obj_comprador = frappe.db.sql(sql)
+    return obj_comprador
+
 
 def getSubtotalyDesc(clave_acceso):
     obj_select = frappe.db.sql("""SELECT totaldescuento,totalsinimpuestos,importetotal,formapago,iva_total FROM  `tabFactura en Ventas` where clavedeacceso =%s""",clave_acceso)
+    return obj_select
+
+def getSubtotalyDesc_NC(clave_acceso):
+    obj_select = frappe.db.sql("""SELECT totaldescuento,totalsinimpuestos,importetotal,' ' as formapago,iva_total FROM  tabnotasCredito where clavedeacceso =%s""",clave_acceso)
     return obj_select
  
 
