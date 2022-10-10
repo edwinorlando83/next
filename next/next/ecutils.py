@@ -389,7 +389,7 @@ def genenarXmlNC(clave_acceso,docnc):
 
     detalles = ET.SubElement(factura, "detalles")
    
-    productos = getProductos(clave_acceso)
+    productos = getProductos_NC(clave_acceso)
     for p in productos:
         detalle = ET.SubElement(detalles, "detalle")
         codigoPrincipal = ET.SubElement(detalle, "codigoPrincipal")
@@ -536,6 +536,25 @@ def getProductos(clave_acceso):
         from tabdetalles_facventas dv  inner join tabProductos  p on ( dv.producto = p.name )
         inner join `tabImpuestos Venta` i on ( i.name  = p.impuesto  )
          where dv.parent in ( select name from `tabFactura en Ventas`  where clavedeacceso ='{0}')   """.format(clave_acceso)
+    
+    productos = frappe.db.sql(sql)
+    return productos
+
+
+def getProductos_NC(clave_acceso):
+    sql ="""   select  totallinea,
+         p.nombre,
+        preciounitario,
+        dv.cantidad,
+        descuento,
+        IFNULL(p.codigo, p.name)  codigo,
+        preciototalsinimpuesto,
+        iva_valor  ,
+        i.sri_iva ,
+        i.tarifa 
+        from tabdetalles_notascredito dv  inner join tabProductos  p on ( dv.producto = p.name )
+        inner join `tabImpuestos Venta` i on ( i.name  = p.impuesto  )
+         where dv.parent in ( select name from tabnotasCredito  where clavedeacceso ='{0}')   """.format(clave_acceso)
     
     productos = frappe.db.sql(sql)
     return productos
