@@ -109,8 +109,10 @@ class FacturaenVentas(Document):
         if name:           
             return frappe.get_doc("Clientes",name)
 
-    def validate(self):            
-        ComprobarStock(self)
+    def validate(self):
+        cnfg_inv_negativo = frappe.db.get_single_value("configuraciones_generales","cnfg_inv_negativo")
+        if cnfg_inv_negativo == 0:
+            ComprobarStock(self)
                  
 
     def on_update(self):        
@@ -324,6 +326,7 @@ def RegistarSalidaProductos(doc):
 
 def ComprobarStock(doc):
     msg=""
+    
     for pro in doc.detalles_facventas:
         prodc = frappe.get_doc("Productos", pro.producto)        
         if  prodc.esservicio == 0:

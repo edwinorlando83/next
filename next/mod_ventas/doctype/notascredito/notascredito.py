@@ -14,7 +14,9 @@ class notasCredito(Document):
             for item in self.detalles_notascredito:
                 cant = item.cantidad * -1
                 insert_kardex( "DEVOLUCIÓN - NC", self.estab,item.producto,item.preciounitario, cant,item.name )
-
+            
+            sql = """ update `tabFactura en Ventas` set  docstatus = 2    where name='{0}' """.format(self.facturaventa)
+            frappe.db.sql(sql) 
             ec.genenarXmlNC(self.clavedeacceso,self)
 
         
