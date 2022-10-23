@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">mod_compras</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Opciones\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}}]",
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Compras</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Opciones\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}}]",
  "creation": "2022-10-03 09:41:21.365101",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -68,7 +68,7 @@
    "type": "Link"
   }
  ],
- "modified": "2022-10-09 03:50:54.541764",
+ "modified": "2022-10-23 06:17:01.699143",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "mod_compras",

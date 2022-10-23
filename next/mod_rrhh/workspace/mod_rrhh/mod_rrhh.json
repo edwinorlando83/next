@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">mod_rrhh</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}}]",
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Talento Humano</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}}]",
  "creation": "2022-10-08 05:16:53.601544",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -39,7 +39,7 @@
    "type": "Link"
   }
  ],
- "modified": "2022-10-09 03:50:54.650866",
+ "modified": "2022-10-23 06:17:55.932216",
  "modified_by": "Administrator",
  "module": "mod_rrhh",
  "name": "mod_rrhh",
