@@ -9,7 +9,9 @@ import next.next.ecutils as ec
 import random
 import datetime
 from next.utilidades.utils import *
+
  
+
 class FacturaenVentas(Document): 
     
     @frappe.whitelist()
@@ -258,15 +260,14 @@ def generarnumfac(self):
         #doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
         #doc.clavedeacceso=claveacceso
 
-        sql = """ update  `tabFactura en Ventas`  set  clavedeacceso = '{0}' , barcode_ca='{1}' ,
+        sqlu = """ update  `tabFactura en Ventas`  set  clavedeacceso = '{0}' , barcode_ca='{1}' ,
         sri_ambiente='{2}',sri_establecimiento='{3}' , secuencial ={4} , num_fac='{5}' ,estado='GENERADO'
-         where name = '{6}'
+         where name = '{6}' """.format(claveacceso, ec.get_svg_from_text_code128(claveacceso), 
+        sri_ambiente,sri_establecimiento,numerofac,numfac_completo,self.name     )    
 
-        """.format(claveacceso, ec.get_svg_from_text_code128(claveacceso), 
-        sri_ambiente,sri_establecimiento,numerofac,numfac_completo,self.name
-        )
-
-        frappe.db.sql(sql)
+        frappe.db.sql(sqlu)
+        #logger.info(f"{user} accessed counter_app.update with value={value}")
+        
         return  claveacceso
 
         #ruta = os.path.dirname(__file__)

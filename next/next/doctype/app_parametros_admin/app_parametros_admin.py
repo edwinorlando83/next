@@ -16,6 +16,7 @@ class app_parametros_admin(Document):
 	
 	@frappe.whitelist()
 	def import_tra(self):
+		
 		with open('/home/frappe/frappe-bench/apps/next/datatraduccion.json', 'r') as openfile:
 			json_object = json.load(openfile)
 			for rw in json_object:	 
@@ -24,3 +25,7 @@ class app_parametros_admin(Document):
 				tra.translated_text = rw["translated_text"]
 				tra.insert()
 		return "Importado Correctamente"
+	
+	@frappe.whitelist()
+	def borrar_pruebas(self):
+		

@@ -22,5 +22,15 @@ frappe.ui.form.on('app_parametros_admin', {
 		         alert(r.message);
 			}
 		  });
+	},
+
+	borrar_pruebas(frm) {
+		frappe.call({
+			doc: frm.doc,
+			method: "borrar_pruebas",			
+			callback: r => {      
+		         alert(r.message);
+			}
+		  });
 	}
 });

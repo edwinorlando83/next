@@ -3,10 +3,12 @@
 var frmVentas
 frappe.ui.form.on('Solicitud', {
   refresh: function (frm) {
-    frmVentas = frm
+    frmVentas = frm;
+    if (!frm.is_new()) {
     cur_frm.add_custom_button(__('Generar Factura'), function () {
       generarfactura()
-    })
+    });
+  }
   },
   onload: function (frm) {
     frm.set_query('producto', 'detalle_solicitudcred', function (doc, cdt, cdn) {

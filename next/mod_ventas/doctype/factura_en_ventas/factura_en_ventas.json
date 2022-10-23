@@ -388,7 +388,7 @@
    "label": "secuencial"
   },
   {
-   "default": "0",
+   "default": "1",
    "fieldname": "eslectronica",
    "fieldtype": "Check",
    "hidden": 1,
@@ -441,7 +441,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-10-07 05:50:53.948643",
+ "modified": "2022-10-23 10:23:12.289386",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
