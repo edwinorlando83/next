@@ -28,4 +28,8 @@ class app_parametros_admin(Document):
 	
 	@frappe.whitelist()
 	def borrar_pruebas(self):
+		sql = """ update `tabFactura en Ventas`  set docstatus=0 where sri_ambiente  <>  '2' or sri_ambiente is null """
+		frappe.db.sql(sql)
+		sql = ""
+		#frappe.db.delete("Kardex",{"":})
 		
