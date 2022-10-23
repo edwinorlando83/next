@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">mod_inventarios</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Mestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Precios\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Movimientos\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}}]",
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Inventarios</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Mestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Precios\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Movimientos\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Configuraciones\",\"col\":4}}]",
  "creation": "2022-10-03 10:20:08.051212",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -131,9 +131,27 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Configuraciones",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "configuraciones_generales",
+   "link_count": 0,
+   "link_to": "configuraciones_generales",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-10-09 03:50:54.477867",
+ "modified": "2022-10-23 06:00:07.313806",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "mod_inventarios",
