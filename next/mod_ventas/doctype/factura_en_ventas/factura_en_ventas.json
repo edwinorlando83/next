@@ -441,7 +441,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-10-23 10:23:12.289386",
+ "modified": "2022-10-23 16:13:02.126265",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
@@ -474,7 +474,6 @@
    "write": 1
   },
   {
-   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
