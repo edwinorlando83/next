@@ -303,11 +303,7 @@ def genenarXmlNC(clave_acceso,docnc):
         contribuyenteEspecial = ET.SubElement(infoFactura,
              "contribuyenteEspecial")
         contribuyenteEspecial.text = objespecial[0][0]
-
-    obligadoContabilidad = ET.SubElement(infoFactura, "obligadoContabilidad")
-    obligadoContabilidad.text = getContabilidad(ruc)
-
-
+ 
 
     #guiaRemision = ET.SubElement(factura, "guiaRemision")
     #guiaRemision.text = ""
@@ -334,6 +330,9 @@ def genenarXmlNC(clave_acceso,docnc):
     #totaldescuento,totalsinimpuestos,importetotal,formapago,iva_valor
     datosSubyDesc = getSubtotalyDesc_NC(clave_acceso)
 
+    obligadoContabilidad = ET.SubElement(infoFactura, "obligadoContabilidad")
+    obligadoContabilidad.text = getContabilidad(ruc)
+    
     codDocModificado = ET.SubElement(infoFactura, "codDocModificado")
     codDocModificado.text = "01"
 

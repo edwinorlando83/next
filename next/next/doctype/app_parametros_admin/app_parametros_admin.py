@@ -30,8 +30,12 @@ class app_parametros_admin(Document):
 	def borrar_pruebas(self):
 		sql = """ update `tabFactura en Ventas`  set docstatus=0 where sri_ambiente  <>  '2' or sri_ambiente is null """
 		frappe.db.sql(sql)
-		lstfac = frappe.db.get_list('Factura en Ventas',{"docstatus":1})
+		lstfac = frappe.db.get_list('Factura en Ventas',{"docstatus":0})
 		for fac in lstfac:
-			frappe.db.delete("Kardex", {"factura_venta":fac.name})
+			frappe.db.delete("Kardex", {"factura_venta":fac.name}) 
+			docfac= frappe.get_doc("Factura en Ventas",fac.name)
+			docfac.delete()
+		
+		return "listo"
 
 		
