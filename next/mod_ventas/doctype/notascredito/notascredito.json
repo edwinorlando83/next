@@ -196,7 +196,7 @@
   },
   {
    "fieldname": "fecha_auto",
-   "fieldtype": "Datetime",
+   "fieldtype": "Data",
    "label": "Fecha Autorizaci\u00f3n",
    "read_only": 1
   },
@@ -276,7 +276,7 @@
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-10-10 15:48:56.547529",
+ "modified": "2022-10-26 20:49:05.553537",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",
