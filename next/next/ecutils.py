@@ -324,8 +324,8 @@ def genenarXmlNC(clave_acceso,docnc):
     identificacionComprador.text = rucComprador
 
 
-    direccionComprador = ET.SubElement(infoFactura, "direccionComprador")
-    direccionComprador.text = direcciondelComprador
+    #direccionComprador = ET.SubElement(infoFactura, "direccionComprador")
+    #direccionComprador.text = direcciondelComprador
 
     #totaldescuento,totalsinimpuestos,importetotal,formapago,iva_valor
     datosSubyDesc = getSubtotalyDesc_NC(clave_acceso)
@@ -347,8 +347,8 @@ def genenarXmlNC(clave_acceso,docnc):
     totalSinImpuesto = ET.SubElement(infoFactura, "totalSinImpuestos")
     totalSinImpuesto.text = '{0:.2f}'.format(datosSubyDesc[0][1])
 
-    totalDescuento = ET.SubElement(infoFactura, "totalDescuento")
-    totalDescuento.text = '{0:.2f}'.format(datosSubyDesc[0][0])
+    valorModificacion = ET.SubElement(infoFactura, "valorModificacion")
+    valorModificacion.text = '{0:.2f}'.format(datosSubyDesc[0][2])
 
     totalConImpuestos = ET.SubElement(infoFactura,"totalConImpuestos")
     totalImpuesto = ET.SubElement(totalConImpuestos,"totalImpuesto")
@@ -359,23 +359,19 @@ def genenarXmlNC(clave_acceso,docnc):
     codigoPorcentaje = ET.SubElement(totalImpuesto, "codigoPorcentaje")
     codigoPorcentaje.text = '2'#getCodigoImpuestoSri(clave_acceso)
 
-    descuentoAdicional = ET.SubElement(totalImpuesto, "descuentoAdicional")
-    descuentoAdicional.text = '{0:.2f}'.format(datosSubyDesc[0][0])
-
+    
     baseImponible = ET.SubElement(totalImpuesto, "baseImponible")
     baseImponible.text = '{0:.2f}'.format(datosSubyDesc[0][1])
 
     valor = ET.SubElement(totalImpuesto, "valor")
     valor.text = '{0:.2f}'.format(datosSubyDesc[0][4])
 
-    propina = ET.SubElement(infoFactura, "propina")
-    propina.text = "0.00"
+    
 
-    importeTotal = ET.SubElement(infoFactura, "importeTotal")
-    importeTotal.text = '{0:.2f}'.format(datosSubyDesc[0][2])
+ 
 
-    moneda = ET.SubElement(infoFactura, "moneda")
-    moneda.text = "DOLAR"
+    motivo = ET.SubElement(infoFactura, "motivo")
+    motivo.text = "DOLAR"
 
     #formapago = str(datosSubyDesc[0][3])
     #codfp,txt = formapago.split('-')
@@ -391,8 +387,8 @@ def genenarXmlNC(clave_acceso,docnc):
     productos = getProductos_NC(clave_acceso)
     for p in productos:
         detalle = ET.SubElement(detalles, "detalle")
-        codigoPrincipal = ET.SubElement(detalle, "codigoPrincipal")
-        codigoPrincipal.text = p[5]
+        codigoInterno = ET.SubElement(detalle, "codigoInterno")
+        codigoInterno.text = p[5]
 
         #codigoAuxiliar = ET.SubElement(detalle, "codigoAuxiliar")
         #codigoAuxiliar.text = p[5]
@@ -430,8 +426,9 @@ def genenarXmlNC(clave_acceso,docnc):
         valor_prod =  ET.SubElement(impuesto_prod, "valor")
         valor_prod.text =  '{0:.2f}'.format(p[7])
 
-    infosAdd = getinfosAdd(clave_acceso)
+    infosAdd = getinfosAdd_NC(clave_acceso)
     infoAdicional =  ET.SubElement(factura, "infoAdicional")
+   
     for info in infosAdd:
         campoAdicional =  ET.SubElement(infoAdicional, "campoAdicional")
         campoAdicional.text = info[1]
@@ -562,6 +559,9 @@ def getinfosAdd(clave_acceso):
     productos = frappe.db.sql(""" SELECT  nombre, valor FROM   tabinfoAdicional where   parent = ( select name from `tabFactura en Ventas`  where clavedeacceso =%s) """,(clave_acceso))
     return productos
 
+def getinfosAdd_NC(clave_acceso):
+    productos = frappe.db.sql(""" SELECT  nombre, valor FROM   tabinfoAdicional where   parent = ( select name from tabnotasCredito  where clavedeacceso =%s) """,(clave_acceso))
+    return productos
 
 def envio_correo(clavedeacceso):
     	#clavedeacceso='3108202101179210742300110010010003133332308197610'
