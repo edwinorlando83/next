@@ -1,0 +1,14 @@
+Comprobante Electrónico {{doc.emisor}}
+
+Estimado(a),
+{{doc.ncliente}}
+Enviamos el comprobante electrónico:
+Comprobante: FACTURA
+Número Documento : {{doc.num_fac}}
+Fecha de Emisión: {{doc.fechaemision}}
+Autorización Factura Electrónica
+{{clavedeacceso}}
+Adjuntamos el comprobante en formato: XML y PDF
+Atentamente,
+
+{{doc.emisor}}
