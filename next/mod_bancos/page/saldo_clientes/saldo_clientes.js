@@ -1,5 +1,7 @@
 var me;
 var entidad;
+let lstCuotas;
+let lstCutasapagar;
 frappe.pages['saldo_clientes'].on_page_load = function (wrapper) {
 	me = this;
 	var page = frappe.ui.make_app_page({
@@ -18,6 +20,7 @@ frappe.pages['saldo_clientes'].on_page_load = function (wrapper) {
 			fieldname: "clientes",
 			reqd: 1,
 			change: function () {
+				 
 				if (entidad.get_value()) {
 					show_entidad_info(entidad.get_value());
 					getsaldo(entidad.get_value());
@@ -29,6 +32,7 @@ frappe.pages['saldo_clientes'].on_page_load = function (wrapper) {
 	entidad.refresh();
 }
 function getsaldo (inentidad ) {
+	
 	frappe.call({
 		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.getSaldoCLiente",
 		args: {
@@ -36,12 +40,13 @@ function getsaldo (inentidad ) {
 		},
 		freeze: true,
 		callback: function (r) {
-			console.log(r.message);
+			 
 			if (r.message == undefined) {
 				data = ''
 			 
 			}
 			else {
+				
 				drawDataSaldo(r.message);
 			}
 
@@ -49,6 +54,7 @@ function getsaldo (inentidad ) {
 	});
 }
  function show_entidad_info (inentidad ) {
+	 lstCuotas = [];
 	frappe.call({
 		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.get_saldo_otros_egresos",
 		args: {
@@ -56,20 +62,42 @@ function getsaldo (inentidad ) {
 		},
 		freeze: true,
 		callback: function (r) {
-
-			console.log(r.message);
+ 
 			if (r.message == undefined) {
 				data = ''
 				//drawError()
 			}
 			else {
+
+				 lstCuotas =  r.message ;
+				 
 				drawData(r.message);
 			}
 
 		}
 	});
 }
+function calcularPago(){
+	 let suma =0.0;
+	 lstCutasapagar=[];
+	 lstCuotas.forEach((row) => {		 
+		 let val1 = $('#'+row.name).val();
+		if (val1)
+			{
+				valor_ = parseFloat(val1) ;
+				if( valor_ != 0)
+				{
+					suma+=valor_;	
+					let fila = {"name":row.name , "valor":valor_}		
+					lstCutasapagar.push(fila);		
+				}
+			}	  
+	 
+	});
+     let smg =  formatMoney(suma, ".", ",")
+	 $('#lbl_apagar').html(smg)
 
+}
 function drawDataSaldo(datos) {
 
 	let html = `<div class="alert alert-warning">
@@ -81,14 +109,18 @@ function drawDataSaldo(datos) {
 	
 }
 function drawData(datos) {
-	let html = `<table class="GeneratedTable">
+	let html = `<table id='tbl_cuotas' class="GeneratedTable">
 		<thead>
 		  <tr>
-			<th>#Cuota</th>
-			<th>Fecha</th>
-			<th>Valor</th>
-			<th>Saldo Cuota</th>	
-			<th>Atrasado</th>		 
+		    
+			<th style="width:160px" > Documento </th>
+			<th style="width:70px">#Cuota</th>
+			<th style="width:100px" >Fecha</th>
+			<th  style="width:120px" >Valor</th>
+			<th style="width:120px" >Saldo Cuota</th>	
+			<th style="width:70px" >Atrasado</th>	
+			<th style="width:50px" > Abonar</th>	
+			<th style="width:40px" >  </th>		 
 		  </tr>
 		</thead>
 		<tbody>
@@ -98,6 +130,7 @@ function drawData(datos) {
 	let mostar = false;
 	let sumac=0;
 	let sumaatrasado=0;
+	
 	datos.forEach((row) => {
 		mostar = true;
 		sumac+=row.saldo;
@@ -107,11 +140,16 @@ function drawData(datos) {
 			sumaatrasado+=row.saldo;
 		}
 		html += `<tr ${color}  >
-			<td>${row.cuota_numero} </td>
+		 
+		<td> <div  onclick="iradoc('${row.solicitud}')"  style="cursor:pointer"> ${row.solicitud} </div>  </td>
+			<td style="text-align: center" >${row.cuota_numero} </td>
 			<td>${row.fecha} </td>
-			<td style="text-align:left;" >$ ${formatMoney(row.cuota_valor, ".", ",")} </td>
-			<td style="text-align:left;" >$ ${formatMoney(row.saldo)} </td>
-			<td>${row.atrasado} </td>		 
+			<td style="text-align:right;" >$ ${formatMoney(row.cuota_valor, ".", ",")} </td>
+			<td style="text-align:right;" >$ ${formatMoney(row.saldo)} </td>
+			<td style="text-align: center"  >${row.atrasado} </td>		
+			<td> <input onchange="calcularPago()" style="width:100px" type="number" id="${row.name}" name="${row.name}"   placeholder="0.00"
+			 > </td>	
+			 <td> <img onclick="copiarvalor('${row.name}', '${row.saldo}')"  style="cursor:pointer"  src="/assets/next/copy_icon.png" /> </td> 
 		  </tr> `;
 
 	});
@@ -131,6 +169,13 @@ function drawData(datos) {
 		else{
 			me.page.main.find(".divResultado").html('<div class="alert alert-warning">No hay datos</div>');
 		}
+}
+function iradoc(doc){
+	window.open('solicitud/'+doc,'_blank');
+}
+function copiarvalor(control, valor){
+	$('#'+control).val(parseFloat(valor));
+ 
 }
 function abonar( ){
 	if ( entidad.get_value().trim().length == 0 ) {
@@ -171,6 +216,45 @@ function abonar( ){
 	d.show();
 
 
+}
+
+function abonar_2(){
+	let msg=` <b> A pagar </b> `;
+	lstCutasapagar.forEach((row) => {
+	 
+    msg+= '<div>' + row.valor+'</div>';
+	});
+	let d = new frappe.ui.Dialog({
+		title: 'Enter details',
+		fields: [
+			{				 
+				fieldname: 'mensaje',
+				fieldtype: 'HTML'
+				 
+				 
+			},
+			{
+				label: '# Recivo',
+				fieldname: 'num_recivo',
+				fieldtype: 'Data',
+				default: '',
+			} 
+		],
+		primary_action_label: 'Aceptar',
+		primary_action(values) {
+
+			if(values.valor <=0){
+				frappe.msgprint("El valor debe ser mayor a cero");
+				return;
+			}
+			abonarsw(values);	
+			
+			d.hide();
+		}
+	});
+	d.fields_dict.mensaje.$wrapper.append(msg);
+	d.show();
+	
 }
 function abonarsw(values){
  

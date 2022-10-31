@@ -16,7 +16,7 @@
   "sec001",
   "fechaemision",
   "cliente",
-  "raz\u00f3n_social",
+  "razon_social",
   "col2",
   "secuencial",
   "listaprecios",
@@ -109,7 +109,6 @@
    "columns": 1,
    "fieldname": "cliente",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Cliente",
    "options": "Clientes",
@@ -277,26 +276,28 @@
    "options": "Emisor"
   },
   {
-   "fetch_from": "cliente.nombres",
-   "fieldname": "raz\u00f3n_social",
-   "fieldtype": "Data",
-   "label": "Raz\u00f3n Social"
-  },
-  {
    "fieldname": "factura",
    "fieldtype": "Link",
    "label": "Factura en Ventas",
    "options": "Factura en Ventas",
    "read_only": 1
+  },
+  {
+   "fetch_from": "cliente.nombres",
+   "fieldname": "razon_social",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Raz\u00f3n Social"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-08-29 17:59:34.999159",
+ "modified": "2022-10-27 03:20:39.657251",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "Solicitud",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -341,5 +342,7 @@
  "search_fields": "cliente,fechaemision",
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
+ "title_field": "razon_social",
  "track_changes": 1
 }
