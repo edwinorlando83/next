@@ -21,7 +21,6 @@
   "contribuyente",
   "col101",
   "obligado",
-  "logo",
   "tipo_ambiente",
   "tipo_emision",
   "col10001",
@@ -30,6 +29,7 @@
   "inifac",
   "inincr",
   "section_break_21",
+  "logo",
   "usuario",
   "emisor_usuarios"
  ],
@@ -89,7 +89,6 @@
   {
    "fieldname": "logo",
    "fieldtype": "Attach Image",
-   "hidden": 1,
    "label": "Logo del Emisor"
   },
   {
@@ -185,12 +184,12 @@
    "unique": 1
   }
  ],
- "image_field": "logo",
  "links": [],
- "modified": "2022-06-29 04:56:31.673745",
+ "modified": "2022-10-31 17:04:52.388209",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
@@ -220,5 +219,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "track_changes": 1
 }
