@@ -281,7 +281,7 @@
    "fieldname": "naming_series",
    "fieldtype": "Code",
    "hidden": 1,
-   "label": "codigo",
+   "label": "C\u00f3digo",
    "options": "NOTA-CRED-.YYYY.-"
   }
  ],
@@ -289,7 +289,7 @@
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-01 05:41:14.140151",
+ "modified": "2022-11-01 05:59:19.865381",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",
@@ -323,6 +323,5 @@
  ],
  "sort_field": "modified",
  "sort_order": "ASC",
- "states": [],
- "track_changes": 1
+ "states": []
 }
