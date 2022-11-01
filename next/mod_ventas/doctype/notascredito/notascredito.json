@@ -283,14 +283,14 @@
    "fieldtype": "Code",
    "hidden": 1,
    "label": "codigo",
-   "options": "NC-.YYYY.-"
+   "options": "NOTA-CRED-.YYYY.-"
   }
  ],
  "icon": "file-invoice",
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-01 05:21:06.311102",
+ "modified": "2022-11-01 05:37:22.881670",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",
