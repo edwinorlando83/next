@@ -9,6 +9,9 @@ from frappe.model.document import Document
 import next.next.ecutils as ec
 from next.utilidades.utils import *
 class notasCredito(Document):
+    def before_insert (doc):
+        setEmisor(doc)
+        
     def on_update(self):
         if self.docstatus==1:
             for item in self.detalles_notascredito:

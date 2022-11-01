@@ -296,7 +296,7 @@ def generarnumfacNoElectronica(doc):
       
         doc.num_fac =documento_inicial+numfac_completo
        
-         
+   
 
 
 def registarCobro(doc):
@@ -370,14 +370,7 @@ def generarnumNC(doc):
             sri_ambiente = "1"
         else:
             sri_ambiente = "2"
-
-
         tipoComprobante='04'
-        documento_inicial='N-'
-        if sri_ambiente == "1":
-                documento_inicial='P-'
-
-
         sqlnumfac="SELECT case when max(secuencial) is null then 1 else max(secuencial) + 1 end    FROM `tabnotasCredito` where sri_ambiente='{0}' and sri_establecimiento='{1}' and ptoemi='{2}' ".format(sri_ambiente, doc.sri_establecimiento,doc.ptoemi)
          
         objnumerofac =  frappe.db.sql(sqlnumfac)
@@ -388,7 +381,7 @@ def generarnumNC(doc):
         numfac_completo = doc.sri_establecimiento +doc.ptoemi+'-'+numerofac
         serie = doc.sri_establecimiento + doc.ptoemi
       
-        doc.num_nota =documento_inicial+numfac_completo
+        doc.num_nota = numfac_completo
          
         doc.sri_establecimiento = doc.sri_establecimiento
         doc.sri_ambiente = sri_ambiente
@@ -396,6 +389,7 @@ def generarnumNC(doc):
 
         claveacceso = ec.generarClaveAcesso( doc.fechaemision,tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
         doc.clavedeacceso=claveacceso
+        doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
         #ruta = os.path.dirname(__file__)
         #ruta = frappe.local.site
         # ruta = os.path.abspath(frappe.get_site_path("public", "files"))

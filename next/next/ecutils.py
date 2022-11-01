@@ -564,6 +564,34 @@ def getinfosAdd_NC(clave_acceso):
     return productos
 
 def envio_correo(clavedeacceso):
+    cod = clavedeacceso[8:-39]
+    if cod == "01":
+        envio_correo_factura(clavedeacceso)
+    if cod == "04":
+        envio_correo_nc(clavedeacceso)
+
+def envio_correo_nc(clavedeacceso):
+    correos =[]
+    fattachments = []
+    notacredito = frappe.get_doc("notasCredito", {"clavedeacceso":str(clavedeacceso)})
+    pdfnc =frappe.attach_print('notasCredito', notacredito.name, print_format='RIDE-NC',  file_name= notacredito.num_nota)
+    fattachments.append(pdfnc)  
+  
+    datosComprador = frappe.get_doc('Clientes',notacredito.cliente)
+    correos.append(datosComprador.correo or "sin@correo.com") 
+    if datosComprador.correo != "sin@correo.com" :
+        get_subject =  "NOTA DE CRÉDITO: {0}.".format( notacredito.num_nota)
+        get_content = "Estimado(a) "+ datosComprador.nombres + "  se remite la nota de crédito electrónica: "+ notacredito.num_nota + 'Se adjunta documento PDF.' 
+        if frappe.db.exists("Email Template", 'NOTACREDITO'):
+            email_template = frappe.get_doc("Email Template", 'NOTACREDITO')
+            emisor = frappe.get_doc("Emisor", notacredito.emisor )        
+            context = {"doc": notacredito , "emisor":emisor}
+            get_subject  = frappe.render_template(email_template.subject, context)
+            get_content = frappe.render_template(email_template.response, context)
+        frappe.sendmail( reference_doctype='notasCredito',reference_name= notacredito.name,	recipients= correos,subject=get_subject, message=get_content,attachments=fattachments)
+        print ("enviado " +str(datosComprador.correo ))
+
+def envio_correo_factura(clavedeacceso):
     correos =[]
     fattachments = []
     factura = frappe.get_doc("Factura en Ventas", {"clavedeacceso":str(clavedeacceso)})

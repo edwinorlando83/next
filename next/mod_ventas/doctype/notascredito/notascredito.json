@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:num_nota",
+ "autoname": "naming_series:",
  "creation": "2019-05-04 17:08:02.072672",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -42,7 +42,9 @@
   "amended_from",
   "numdocmodificado",
   "fechaemisiondocsustento",
-  "emisor"
+  "emisor",
+  "barcode_ca",
+  "naming_series"
  ],
  "fields": [
   {
@@ -270,17 +272,29 @@
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fieldname": "barcode_ca",
+   "fieldtype": "Barcode",
+   "label": "C\u00f3digo de Barras"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "codigo",
+   "options": "NC-.YYY.-"
   }
  ],
  "icon": "file-invoice",
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-10-26 20:49:05.553537",
+ "modified": "2022-11-01 04:20:52.818553",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",
- "naming_rule": "By fieldname",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
