@@ -1,6 +1,5 @@
 {
  "actions": [],
- "allow_rename": 1,
  "autoname": "naming_series:",
  "creation": "2019-05-04 17:08:02.072672",
  "doctype": "DocType",
@@ -290,7 +289,7 @@
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-01 05:37:22.881670",
+ "modified": "2022-11-01 05:41:14.140151",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",
@@ -325,6 +324,5 @@
  "sort_field": "modified",
  "sort_order": "ASC",
  "states": [],
- "title_field": "cliente",
  "track_changes": 1
 }
