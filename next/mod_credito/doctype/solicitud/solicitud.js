@@ -82,7 +82,7 @@ function saldo () {
 }
 function generarCuotas (fecha_inicio, cuotas) {
   let suma = 0
-  cur_frm.clear_table('solicitud_coutas')
+  cur_frm.clear_table('solicitud_coutas');
   let cuota = roundNumber(cur_frm.doc.saldo / cuotas, 2)
   var fec1 = fecha_inicio
   for (var i = 1; i < cuotas; i++) {

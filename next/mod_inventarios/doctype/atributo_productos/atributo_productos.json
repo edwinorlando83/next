@@ -9,6 +9,7 @@
  "field_order": [
   "atpr_nombre",
   "atpr_abreviatura",
+  "atpr_atributos",
   "atributo_valor"
  ],
  "fields": [
@@ -31,11 +32,17 @@
    "fieldtype": "Data",
    "label": "Abreviatura",
    "reqd": 1
+  },
+  {
+   "fieldname": "atpr_atributos",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Atributos"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-10-06 05:36:00.966686",
+ "modified": "2022-11-01 20:57:06.035596",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "atributo_productos",

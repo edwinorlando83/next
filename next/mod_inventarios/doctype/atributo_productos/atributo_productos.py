@@ -5,4 +5,9 @@
 from frappe.model.document import Document
 
 class atributo_productos(Document):
-	pass
+	def validate(self):
+		str = ""
+		for rw in self.atributo_valor:
+			str += rw.atri_valor + ","
+		self.atpr_atributos = str[:-1]
+			

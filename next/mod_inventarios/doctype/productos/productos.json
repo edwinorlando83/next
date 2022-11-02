@@ -258,6 +258,7 @@
    "options": "productos_ldm"
   },
   {
+   "depends_on": "eval:doc.posee_variantes==0",
    "fieldname": "precios_section",
    "fieldtype": "Tab Break",
    "label": "Precio"
@@ -333,7 +334,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-10-08 11:51:29.748068",
+ "modified": "2022-11-01 20:31:32.429306",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

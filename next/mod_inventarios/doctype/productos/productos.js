@@ -3,9 +3,7 @@
 
 frappe.ui.form.on('Productos', {
   refresh: function (frm) {
-    crearvariante()
-
-
+    crearvariante();
     frm.set_df_property('posee_variantes', 'read_only', frm.doc.variante_de != undefined)
   },
   validate(frm) {
@@ -13,29 +11,36 @@ frappe.ui.form.on('Productos', {
       frappe.throw('Esta version solo puede aceptar hasta 2 variantes')
     }
   },
+  posee_variantes: function(frm){
+    if ( cur_frm.doc.posee_variantes == 1)
+    cur_frm.clear_table('productos_precios');
+    else
+    getListaPrecios(frm);
+
+  },
   onload: function (frm) {
-    getAlmacenes(frm)
-    getListaPrecios(frm)
+    getAlmacenes(frm);
+    getListaPrecios(frm);
   },
   productos_familia: function (frm) {
     if (frm.doc.productos_familia == 'SERVICIOS') {
-      frm.set_value('esservicio', 1)
+      frm.set_value('esservicio', 1);
     }else {
-      frm.set_value('esservicio', 0)
+      frm.set_value('esservicio', 0);
     }
   }
 })
 
 frappe.ui.form.on('productos_precios', {
   precio_siniva: function (frm, cdt, cdn) {
-    const docpp = frappe.get_doc(cdt, cdn)
+    const docpp = frappe.get_doc(cdt, cdn);
     frappe.db.get_doc('Impuestos Venta', frm.doc.impuesto)
       .then(doc => {
 
-        let total = docpp.precio_siniva + (docpp.precio_siniva * doc.tarifa / 100)
-        total = roundNumber(total, 2)
-        docpp.precio = total
-        cur_frm.refresh_field('productos_precios')
+        let total = docpp.precio_siniva + (docpp.precio_siniva * doc.tarifa / 100);
+        total = roundNumber(total, 2);
+        docpp.precio = total;
+        cur_frm.refresh_field('productos_precios');
       })
   }
 
@@ -45,12 +50,12 @@ function getAlmacenes (frm) {
   if (frm.is_new()) {
     frappe.db.get_list('Almacenes',
       { fields: ['name'] }).then((res) => {
-      console.log(res)
+    
       res.forEach(function (item) {
-        frm.add_child('producto_en_almacen', { almacen: item.name  })
+        frm.add_child('producto_en_almacen', { almacen: item.name  });
       })
 
-      frm.refresh_field('producto_en_almacen')
+      frm.refresh_field('producto_en_almacen');
     })
   }
 }
@@ -59,12 +64,12 @@ function getListaPrecios (frm) {
   if (frm.is_new()) {
     frappe.db.get_list('Lista de Precios',
       { fields: ['name'] }).then((res) => {
-      console.log(res)
+   
       res.forEach(function (item) {
         frm.add_child('productos_precios', { lista_precios: item.name,  precio: 0})
       })
 
-      frm.refresh_field('productos_precios')
+      frm.refresh_field('productos_precios');
     })
   }
 }

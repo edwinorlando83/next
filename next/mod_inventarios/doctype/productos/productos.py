@@ -44,7 +44,7 @@ class Productos(Document):
                 
                 newprod = frappe.copy_doc(maestro)
                 newprod.atributo_productos = []
-                newprod.nombre = self.nombre+ "_"+atprod.atpr_abreviatura + "_"+lst.atri_abr
+                newprod.nombre = self.nombre+ "_"+atprod.atpr_abreviatura + "_"+lst.atri_valor
                 newprod.variante_de   = self.name
                 newprod.posee_variantes = False
                 newprod.atributo_valor = lst.name
