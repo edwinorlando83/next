@@ -28,9 +28,19 @@ class app_parametros_admin(Document):
 	
 	@frappe.whitelist()
 	def borrar_pruebas(self):
+		sql = """ update tabnotasCredito set docstatus=0 where sri_ambiente  <>  '2' or sri_ambiente is null """
+		frappe.db.sql(sql)
+		lstfac = frappe.db.get_list('notasCredito',{"docstatus":0})
+		for fac in lstfac:			 
+			docfac= frappe.get_doc("notasCredito",fac.name)
+			docfac.delete()		
+
+		
 		sql = """ update `tabFactura en Ventas`  set docstatus=0 where sri_ambiente  <>  '2' or sri_ambiente is null """
 		frappe.db.sql(sql)
 		lstfac = frappe.db.get_list('Factura en Ventas',{"docstatus":0})
+		 
+
 		for fac in lstfac:
 			frappe.db.delete("Kardex", {"factura_venta":fac.name}) 
 			docfac= frappe.get_doc("Factura en Ventas",fac.name)

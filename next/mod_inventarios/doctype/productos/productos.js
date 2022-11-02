@@ -7,13 +7,13 @@ frappe.ui.form.on('Productos', {
     frm.set_df_property('posee_variantes', 'read_only', frm.doc.variante_de != undefined)
   },
   validate(frm) {
-    if (frm.doc.productos_lista_variantes && frm.doc.productos_lista_variantes.length > 2) {
-      frappe.throw('Esta version solo puede aceptar hasta 2 variantes')
-    }
+    
   },
   posee_variantes: function(frm){
-    if ( cur_frm.doc.posee_variantes == 1)
+    if ( cur_frm.doc.posee_variantes == 1){
+ 
     cur_frm.clear_table('productos_precios');
+  }
     else
     getListaPrecios(frm);
 
@@ -21,6 +21,22 @@ frappe.ui.form.on('Productos', {
   onload: function (frm) {
     getAlmacenes(frm);
     getListaPrecios(frm);
+    if ( cur_frm.doc.posee_variantes == 1){
+       
+      if (frm.is_new()) {
+        cur_frm.clear_table('productos_precios');
+        frappe.db.get_list('atributo_productos',
+          { fields: ['name', 'atpr_atributos'] }).then((res) => {
+       
+          res.forEach(function (item) {
+            frm.add_child('productos_lista_variantes', { atributo_productos:item.name ,etiquetas:item.atpr_atributos ,lista_precios: 'VENTAS',  precio: 0})
+          })
+    
+          frm.refresh_field('productos_lista_variantes');
+        })
+      }
+
+    }
   },
   productos_familia: function (frm) {
     if (frm.doc.productos_familia == 'SERVICIOS') {
