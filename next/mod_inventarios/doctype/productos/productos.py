@@ -34,20 +34,21 @@ class Productos(Document):
 
     @frappe.whitelist()
     def crearvariantes( self):
-        longitud = len(self.productos_lista_variantes)
+       
         cont = 0
-        if longitud == 1:
-            atprod = frappe.get_doc("atributo_productos", self.productos_lista_variantes[0].atributo_productos) 
+        for  variante in self.productos_lista_variantes:
+            atprod = frappe.get_doc("atributo_productos", variante.atributo_productos) 
             for  lst in atprod.atributo_valor:
                 #newprod = frappe.new_doc("Productos")
-                maestro = frappe.get_doc("Productos", self.name)
-                
+                maestro = frappe.get_doc("Productos", self.name)                
                 newprod = frappe.copy_doc(maestro)
                 newprod.atributo_productos = []
-                newprod.nombre = self.nombre+ "_"+atprod.atpr_abreviatura + "_"+lst.atri_valor
+                newprod.nombre = self.nombre+ " "+atprod.atpr_abreviatura + " "+lst.atri_valor
                 newprod.variante_de   = self.name
                 newprod.posee_variantes = False
                 newprod.atributo_valor = lst.name
+                newprod.productos_precios = []
+                newprod.append("productos_precios",{"lista_precios":variante.lista_precios, "precio_siniva":variante.precio, "precio":variante.precio})
                 newprod.save()
                 cont += 1
         return  "Se ha generado " + str(cont) + " productos"

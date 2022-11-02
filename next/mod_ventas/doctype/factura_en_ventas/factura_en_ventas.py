@@ -238,11 +238,8 @@ def generarnumfac(self):
             sri_ambiente = "2"
 
         tipoComprobante='01' 
-
-        sqlnumfac="SELECT case when max(secuencial) is null then 1 else max(secuencial) + 1 end    FROM `tabFactura en Ventas` where sri_ambiente='{0}' and sri_establecimiento='{1}' and ptoemi='{2}' ".format(sri_ambiente,  sri_establecimiento,self.ptoemi)
-         
-        objnumerofac =  frappe.db.sql(sqlnumfac)
-        numerofac = str (int(objnumerofac[0][0]))     
+  
+        numerofac = getSecuencial_FAC(sri_ambiente,sri_ruc)  
 
         #doc.secuencial= numerofac
         numerofac = numerofac.zfill(9)
@@ -267,7 +264,7 @@ def generarnumfac(self):
 
         frappe.db.sql(sqlu)
         #logger.info(f"{user} accessed counter_app.update with value={value}")
-        
+        actualizar_secuencia_fac(sri_ruc,sri_ambiente)
         return  claveacceso
 
         #ruta = os.path.dirname(__file__)
@@ -370,11 +367,8 @@ def generarnumNC(doc):
             sri_ambiente = "1"
         else:
             sri_ambiente = "2"
-        tipoComprobante='04'
-        sqlnumfac="SELECT case when max(secuencial) is null then 1 else max(secuencial) + 1 end    FROM `tabnotasCredito` where sri_ambiente='{0}' and sri_establecimiento='{1}' and ptoemi='{2}' ".format(sri_ambiente, doc.sri_establecimiento,doc.ptoemi)
-         
-        objnumerofac =  frappe.db.sql(sqlnumfac)
-        numerofac = str (int(objnumerofac[0][0]))
+        tipoComprobante='04'  
+        numerofac = getSecuencial_NC(sri_ambiente,sri_ruc)
 
         doc.secuencial= numerofac
         numerofac = numerofac.zfill(9)
@@ -390,11 +384,50 @@ def generarnumNC(doc):
         claveacceso = ec.generarClaveAcesso( doc.fechaemision,tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
         doc.clavedeacceso=claveacceso
         doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
+        actualizar_secuencia_nc(sri_ambiente,sri_ruc)
         #ruta = os.path.dirname(__file__)
         #ruta = frappe.local.site
         # ruta = os.path.abspath(frappe.get_site_path("public", "files"))
         #frappe.throw(ruta)
 
+
+def getSecuencial_NC(ambiente,ruc):
+    emisor = frappe.get_doc("Emisor", ruc)
+    sec  = 0
+    if ambiente == '1':
+        sec = emisor.inicr_pruebas
+    else:
+        sec = emisor.inicr
+    if sec== 0:
+        sec = 1
+    return sec 
+
+def getSecuencial_FAC(ambiente,ruc):
+    emisor = frappe.get_doc("Emisor", ruc)
+    sec  = 0
+    if ambiente == '1':
+        sec = emisor.inifac_pruebas
+    else:
+        sec = emisor.inifac
+    if sec== 0:
+        sec = 1
+    return sec 
+
+def actualizar_secuencia_fac(ruc,ambiente):
+    emisor = frappe.get_doc("Emisor", ruc)
+    if ambiente == '1':
+        emisor.inifac_pruebas = emisor.inifac_pruebas + 1
+    else:
+        emisor.inifac = emisor.inifac+ 1
+    emisor.update()
+
+def actualizar_secuencia_nc(ruc,ambiente):
+    emisor = frappe.get_doc("Emisor", ruc)
+    if ambiente == '1':
+        emisor.inicr_pruebas = emisor.inicr_pruebas + 1
+    else:
+        emisor.inicr = emisor.inicr+ 1
+    emisor.update()
 
 
 

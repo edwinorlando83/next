@@ -26,10 +26,14 @@
   "col10001",
   "rutaxml",
   "rutafiles",
-  "inifac",
-  "inincr",
-  "section_break_21",
   "logo",
+  "secuenciales_section",
+  "inifac",
+  "inifac_pruebas",
+  "column_break_23",
+  "inicr",
+  "inicr_pruebas",
+  "section_break_21",
   "usuario",
   "emisor_usuarios"
  ],
@@ -121,14 +125,10 @@
    "read_only": 1
   },
   {
+   "default": "1",
    "fieldname": "inifac",
    "fieldtype": "Int",
-   "label": "Secuencia Inicial FACTURAS"
-  },
-  {
-   "fieldname": "inincr",
-   "fieldtype": "Int",
-   "label": "Secuencia Inicial NOTAS DE CR\u00c9DITO"
+   "label": "FACTURAS PRODUCCI\u00d3N"
   },
   {
    "fieldname": "section_break_21",
@@ -182,10 +182,37 @@
    "options": "User",
    "reqd": 1,
    "unique": 1
+  },
+  {
+   "fieldname": "secuenciales_section",
+   "fieldtype": "Section Break",
+   "label": "Secuenciales"
+  },
+  {
+   "fieldname": "column_break_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "inicr",
+   "fieldtype": "Int",
+   "label": "NOTAS DE CR\u00c9DITO PRODUCCI\u00d3N"
+  },
+  {
+   "default": "1",
+   "fieldname": "inifac_pruebas",
+   "fieldtype": "Int",
+   "label": "FACTURAS PRUEBAS"
+  },
+  {
+   "default": "1",
+   "fieldname": "inicr_pruebas",
+   "fieldtype": "Int",
+   "label": "NOTAS DE CR\u00c9DITO PRUEBAS"
   }
  ],
  "links": [],
- "modified": "2022-10-31 17:04:52.388209",
+ "modified": "2022-11-02 04:03:45.614926",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",
