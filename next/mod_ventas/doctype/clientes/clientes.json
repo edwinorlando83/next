@@ -11,17 +11,22 @@
   "ruc",
   "nombres",
   "nombre_comercial",
-  "column_break_5",
   "correo",
   "telefono",
+  "column_break_5",
   "telefonoc",
+  "cli_provincia",
+  "cli_canton",
+  "cli_parroquia",
   "direccion",
+  "sec01",
+  "cliente_contactos",
+  "sucursales_section",
+  "cliente_sucursales",
   "otra_informaci\u00f3n_section",
   "observacion",
   "lugar_trabajo",
   "direccion_trabajo",
-  "sec01",
-  "cliente_contactos",
   "sec02",
   "zona",
   "sec03",
@@ -96,7 +101,6 @@
    "reqd": 1
   },
   {
-   "collapsible": 1,
    "fieldname": "sec01",
    "fieldtype": "Section Break",
    "label": "Contactos"
@@ -181,11 +185,36 @@
    "fieldname": "direccion_trabajo",
    "fieldtype": "Data",
    "label": "Direcci\u00f3n del trabajo"
+  },
+  {
+   "fieldname": "sucursales_section",
+   "fieldtype": "Section Break",
+   "label": "Sucursales"
+  },
+  {
+   "fieldname": "cliente_sucursales",
+   "fieldtype": "Table",
+   "options": "cliente_sucursales"
+  },
+  {
+   "fieldname": "cli_provincia",
+   "fieldtype": "Select",
+   "label": "Provincia"
+  },
+  {
+   "fieldname": "cli_canton",
+   "fieldtype": "Select",
+   "label": "Cant\u00f3n"
+  },
+  {
+   "fieldname": "cli_parroquia",
+   "fieldtype": "Select",
+   "label": "Parroquia"
   }
  ],
  "image_field": "foto",
  "links": [],
- "modified": "2022-10-08 04:08:36.974109",
+ "modified": "2022-11-03 03:59:23.667630",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",

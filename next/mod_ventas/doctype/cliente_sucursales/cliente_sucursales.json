@@ -1,0 +1,71 @@
+{
+ "actions": [],
+ "autoname": "autoincrement",
+ "creation": "2022-11-03 03:49:42.637565",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "clsu_nombre",
+  "clsu_provincia",
+  "clsu_canton",
+  "clsu_parroquia",
+  "clsu_direccion",
+  "clsu_telefono"
+ ],
+ "fields": [
+  {
+   "fieldname": "clsu_nombre",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clsu_provincia",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Provincia",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clsu_canton",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Cant\u00f3n",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clsu_parroquia",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Parroquia",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clsu_direccion",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Direccion",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clsu_telefono",
+   "fieldtype": "Data",
+   "label": "Tel\u00e9fono"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2022-11-03 03:50:52.568519",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "cliente_sucursales",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
