@@ -292,6 +292,7 @@
    "default": "0",
    "fieldname": "posee_variantes",
    "fieldtype": "Check",
+   "in_standard_filter": 1,
    "label": "Posee variantes"
   },
   {
@@ -334,7 +335,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-11-01 20:31:32.429306",
+ "modified": "2022-11-03 05:52:41.000189",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
@@ -376,6 +377,7 @@
   }
  ],
  "search_fields": "codigo,unidad,codbarra",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "ASC",
  "states": [],

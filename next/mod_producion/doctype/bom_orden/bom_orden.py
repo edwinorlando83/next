@@ -1,11 +1,91 @@
 # Copyright (c) 2022, Ing. Orlando Cholota and contributors
 # For license information, please see license.txt
 
-# import frappe
+import frappe
 from frappe.model.document import Document
 from next.utilidades.utils import *
+logger = frappe.logger("next", allow_site=True, file_count=50)
+
 class bom_orden(Document):
 	def on_update(self):
 		if self.docstatus == 1:
 			for item in self.bom_orden_detalle:
 				insert_kardex( "PRODUCCIÓN", self.ordp_almacen,item.bodp_producto,item.bodp_precio, item.bodp_cantidad,item.name )
+	
+
+	@frappe.whitelist()
+	def getAtributos(self,ordp_producto ):
+		sql =""" select DISTINCT atributo_productos  from tabproductos_lista_variantes  
+ 			where parent ='{0}' """.format( ordp_producto)
+		return frappe.db.sql(sql,as_dict=False)
+	
+	@frappe.whitelist()
+	def getValoresAtributos(self,atributo):
+		sql ="""  select atri_valor  from tabatributo_valor where parent ='{0}'   order by 1 """.format(atributo)
+		return frappe.db.sql(sql,as_list=1)
+	
+
+
+	@frappe.whitelist()
+	def guardarProductos(self, ordp_producto,ordp_atributos,ordp_at1,ordp_at2,ordp_at3,ordp_at4,ordp_at5,ordp_at6,ordp_at7):
+		valores = self.getValoresAtributos(ordp_atributos) 
+		logger.info("valores - {0}".format(str(valores)))
+		frappe.logger().debug(valores)
+		self.agregar(ordp_at1,valores[0][0],ordp_producto,ordp_atributos)
+		self.agregar(ordp_at2,valores[1][0],ordp_producto,ordp_atributos)
+		self.agregar(ordp_at3,valores[2][0],ordp_producto,ordp_atributos)
+		self.agregar(ordp_at4,valores[3][0],ordp_producto,ordp_atributos)
+		self.agregar(ordp_at5,valores[4][0],ordp_producto,ordp_atributos)
+		self.agregar(ordp_at6,valores[5][0],ordp_producto,ordp_atributos)
+		self.agregar(ordp_at7,valores[6][0],ordp_producto,ordp_atributos)
+		 
+
+		 
+
+	def agregar(self,ordp_atx,talla,ordp_producto,ordp_atributos):
+		if ordp_atx > 0 :
+			existe = existeVariante(ordp_producto,ordp_atributos ,talla )
+			if existe > 0:
+				name_prod = getProductovariante(ordp_producto,ordp_atributos ,talla)
+			else:
+				name_prod = crearProducto(ordp_producto,ordp_atributos,talla)			
+			self.append("bom_orden_detalle", {"bodp_producto":name_prod, "bodp_cantidad":ordp_atx,"bodp_precio":0})			
+			self.save()
+
+def crearProducto(ordp_producto,ordp_atributos,atri_valor):
+	maestro = frappe.get_doc("Productos", ordp_producto)                
+	newprod = frappe.copy_doc(maestro)
+	newprod.atributo_productos = []
+	newprod.nombre = maestro.nombre+ " "+ ordp_atributos + " "+ atri_valor
+	newprod.variante_de   = maestro.name
+	newprod.posee_variantes = False
+	newprod.atributo_valor = atri_valor
+	newprod.productos_precios = []
+	setPrecios(newprod,maestro,ordp_atributos)
+	newprod.save()
+	return newprod.name
+
+def existeVariante(producto_padre, serie, numero):
+	sql = """  select    count(*)   from 
+	tabProductos p
+	inner join tabatributo_valor av on (p.atributo_valor = av.name)
+	where variante_de ='{0}' and  av.parent ='{1}' and atri_valor = '{2}' """.format(producto_padre, serie, numero)
+	 
+	return frappe.db.sql(sql)[0][0]
+
+def getProductovariante(producto_padre, serie, numero):
+	sql = """  select    p.name  from 
+	tabProductos p
+	inner join tabatributo_valor av on (p.atributo_valor = av.name)
+	where variante_de ='{0}' and  av.parent ='{1}' and atri_valor = '{2}' """.format(producto_padre, serie, numero)
+	return frappe.db.sql(sql)[0][0]
+
+def getPrecios(producto_padre,serie):
+	sql = """select  lista_precios , precio  
+	from tabproductos_lista_variantes 
+	where parent = '{0}'   and atributo_productos = '{1}' """.format(producto_padre,serie)
+	return frappe.db.sql(sql, as_dict = True)
+
+def setPrecios(newprod, producto_padre,serie):
+	for row in getPrecios(producto_padre,serie):
+		newprod.append("productos_precios",{"lista_precios":row.lista_precios, "precio_siniva":row.precio, "precio":row.precio})

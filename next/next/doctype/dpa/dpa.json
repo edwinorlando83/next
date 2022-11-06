@@ -1,0 +1,90 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "field:dpa_parroquia",
+ "creation": "2022-11-06 05:45:12.878123",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "dpa_provincia",
+  "dpa_canton",
+  "dpa_parroquia",
+  "dpa_nprovincia",
+  "dpa_ncanton",
+  "dpa_nparroquia"
+ ],
+ "fields": [
+  {
+   "fieldname": "dpa_provincia",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo Provincia"
+  },
+  {
+   "fieldname": "dpa_canton",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo Cant\u00f3n"
+  },
+  {
+   "fieldname": "dpa_parroquia",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo Parroquia",
+   "unique": 1
+  },
+  {
+   "fieldname": "dpa_nprovincia",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Provincia"
+  },
+  {
+   "fieldname": "dpa_ncanton",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Cant\u00f3n"
+  },
+  {
+   "fieldname": "dpa_nparroquia",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Parroquia"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2022-11-06 05:54:23.665223",
+ "modified_by": "Administrator",
+ "module": "Next",
+ "name": "dpa",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

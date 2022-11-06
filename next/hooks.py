@@ -14,6 +14,7 @@ app_license = "Software Propietario"
 error_report_email = "edwin_orlando83@hotmail.com"
 doctype_js ={"Clientes" : "public/js/utils.js",
              "Factura de Compras" : "public/js/utils.js",
+             "bom_order" : ["public/js/cmulti_select_dialog.js", "public/js/utils.js"],
              "Factura Compras Gastos" : "public/js/utils.js",
              "Proveedores" : "public/js/utils.js"}  
 

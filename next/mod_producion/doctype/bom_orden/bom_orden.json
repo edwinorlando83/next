@@ -17,6 +17,7 @@
   "ordp_observacion",
   "naming_series",
   "section_break_7",
+  "btn_agregar",
   "bom_orden_detalle",
   "amended_from"
  ],
@@ -96,12 +97,17 @@
    "fieldtype": "Table",
    "label": "bom_orden",
    "options": "bom_orden_detalle"
+  },
+  {
+   "fieldname": "btn_agregar",
+   "fieldtype": "Button",
+   "label": "Agregar por Series"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-10-09 17:15:22.570596",
+ "modified": "2022-11-05 11:53:29.859000",
  "modified_by": "Administrator",
  "module": "mod_producion",
  "name": "bom_orden",
