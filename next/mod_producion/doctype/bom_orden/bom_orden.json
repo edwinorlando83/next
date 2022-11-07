@@ -15,6 +15,7 @@
   "column_break_3",
   "ordp_fecha_entrega",
   "ordp_observacion",
+  "entregar_en",
   "naming_series",
   "section_break_7",
   "btn_agregar",
@@ -102,12 +103,17 @@
    "fieldname": "btn_agregar",
    "fieldtype": "Button",
    "label": "Agregar por Series"
+  },
+  {
+   "fieldname": "entregar_en",
+   "fieldtype": "Select",
+   "label": "Entregar en"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-05 11:53:29.859000",
+ "modified": "2022-11-07 05:25:39.456905",
  "modified_by": "Administrator",
  "module": "mod_producion",
  "name": "bom_orden",

@@ -9,6 +9,10 @@ frappe.ui.form.on('bom_orden', {
 			}
 		});
 
+		if( cur_frm.doc.ordp_cliente ){
+			getSucursales();
+		}
+
 		return new Promise((resolve) => {
 			return frappe.db.get_single_value("configuraciones_generales","cnfg_inv_tallas")
 				.then(value => {
@@ -16,11 +20,15 @@ frappe.ui.form.on('bom_orden', {
 				});
 		});
 
-
+	
 	} ,
 	btn_agregar: function (frm) {
 		showDlg();
 	},
+	ordp_cliente: function (frm) {
+		getSucursales();
+	},
+ 
 });
 
 
@@ -245,4 +253,28 @@ function guardarProductos(){
 		},
 	});
 
+}
+
+function getSucursales(){
+	frappe.call({
+		doc: cur_frm.doc,
+		freeze: true,
+		freeze_message: "Buscando...",
+		method: "getSucursales",
+		args: {
+			cliente_name: cur_frm.doc.ordp_cliente  ,
+		},
+		callback: (r) => {
+	 
+			let array  = []
+			r.message.forEach(function (item) {
+				array.push(item.clsu_nombre);
+			  }); 
+
+		 
+			  cur_frm.set_df_property("entregar_en", "options", array);
+			  cur_frm.refresh_field("entregar_en")
+		},
+	});
+	
 }

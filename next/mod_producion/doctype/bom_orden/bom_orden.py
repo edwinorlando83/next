@@ -24,7 +24,12 @@ class bom_orden(Document):
 		sql ="""  select atri_valor  from tabatributo_valor where parent ='{0}'   order by 1 """.format(atributo)
 		return frappe.db.sql(sql,as_list=1)
 	
-
+	@frappe.whitelist()
+	def getSucursales(self,cliente_name):
+		sql =""" SELECT  clsu_nombre, clsu_provincia , clsu_canton, clsu_parroquia, clsu_direccion,clsu_telefono 
+  from tabcliente_sucursales 
+	where  parent = '{0}' """.format(cliente_name)
+		return frappe.db.sql(sql,as_dict=True)
 
 	@frappe.whitelist()
 	def guardarProductos(self, ordp_producto,ordp_atributos,ordp_at1,ordp_at2,ordp_at3,ordp_at4,ordp_at5,ordp_at6,ordp_at7):
