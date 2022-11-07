@@ -36,13 +36,17 @@ class bom_orden(Document):
 		valores = self.getValoresAtributos(ordp_atributos) 
 		logger.info("valores - {0}".format(str(valores)))
 		frappe.logger().debug(valores)
+		 
 		self.agregar(ordp_at1,valores[0][0],ordp_producto,ordp_atributos)
 		self.agregar(ordp_at2,valores[1][0],ordp_producto,ordp_atributos)
 		self.agregar(ordp_at3,valores[2][0],ordp_producto,ordp_atributos)
 		self.agregar(ordp_at4,valores[3][0],ordp_producto,ordp_atributos)
 		self.agregar(ordp_at5,valores[4][0],ordp_producto,ordp_atributos)
-		self.agregar(ordp_at6,valores[5][0],ordp_producto,ordp_atributos)
-		self.agregar(ordp_at7,valores[6][0],ordp_producto,ordp_atributos)
+		if len(valores) > 5:
+			self.agregar(ordp_at6,valores[5][0],ordp_producto,ordp_atributos)
+		
+		if len(valores) > 6:
+			self.agregar(ordp_at7,valores[6][0],ordp_producto,ordp_atributos)
 		 
 
 	@frappe.whitelist()
@@ -50,7 +54,7 @@ class bom_orden(Document):
 		return generar_factura(self)	 
 
 	def agregar(self,ordp_atx,talla,ordp_producto,ordp_atributos):
-		if ordp_atx > 0 :
+		if int(ordp_atx) > 0 :
 			existe = existeVariante(ordp_producto,ordp_atributos ,talla )
 			if existe > 0:
 				name_prod = getProductovariante(ordp_producto,ordp_atributos ,talla)
