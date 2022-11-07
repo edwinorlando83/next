@@ -13,6 +13,12 @@ frappe.ui.form.on('bom_orden', {
 			getSucursales();
 		}
 
+
+		cur_frm.add_custom_button(__('Generar Factura'), function () {
+			generarfactura()
+		  });
+
+
 		return new Promise((resolve) => {
 			return frappe.db.get_single_value("configuraciones_generales","cnfg_inv_tallas")
 				.then(value => {
@@ -31,7 +37,21 @@ frappe.ui.form.on('bom_orden', {
  
 });
 
-
+function generarfactura () {
+	frappe.confirm('¿Estas seguro que deseas continuar, se va ha generar una factura?',
+	  () => {
+		frappe.call({
+		  method: 'generarfactura',
+		  doc: cur_frm.doc,
+		  freeze: true,
+		  callback: (r) => {  
+			frappe.set_route('Form', 'Factura en Ventas', r.message)
+		  }
+		})
+	  }, () => {
+		// action to perform if No is selected
+	  })
+  }
 function setEtiquetas() {
 	frappe.call({
 		doc: cur_frm.doc,

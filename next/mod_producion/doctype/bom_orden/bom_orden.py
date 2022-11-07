@@ -45,7 +45,9 @@ class bom_orden(Document):
 		self.agregar(ordp_at7,valores[6][0],ordp_producto,ordp_atributos)
 		 
 
-		 
+	@frappe.whitelist()
+	def generarfactura(self):
+		return generar_factura(self)	 
 
 	def agregar(self,ordp_atx,talla,ordp_producto,ordp_atributos):
 		if ordp_atx > 0 :
@@ -94,3 +96,50 @@ def getPrecios(producto_padre,serie):
 def setPrecios(newprod, producto_padre,serie):
 	for row in getPrecios(producto_padre,serie):
 		newprod.append("productos_precios",{"lista_precios":row.lista_precios, "precio_siniva":row.precio, "precio":row.precio})
+
+
+def generar_factura(doc):
+	existe = frappe.db.exists( "Factura en Ventas", {"bom_orden":doc.name})
+	if existe:
+		return existe
+
+	fac = frappe.new_doc("Factura en Ventas")
+	fac.estab = doc.ordp_almacen
+	fac.eslectronica = usa_facelec()
+	fac.cliente = doc.ordp_cliente
+	fac.listaprecios =  "VENTAS"
+	fac.bajarstock = 0
+	fac.bom_orden = doc.name
+	fac.saldo = 0
+	itotal=0
+
+	for pro in doc.bom_orden_detalle:
+		producto = frappe.get_doc("Productos", pro.bodp_producto)
+		itotal = itotal+ pro.bodp_precio * pro.bodp_cantidad
+		fac.append('detalles_facventas', {
+                    "producto":  pro.bodp_producto,
+                    "codigoprincipal":producto.codigo ,
+                    "codigoauxiliar":producto.codigo ,
+                    "descripcion": producto.nombre,
+                    "cantidad":pro.bodp_cantidad ,
+                    "preciounitario":pro.bodp_precio ,
+                    "descuento": 0,
+                    "preciototalsinimpuesto": pro.bodp_precio,
+                    "tarifa_iva": 0,
+                    "iva_valor": 0,
+                    "totallinea":pro.bodp_precio * pro.bodp_cantidad
+                })
+	fac.importetotal =  itotal
+	fac.iva_total  =  0.0
+	fac.totalsinimpuestos  = itotal
+	fac.totaldescuento  =  0.0
+
+	cli = frappe.get_doc("Clientes",doc.ordp_cliente)
+	correo = cli.correo
+	if not correo:
+		correo = 'sin@correo.com'
+    		
+	fac.append('infoadicional', {"nombre":"correo" , "valor": correo})
+	
+	fac.insert()
+	return fac.name

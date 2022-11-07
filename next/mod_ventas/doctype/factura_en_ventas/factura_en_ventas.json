@@ -65,7 +65,8 @@
   "sec_interno",
   "eslectronica",
   "amended_from",
-  "solicitud"
+  "solicitud",
+  "bom_orden"
  ],
  "fields": [
   {
@@ -436,12 +437,19 @@
    "label": "Solicitud",
    "options": "Solicitud",
    "read_only": 1
+  },
+  {
+   "fieldname": "bom_orden",
+   "fieldtype": "Link",
+   "label": "bom_orden",
+   "options": "bom_orden",
+   "read_only": 1
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-10-23 16:13:02.126265",
+ "modified": "2022-11-07 14:03:41.114372",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
