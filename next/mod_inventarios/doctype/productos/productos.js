@@ -23,7 +23,7 @@ frappe.ui.form.on('Productos', {
     getListaPrecios(frm);
     if ( cur_frm.doc.posee_variantes == 1){
        
-      if (frm.is_new()) {
+      /*if (frm.is_new()) {
         cur_frm.clear_table('productos_precios');
         frappe.db.get_list('atributo_productos',
           { fields: ['name', 'atpr_atributos'] }).then((res) => {       
@@ -32,7 +32,7 @@ frappe.ui.form.on('Productos', {
           });    
           frm.refresh_field('productos_lista_variantes');
         })
-      }
+      }*/
 
     }
   },

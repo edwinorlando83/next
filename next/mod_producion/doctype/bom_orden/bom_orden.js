@@ -15,7 +15,7 @@ frappe.ui.form.on('bom_orden', {
 
 
 		cur_frm.add_custom_button(__('Generar Factura'), function () {
-			generarfactura()
+			generarfactura();
 		  });
 
 
@@ -38,6 +38,10 @@ frappe.ui.form.on('bom_orden', {
 });
 
 function generarfactura () {
+	if (cur_frm.doc.docstatus==0){
+	    frappe.msgprint(__("Primero valide el pedido")); return;
+		 
+	}
 	frappe.confirm('¿Estas seguro que deseas continuar, se va ha generar una factura?',
 	  () => {
 		frappe.call({
