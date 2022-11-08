@@ -143,9 +143,9 @@ def generar_factura(doc):
                     "iva_valor": 0,
                     "totallinea":pro.bodp_precio * pro.bodp_cantidad
                 })
-	fac.importetotal =  itotal
+	fac.subtotal0 =  itotal
 	fac.iva_total  =  0.0
-	fac.totalsinimpuestos  = itotal
+	fac.totalsinimpuestos  = 0.0
 	fac.totaldescuento  =  0.0
 
 	cli = frappe.get_doc("Clientes",doc.ordp_cliente)
