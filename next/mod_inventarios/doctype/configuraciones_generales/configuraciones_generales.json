@@ -54,7 +54,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2022-11-07 20:51:00.402742",
+ "modified": "2022-11-08 07:31:59.835346",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "configuraciones_generales",
@@ -67,6 +67,16 @@
    "print": 1,
    "read": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
    "share": 1,
    "write": 1
   }
