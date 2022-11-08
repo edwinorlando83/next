@@ -32,35 +32,35 @@ class bom_orden(Document):
 		return frappe.db.sql(sql,as_dict=True)
 
 	@frappe.whitelist()
-	def guardarProductos(self, ordp_producto,ordp_atributos,ordp_at1,ordp_at2,ordp_at3,ordp_at4,ordp_at5,ordp_at6,ordp_at7):
+	def guardarProductos(self, ordp_producto,ordp_atributos,ordp_at1,ordp_at2,ordp_at3,ordp_at4,ordp_at5,ordp_at6,ordp_at7,precio):
 		valores = self.getValoresAtributos(ordp_atributos) 
 		logger.info("valores - {0}".format(str(valores)))
 		frappe.logger().debug(valores)
 		 
-		self.agregar(ordp_at1,valores[0][0],ordp_producto,ordp_atributos)
-		self.agregar(ordp_at2,valores[1][0],ordp_producto,ordp_atributos)
-		self.agregar(ordp_at3,valores[2][0],ordp_producto,ordp_atributos)
-		self.agregar(ordp_at4,valores[3][0],ordp_producto,ordp_atributos)
-		self.agregar(ordp_at5,valores[4][0],ordp_producto,ordp_atributos)
+		self.agregar(ordp_at1,valores[0][0],ordp_producto,ordp_atributos, precio)
+		self.agregar(ordp_at2,valores[1][0],ordp_producto,ordp_atributos, precio)
+		self.agregar(ordp_at3,valores[2][0],ordp_producto,ordp_atributos, precio)
+		self.agregar(ordp_at4,valores[3][0],ordp_producto,ordp_atributos, precio)
+		self.agregar(ordp_at5,valores[4][0],ordp_producto,ordp_atributos, precio)
 		if len(valores) > 5:
-			self.agregar(ordp_at6,valores[5][0],ordp_producto,ordp_atributos)
+			self.agregar(ordp_at6,valores[5][0],ordp_producto,ordp_atributos, precio)
 		
 		if len(valores) > 6:
-			self.agregar(ordp_at7,valores[6][0],ordp_producto,ordp_atributos)
+			self.agregar(ordp_at7,valores[6][0],ordp_producto,ordp_atributos, precio)
 		 
 
 	@frappe.whitelist()
 	def generarfactura(self):
 		return generar_factura(self)	 
 
-	def agregar(self,ordp_atx,talla,ordp_producto,ordp_atributos):
+	def agregar(self,ordp_atx,talla,ordp_producto,ordp_atributos, precio):
 		if int(ordp_atx) > 0 :
 			existe = existeVariante(ordp_producto,ordp_atributos ,talla )
 			if existe > 0:
 				name_prod = getProductovariante(ordp_producto,ordp_atributos ,talla)
 			else:
 				name_prod = crearProducto(ordp_producto,ordp_atributos,talla)			
-			self.append("bom_orden_detalle", {"bodp_producto":name_prod, "bodp_cantidad":ordp_atx,"bodp_precio":0})			
+			self.append("bom_orden_detalle", {"bodp_producto":name_prod, "bodp_cantidad":ordp_atx,"bodp_precio":precio})			
 			self.save()
 
 def crearProducto(ordp_producto,ordp_atributos,atri_valor):

@@ -192,7 +192,17 @@ function showDlg() {
 				"fieldtype": "Int",
 				"default": "0",
 			}
-
+			,
+			{
+				"fieldname": "column_break_255",
+				"fieldtype": "Column Break"
+			},
+			{
+				"fieldname": "precio",
+				"label": "Precio",
+				"fieldtype": "Currency",
+				"default": "0",
+			}
 		],
 		primary_action_label: 'Agregar',
 		primary_action(values) {
@@ -263,7 +273,8 @@ function guardarProductos(){
 			ordp_at4:cur_dialog.fields_dict.ordp_at4.value ,
 			ordp_at5:cur_dialog.fields_dict.ordp_at5.value ,
 			ordp_at6:cur_dialog.fields_dict.ordp_at6.value ,
-			ordp_at7:cur_dialog.fields_dict.ordp_at7.value 
+			ordp_at7:cur_dialog.fields_dict.ordp_at7.value ,
+			precio :cur_dialog.fields_dict.precio.value
 
 		},
 		method: "guardarProductos",

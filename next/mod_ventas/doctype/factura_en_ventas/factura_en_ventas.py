@@ -85,8 +85,7 @@ class FacturaenVentas(Document):
             for pro in self.detalles_facventas:
                 notac.append('detalles_notascredito', {
                     "producto":  pro.producto,
-                    "codigoprincipal":pro.codigoprincipal ,                   
-                   
+                    "codigoprincipal":pro.codigoprincipal ,                  
                     "cantidad":pro.cantidad ,
                     "preciounitario":pro.preciounitario ,
                     "descuento":pro.descuento ,
@@ -373,7 +372,7 @@ def generarnumNC(doc):
         numerofac = getSecuencial_NC(sri_ambiente,sri_ruc)
 
         doc.secuencial= numerofac
-        numerofac = numerofac.zfill(9)
+        numerofac = str(numerofac).zfill(9)
         numfac_completo = doc.sri_establecimiento +doc.ptoemi+'-'+numerofac
         serie = doc.sri_establecimiento + doc.ptoemi
       
@@ -386,6 +385,7 @@ def generarnumNC(doc):
         claveacceso = ec.generarClaveAcesso( doc.fechaemision,tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
         doc.clavedeacceso=claveacceso
         doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
+        
         actualizar_secuencia_nc(sri_ambiente,sri_ruc)
         #ruta = os.path.dirname(__file__)
         #ruta = frappe.local.site
@@ -423,8 +423,10 @@ def actualizar_secuencia_fac(ruc,ambiente):
         emisor.inifac = emisor.inifac+ 1
     emisor.save()
 
-def actualizar_secuencia_nc(ruc,ambiente):
+def actualizar_secuencia_nc(ambiente,ruc):
+ 
     emisor = frappe.get_doc("Emisor", ruc)
+    
     if ambiente == '1':
         emisor.inicr_pruebas = emisor.inicr_pruebas + 1
     else:

@@ -36,6 +36,7 @@
   "almacenes__bodegas_section",
   "producto_en_almacen",
   "precios_section",
+  "prod_costo",
   "productos_precios",
   "sec002",
   "producto_almacen",
@@ -266,7 +267,7 @@
   {
    "fieldname": "productos_precios",
    "fieldtype": "Table",
-   "label": "productos_precios",
+   "label": "Precios de Productos",
    "options": "productos_precios"
   },
   {
@@ -330,12 +331,17 @@
    "fieldname": "atrb_nombre",
    "fieldtype": "Read Only",
    "label": "Atributo"
+  },
+  {
+   "fieldname": "prod_costo",
+   "fieldtype": "Currency",
+   "label": "Costo Referencial"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-11-03 05:52:41.000189",
+ "modified": "2022-11-08 06:43:25.044613",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
