@@ -78,8 +78,7 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Nombre del Producto",
-   "reqd": 1,
-   "unique": 1
+   "reqd": 1
   },
   {
    "default": "IVA 12%",
@@ -341,7 +340,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-11-08 06:43:25.044613",
+ "modified": "2022-11-08 16:18:04.792723",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
