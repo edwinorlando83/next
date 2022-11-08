@@ -120,6 +120,7 @@ def generar_factura(doc):
 	for pro in doc.bom_orden_detalle:
 		producto = frappe.get_doc("Productos", pro.bodp_producto)
 		itotal = itotal+ pro.bodp_precio * pro.bodp_cantidad
+		impven = frappe.get_doc("Impuestos Venta",producto.impuesto)
 		fac.append('detalles_facventas', {
                     "producto":  pro.bodp_producto,
                     "codigoprincipal":producto.codigo ,
@@ -128,6 +129,7 @@ def generar_factura(doc):
                     "cantidad":pro.bodp_cantidad ,
                     "preciounitario":pro.bodp_precio ,
                     "descuento": 0,
+					"sri_iva": impven.sri_iva,
                     "preciototalsinimpuesto": pro.bodp_precio,
                     "tarifa_iva": 0,
                     "iva_valor": 0,

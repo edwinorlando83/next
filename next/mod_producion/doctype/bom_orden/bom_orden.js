@@ -78,7 +78,7 @@ function guardarPedido() {
 
 
 function showDlg() {
-
+	guardarPedido();
 	let d = new frappe.ui.Dialog({
 		title: 'Enter details',
 		fields: [
