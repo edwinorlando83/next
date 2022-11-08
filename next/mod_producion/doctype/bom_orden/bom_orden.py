@@ -147,7 +147,7 @@ def generar_factura(doc):
 	fac.iva_total  =  0.0
 	fac.totalsinimpuestos  = 0.0
 	fac.totaldescuento  =  0.0
-
+	fac.importetotal =  itotal
 	cli = frappe.get_doc("Clientes",doc.ordp_cliente)
 	correo = cli.correo
 	if not correo:
