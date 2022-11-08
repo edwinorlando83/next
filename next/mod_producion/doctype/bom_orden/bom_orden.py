@@ -60,21 +60,29 @@ class bom_orden(Document):
 				name_prod = getProductovariante(ordp_producto,ordp_atributos ,talla)
 			else:
 				name_prod = crearProducto(ordp_producto,ordp_atributos,talla)			
+			
 			self.append("bom_orden_detalle", {"bodp_producto":name_prod, "bodp_cantidad":ordp_atx,"bodp_precio":precio})			
 			self.save()
 
 def crearProducto(ordp_producto,ordp_atributos,atri_valor):
+
+
 	maestro = frappe.get_doc("Productos", ordp_producto)                
 	newprod = frappe.copy_doc(maestro)
 	newprod.atributo_productos = []
 	newprod.nombre = maestro.nombre+ " "+ ordp_atributos + " "+ atri_valor
 	newprod.variante_de   = maestro.name
 	newprod.posee_variantes = False
-	newprod.atributo_valor = atri_valor
+	newprod.atributo_valor = get_atributo_valor(ordp_atributos,atri_valor)
 	newprod.productos_precios = []
 	setPrecios(newprod,maestro,ordp_atributos)
 	newprod.save()
 	return newprod.name
+
+def get_atributo_valor(serie, talla):
+	sql = """ select  name  from tabatributo_valor  
+	where  parent = '{0}' and atri_valor ='{1}' """.format(serie,talla)
+	return frappe.db.sql(sql)[0][0]
 
 def existeVariante(producto_padre, serie, numero):
 	sql = """  select    count(*)   from 
