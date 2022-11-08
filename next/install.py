@@ -13,7 +13,13 @@ def config_app():
     frappe.db.set_value('Website Settings', None, 'disable_signup', 1)
     sql = "update tabCurrency set enabled=0 where name <> 'USD' "
     frappe.db.sql(sql)
-   
+
+    impu = frappe.new_doc("Impuestos Venta")
+    impu.nombre = "No Objeto de Impuesto"
+    impu.tarifa = 0
+    impu.sri_iva = "6"
+    impu.insert()
+
     impu = frappe.new_doc("Impuestos Venta")
     impu.nombre = "IVA 0%"
     impu.tarifa = 0.0
