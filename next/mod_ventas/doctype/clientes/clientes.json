@@ -199,7 +199,8 @@
   {
    "fieldname": "cli_provincia",
    "fieldtype": "Select",
-   "label": "Provincia"
+   "label": "Provincia",
+   "options": "\nAZUAY\nBOL\u00cdVAR\nCA\u00d1AR\nCARCHI\nCHIMBORAZO\nCOTOPAXI\nEL ORO\nESMERALDAS\nGAL\u00c1PAGOS\nGUAYAS\nIMBABURA\nLOJA\nLOS R\u00cdOS\nMANAB\u00cd\nMORONA SANTIAGO\nNAPO\nORELLANA\nPASTAZA\nPICHINCHA\nSANTA ELENA\nSANTO DOMINGO DE LOS TS\u00c1CHILAS\nSUCUMB\u00cdOS\nTUNGURAHUA\nZAMORA CHINCHIPE"
   },
   {
    "fieldname": "cli_canton",
@@ -214,7 +215,7 @@
  ],
  "image_field": "foto",
  "links": [],
- "modified": "2022-11-03 03:59:23.667630",
+ "modified": "2022-11-08 13:13:16.392630",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",
@@ -274,6 +275,5 @@
  "sort_field": "modified",
  "sort_order": "ASC",
  "states": [],
- "title_field": "nombres",
- "track_changes": 1
+ "title_field": "nombres"
 }
