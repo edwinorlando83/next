@@ -8,7 +8,10 @@
  "field_order": [
   "inventarios_section",
   "cnfg_inv_negativo",
-  "cnfg_inv_tallas"
+  "cnfg_inv_tallas",
+  "ventas_section",
+  "transporte",
+  "producto"
  ],
  "fields": [
   {
@@ -28,12 +31,30 @@
    "fieldname": "cnfg_inv_tallas",
    "fieldtype": "Check",
    "label": "Productos por tallas"
+  },
+  {
+   "fieldname": "ventas_section",
+   "fieldtype": "Section Break",
+   "label": "Ventas"
+  },
+  {
+   "default": "0",
+   "fieldname": "transporte",
+   "fieldtype": "Check",
+   "label": "Incluir transporte en facturas"
+  },
+  {
+   "depends_on": "eval:doc.transporte == 1",
+   "fieldname": "producto",
+   "fieldtype": "Link",
+   "label": "Cuenta de Transporte",
+   "options": "Productos"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2022-11-05 12:02:19.001025",
+ "modified": "2022-11-07 20:51:00.402742",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "configuraciones_generales",

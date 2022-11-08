@@ -7,17 +7,21 @@ frappe.ui.form.on('Clientes', {
 
 	},
 	validate: function (frm) {
-		var res = validarCedula(frm.doc.ruc);
-		if (res == 0 && (frm.doc.tipo_identificacion == 'RUC-04' || frm.doc.tipo_identificacion == 'CEDULA-05'))
-			frappe.throw(__("El # de cedula o ruc es incorrecto:" + frm.doc.ruc));
+		 
+		if (  frm.doc.tipo_identificacion == 'RUC-04' && frm.doc.ruc.length != 13 )
+			frappe.throw(__("El # de  ruc es incorrecto:" + frm.doc.ruc));
+
+       if (    frm.doc.tipo_identificacion == 'CEDULA-05' && frm.doc.ruc.length != 10 )
+			frappe.throw(__("El # de cedula   es incorrecto:" + frm.doc.ruc));
+
 
 	},
-	ruc: function (frm) {
-
+	cli_canton: function (frm) {
+		getParroquias();
 	}
 	,
-	telefono: function (frm) {
-
+	cli_provincia: function (frm) {
+		getCantones_frm();
 	}
 });
 
@@ -69,3 +73,38 @@ function getParroquias(frm, cdt, cdn){
 	});
 }
 
+
+function getCantones_frm( ){
+ 
+	frappe.call({
+		method: "next.next.doctype.dpa.dpa.get_cantones",
+		freeze: true,
+		freeze_message: "Buscar...",
+		args: {
+			provincia:	cur_frm.doc.cli_provincia
+		},	 
+		callback: (r) => {		
+			cur_frm.set_df_property("cli_canton", "options", r.message);	 
+			cur_frm.refresh_field("cli_canton");
+			cur_frm.set_df_property("cli_parroquia", "options", []);	 
+			cur_frm.refresh_field("cli_parroquia");	 
+		},
+	});
+}
+
+function getParroquias( ){
+	 
+	frappe.call({
+		method: "next.next.doctype.dpa.dpa.get_parroquia",
+		freeze: true,
+		freeze_message: "Buscar...",
+		args: {
+			provincia:	cur_frm.doc.cli_provincia,
+			canton:	cur_frm.doc.cli_canton
+		},	 
+		callback: (r) => {		
+			cur_frm.set_df_property("cli_parroquia", "options", r.message);	 
+			cur_frm.refresh_field("cli_parroquia");	 
+		},
+	});
+}

@@ -202,8 +202,9 @@ def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
             precio_sin_iva = 0
             ivaporcentaje = 0
         
-         
-        arr = [ precio_sin_iva , ivaporcentaje, cantidad   ]
+        impven = frappe.get_doc("Impuestos Venta",prod.impuesto);
+
+        arr = [ precio_sin_iva , ivaporcentaje, cantidad  ,impven.sri_iva  ]
         return arr
 
 
@@ -239,10 +240,11 @@ def generarnumfac(self):
 
         tipoComprobante='01' 
   
-        numerofac = getSecuencial_FAC(sri_ambiente,sri_ruc)  
+        numerofacr = getSecuencial_FAC(sri_ambiente,sri_ruc)  
+    
 
         #doc.secuencial= numerofac
-        numerofac = numerofac.zfill(9)
+        numerofac = str(numerofacr).zfill(9)
       
         numfac_completo =  sri_establecimiento + self.ptoemi +'-'+numerofac
         serie =  sri_establecimiento + self.ptoemi
@@ -419,7 +421,7 @@ def actualizar_secuencia_fac(ruc,ambiente):
         emisor.inifac_pruebas = emisor.inifac_pruebas + 1
     else:
         emisor.inifac = emisor.inifac+ 1
-    emisor.update()
+    emisor.save()
 
 def actualizar_secuencia_nc(ruc,ambiente):
     emisor = frappe.get_doc("Emisor", ruc)
@@ -427,7 +429,7 @@ def actualizar_secuencia_nc(ruc,ambiente):
         emisor.inicr_pruebas = emisor.inicr_pruebas + 1
     else:
         emisor.inicr = emisor.inicr+ 1
-    emisor.update()
+    emisor.save()
 
 
 

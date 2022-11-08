@@ -25,15 +25,16 @@
   "guiaremision",
   "salto008",
   "totaldescuento",
+  "noobjetoiva",
   "column_break_20",
   "totalsinimpuestos",
+  "subtotal0",
   "column_break_22",
   "secuencial",
   "iva_total",
+  "saldo",
   "col009",
   "importetotal",
-  "column_break_27",
-  "saldo",
   "salto009",
   "ret_iva",
   "col010",
@@ -202,13 +203,13 @@
   {
    "fieldname": "totaldescuento",
    "fieldtype": "Currency",
-   "label": "Total descuentos",
+   "label": "TOTAL DESCUENTO",
    "read_only": 1
   },
   {
    "fieldname": "totalsinimpuestos",
    "fieldtype": "Currency",
-   "label": "Total sin impuestos",
+   "label": "SUBTOTAL 12%",
    "read_only": 1
   },
   {
@@ -220,7 +221,7 @@
   {
    "fieldname": "iva_total",
    "fieldtype": "Currency",
-   "label": "IVA total",
+   "label": "IVA TOTAL",
    "read_only": 1
   },
   {
@@ -232,14 +233,14 @@
    "fieldname": "importetotal",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Importe total",
+   "label": "TOTAL",
    "read_only": 1
   },
   {
    "bold": 1,
    "fieldname": "saldo",
    "fieldtype": "Currency",
-   "label": "Saldo ",
+   "label": "SALDO",
    "read_only": 1
   },
   {
@@ -428,10 +429,6 @@
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "column_break_27",
-   "fieldtype": "Column Break"
-  },
-  {
    "fieldname": "solicitud",
    "fieldtype": "Link",
    "label": "Solicitud",
@@ -444,12 +441,26 @@
    "label": "bom_orden",
    "options": "bom_orden",
    "read_only": 1
+  },
+  {
+   "default": "0.00",
+   "fieldname": "noobjetoiva",
+   "fieldtype": "Currency",
+   "label": "SUBTOTAL NO OBJETO DE IVA",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "subtotal0",
+   "fieldtype": "Currency",
+   "label": "SUBTOTAL IVA 0%",
+   "read_only": 1
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-07 14:03:41.114372",
+ "modified": "2022-11-07 21:09:50.860680",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",

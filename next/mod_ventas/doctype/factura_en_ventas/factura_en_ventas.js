@@ -52,7 +52,7 @@ frappe.ui.form.on('Factura en Ventas', {
   ride: function (frm) {
     if (frm.doc.estado == 'AUTORIZADO') {
       openInNewTab(frm.doc.clavedeacceso)
-    }else {
+    } else {
       frappe.throw('El documento no esta Autorizado')
     }
   },
@@ -60,7 +60,7 @@ frappe.ui.form.on('Factura en Ventas', {
     if (frm.doc.estado != 'AUTORIZADO') {
       if (frm.doc.estado == 'GENERADO') {
         frappe.throw(__('VALIDE LA FACTURA'))
-      }else {
+      } else {
         frappe.call({
           doc: frm.doc,
           method: 'generarxml',
@@ -74,12 +74,12 @@ frappe.ui.form.on('Factura en Ventas', {
           }
         })
       }
-    }else {
+    } else {
       frappe.throw(__('LA FACTURA NO CONTIENE ERRORES'))
     }
   }
 })
-function openInNewTab (url) {
+function openInNewTab(url) {
   url = '/files/docelec/' + url + '.pdf'
   var win = window.open(url, '_blank')
   win.focus()
@@ -106,7 +106,7 @@ frappe.ui.form.on('detalles_facventas', {
     const doc = frappe.get_doc(cdt, cdn)
     if (doc !== undefined && doc !== null) {
       getPrecioEiva(frm, doc, cdt, cdn)
-     // stock_por_producto(frm, doc, cdt, cdn)
+      // stock_por_producto(frm, doc, cdt, cdn)
     }
   },
   detalles_facventas_remove: (frm) => {
@@ -116,7 +116,7 @@ frappe.ui.form.on('detalles_facventas', {
 
 })
 
-function getPrecioEiva (frm, doc, cdt, cdn) {
+function getPrecioEiva(frm, doc, cdt, cdn) {
   if (cur_frm.doc.listaprecios === undefined) {
     frappe.msgprint('Seleccione una lista de precios')
     return
@@ -134,6 +134,7 @@ function getPrecioEiva (frm, doc, cdt, cdn) {
         console.log(r.message)
         frappe.model.set_value(cdt, cdn, 'preciounitario', r.message[0])
         frappe.model.set_value(cdt, cdn, 'tarifa_iva', r.message[1])
+        frappe.model.set_value(cdt, cdn, 'sri_iva', r.message[3])
         cur_frm.refresh_fields()
         calcular_valores()
       }
@@ -141,7 +142,7 @@ function getPrecioEiva (frm, doc, cdt, cdn) {
   }
 }
 
-function stock_por_producto (frm, doc, cdt, cdn) {
+function stock_por_producto(frm, doc, cdt, cdn) {
   if (cur_frm.doc.listaprecios === undefined) {
     frappe.msgprint('Seleccione una lista de precios')
     return
@@ -168,43 +169,63 @@ function stock_por_producto (frm, doc, cdt, cdn) {
   }
 }
 
-function calcular_valores () {
-  var totalDescuentos = 0
-  var totalSinImpuestos = 0
-  var ImporteTotal = 0
-  var iva_total = 0
+function calcular_valores() {
+  var totalDescuentos = 0;
+  var subtotal_iva12 = 0;
+  var subtotal_iva0 = 0;
+  var subtotal_nosujiva = 0;
+  
+  var iva_total = 0;
 
   $.each(cur_frm.doc.detalles_facventas, function (i, row) {
     // calcula descuento
-    var valordescuento = 0
+    let valordescuento = 0;
+    
     if (row.desporcentaje > 0)
-      valordescuento = (row.preciounitario * row.desporcentaje) / 100
+      valordescuento = (row.preciounitario * row.desporcentaje) / 100;
+    
     row.descuento = valordescuento
-    // iva
-    var iva_valor = ((row.preciounitario - valordescuento) * row.cantidad * row.tarifa_iva) / 100
-    console.log(iva_valor)
-    row.iva_valor = roundNumber(iva_valor, 2)
+    
+    let precio_calc =   roundNumber( (row.preciounitario - valordescuento) * row.cantidad,2);
 
-    row.preciototalsinimpuesto = (row.preciounitario - valordescuento) * row.cantidad
-    row.totallinea = roundNumber(row.preciototalsinimpuesto + row.iva_valor , 2)
+    if (row.sri_iva == "6") //No Objeto de Impuesto
+    {
+      subtotal_nosujiva+=precio_calc;
+      row.iva_valor = 0;
+    }
+    else
+      if (row.sri_iva == "0") //0%
+      {
+        subtotal_iva0 += precio_calc;
+        row.iva_valor = 0;
+      }
+      else // 12% / 14%
+      {
+        let  iva_valor = (precio_calc * row.tarifa_iva) / 100;
+        row.iva_valor = roundNumber(iva_valor, 2);
+        subtotal_iva12   += precio_calc;
 
-    totalDescuentos += row.descuento
-    totalSinImpuestos += row.preciototalsinimpuesto
-    ImporteTotal += row.totallinea
-    iva_total += row.iva_valor
+      }
+
+    row.preciototalsinimpuesto = precio_calc;
+    row.totallinea = roundNumber(precio_calc + row.iva_valor, 2);
+    totalDescuentos += row.descuento;        
+    iva_total += row.iva_valor;
   })
 
-  cur_frm.doc.totaldescuento = totalDescuentos
-  cur_frm.doc.totalsinimpuestos = totalSinImpuestos
-  cur_frm.doc.iva_total = iva_total
-  cur_frm.doc.importetotal = ImporteTotal
-  ImporteTotal = roundNumber(ImporteTotal, 2)
-  cur_frm.doc.saldo = ImporteTotal
+  cur_frm.doc.totaldescuento = totalDescuentos;
+  cur_frm.doc.totalsinimpuestos = subtotal_iva12;
+  cur_frm.doc.subtotal0 = subtotal_iva0;
+  cur_frm.doc.noobjetoiva = subtotal_nosujiva;
+  cur_frm.doc.iva_total = iva_total;
+  cur_frm.doc.importetotal =roundNumber( subtotal_iva12+ subtotal_iva0+subtotal_nosujiva ,2);
+  
+  cur_frm.doc.saldo = cur_frm.doc.importetotal;
 
-  cur_frm.refresh_fields()
+  cur_frm.refresh_fields();
 }
 
-function getPuntosEmision (frm) {
+function getPuntosEmision(frm) {
   frappe.call({
     doc: frm.doc,
     method: 'getPuntoEmision',
@@ -216,7 +237,7 @@ function getPuntosEmision (frm) {
   })
 }
 
-function getDatosCliente (frm) {
+function getDatosCliente(frm) {
   if (frm.doc.cliente != undefined)
     frappe.call({
       doc: frm.doc,
@@ -230,7 +251,7 @@ function getDatosCliente (frm) {
     })
 }
 
-function usa_facelec () {
+function usa_facelec() {
   frappe.call({
     'method': 'next.utilidades.utils.usa_facelec',
     freeze: true,
@@ -244,30 +265,30 @@ function usa_facelec () {
   })
 }
 
-function generarNotaCredito () {
- // if (cur_frm.doc.docstatus == 1 && cur_frm.doc.estado == 'AUTORIZADO') {
-    cur_frm.page.add_menu_item('ANULAR FACTURA', function () {
-      frappe.confirm('¿Esta seguro de ANULAR esta factura, se generar una nota de credito?',
-        () => {
-          frappe.call({
-            doc: cur_frm.doc,
-            method: 'generarNotaCredito',
-            args: {
-              //  valor:  data.valor,
-              tipo: 'Devoluciones'
-            },
-            callback: r => {
-              console.log(r)
-              frappe.show_alert({
-                indicator: 'green',
-                message: r.message
-              })
+function generarNotaCredito() {
+  // if (cur_frm.doc.docstatus == 1 && cur_frm.doc.estado == 'AUTORIZADO') {
+  cur_frm.page.add_menu_item('ANULAR FACTURA', function () {
+    frappe.confirm('¿Esta seguro de ANULAR esta factura, se generar una nota de credito?',
+      () => {
+        frappe.call({
+          doc: cur_frm.doc,
+          method: 'generarNotaCredito',
+          args: {
+            //  valor:  data.valor,
+            tipo: 'Devoluciones'
+          },
+          callback: r => {
+            console.log(r)
+            frappe.show_alert({
+              indicator: 'green',
+              message: r.message
+            })
 
-              frappe.set_route('Form', 'notasCredito', r.message)
-            }
-          })
-        }, () => {
+            frappe.set_route('Form', 'notasCredito', r.message)
+          }
         })
-    })
- // }
+      }, () => {
+      })
+  })
+  // }
 }
