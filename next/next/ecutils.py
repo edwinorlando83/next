@@ -110,7 +110,7 @@ def genenarXmlFacturas(clave_acceso):
     fechaEmision.text = femi
 
     dirEstablecimiento = ET.SubElement(infoFactura, "dirEstablecimiento")
-    
+     
     dirEstablecimiento.text = getdirEstablecimiento(clave_acceso[24:-22])
     
     objespecial = getEspecial(ruc)
@@ -496,7 +496,7 @@ def getComprador_NC(clave_acceso):
 
 
 def getSubtotalyDesc(clave_acceso):
-    obj_select = frappe.db.sql("""SELECT totaldescuento,totalsinimpuestos,importetotal,formapago,iva_total FROM  `tabFactura en Ventas` where clavedeacceso =%s""",clave_acceso)
+    obj_select = frappe.db.sql("""SELECT totaldescuento,totalsinimpuestos + subtotal0 as totalsinimpuestos,importetotal,formapago,iva_total FROM  `tabFactura en Ventas` where clavedeacceso =%s""",clave_acceso)
     return obj_select
 
 def getSubtotalyDesc_NC(clave_acceso):
