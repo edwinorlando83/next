@@ -19,6 +19,12 @@
   "posee_variantes",
   "deshabilitado",
   "section_break_10",
+  "prod_alto",
+  "salto13",
+  "prod_ancho",
+  "salto33",
+  "prod_espesor",
+  "section_break_19",
   "marca",
   "color",
   "material",
@@ -335,12 +341,39 @@
    "fieldname": "prod_costo",
    "fieldtype": "Currency",
    "label": "Costo Referencial"
+  },
+  {
+   "fieldname": "prod_alto",
+   "fieldtype": "Data",
+   "label": "Alto"
+  },
+  {
+   "fieldname": "salto13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "prod_ancho",
+   "fieldtype": "Data",
+   "label": "Ancho"
+  },
+  {
+   "fieldname": "salto33",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "prod_espesor",
+   "fieldtype": "Data",
+   "label": "Espesor"
+  },
+  {
+   "fieldname": "section_break_19",
+   "fieldtype": "Section Break"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-11-08 16:18:04.792723",
+ "modified": "2022-11-09 05:28:52.412572",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
