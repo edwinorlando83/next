@@ -467,7 +467,7 @@ def getdirEstablecimiento(estab):
     
     obj_direst = frappe.db.sql(sqldirest )
     if not obj_direst:
-        frappe.throw("No se ha establecido la dirección del Almacén o establecimiento " + estab )
+        frappe.throw("No se ha establecido la dirección del Almacén o establecimiento ==> " + estab )
     sri_direst = obj_direst[0][0]
     return sri_direst
 

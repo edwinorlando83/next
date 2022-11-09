@@ -19,6 +19,7 @@
   "firmaelectronica",
   "clave_firma",
   "contribuyente",
+  "regimen",
   "col101",
   "obligado",
   "tipo_ambiente",
@@ -209,10 +210,15 @@
    "fieldname": "inicr_pruebas",
    "fieldtype": "Int",
    "label": "NOTAS DE CR\u00c9DITO PRUEBAS"
+  },
+  {
+   "fieldname": "regimen",
+   "fieldtype": "Data",
+   "label": "R\u00e9gimen"
   }
  ],
  "links": [],
- "modified": "2022-11-02 04:03:45.614926",
+ "modified": "2022-11-09 03:33:35.589469",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",
