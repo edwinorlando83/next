@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "naming_series:",
  "creation": "2019-04-19 12:02:19.639173",
@@ -215,7 +216,7 @@
  ],
  "image_field": "foto",
  "links": [],
- "modified": "2022-11-08 13:13:16.392630",
+ "modified": "2022-11-09 10:46:50.378028",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",

@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "naming_series:",
  "creation": "2019-04-19 11:41:34.313202",
@@ -373,7 +374,7 @@
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-11-09 05:28:52.412572",
+ "modified": "2022-11-09 10:47:10.614526",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
