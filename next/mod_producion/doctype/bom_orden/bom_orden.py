@@ -138,10 +138,10 @@ def generar_factura(doc):
                     "preciounitario":pro.bodp_precio ,
                     "descuento": 0,
 					"sri_iva": impven.sri_iva,
-                    "preciototalsinimpuesto": pro.bodp_precio,
+                    "preciototalsinimpuesto":  pro.bodp_precio * pro.bodp_cantidad,
                     "tarifa_iva": 0,
                     "iva_valor": 0,
-                    "totallinea":pro.bodp_precio * pro.bodp_cantidad
+                    "totallinea":pro.bodp_precio * pro.bodp_cantidad  
                 })
 	fac.subtotal0 =  itotal
 	fac.iva_total  =  0.0
