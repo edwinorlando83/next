@@ -165,8 +165,14 @@
    "options": "plandecuentas"
   }
  ],
- "links": [],
- "modified": "2022-11-12 11:31:48.821375",
+ "links": [
+  {
+   "link_doctype": "Factura de Compras",
+   "link_fieldname": "proveedor",
+   "table_fieldname": "name"
+  }
+ ],
+ "modified": "2022-11-12 13:05:10.420927",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Proveedores",
