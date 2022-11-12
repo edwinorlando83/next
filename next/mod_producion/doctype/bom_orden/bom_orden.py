@@ -51,7 +51,11 @@ class bom_orden(Document):
 
 	@frappe.whitelist()
 	def generarfactura(self):
-		return generar_factura(self)	 
+		return generar_factura(self)
+
+	@frappe.whitelist()
+	def generarNc(self):
+		return generar_Nc(self)		 
 
 	def agregar(self,ordp_atx,talla,ordp_producto,ordp_atributos, precio):
 		if int(ordp_atx) > 0 :
@@ -111,16 +115,20 @@ def setPrecios(newprod, producto_padre,serie):
 
 
 def generar_factura(doc):
-	existe = frappe.db.exists( "Factura en Ventas", {"bom_orden":doc.name})
-	if existe:
-		return existe
+	existesol = frappe.db.exists( "Solicitud", {"bom_orden":doc.name})
+	if existesol:
+		return {"existe":"SI", "name":existesol , "doc":"Solicitud", "msg":"Esta Orden de producción ya tienen una Nota de Venta / Otros Egresos"} 
+	
+	existefac = frappe.db.exists( "Factura en Ventas", {"bom_orden":doc.name})
+	if existefac:
+		return {"existe":"SI", "name":existefac , "doc":"Factura en Ventas", "msg":"Esta Orden de producción ya tiene una FACTURA"} 
 
 	fac = frappe.new_doc("Factura en Ventas")
 	fac.estab = doc.ordp_almacen
-	fac.eslectronica = usa_facelec()
+	fac.eslectronica = usa_facelec() 
 	fac.cliente = doc.ordp_cliente
-	fac.listaprecios =  "VENTAS"
-	fac.bajarstock = 0
+	fac.listaprecios =   doc.listaprecios
+	fac.bajarstock = 1
 	fac.bom_orden = doc.name
 	fac.saldo = 0
 	itotal=0
@@ -156,4 +164,54 @@ def generar_factura(doc):
 	fac.append('infoadicional', {"nombre":"correo" , "valor": correo})
 	
 	fac.insert()
-	return fac.name
+	return {"existe":"NO","doc":"Factura en Ventas", "name":fac.name , "msg":"Se ha generado una Factura"} 
+	 
+
+
+def generar_Nc(doc):
+	existesol = frappe.db.exists( "Solicitud", {"bom_orden":doc.name})
+	if existesol:
+		return {"existe":"SI", "doc":"Solicitud", "name":existesol , "msg":"Esta Orden de producción ya tienen una Nota de Venta / Otros Egresos"} 
+	
+	existefac = frappe.db.exists( "Factura en Ventas", {"bom_orden":doc.name})
+	if existefac:
+		return {"existe":"SI", "doc":"Factura en Ventas", "name":existefac , "msg":"Esta Orden de producción ya tiene una FACTURA"} 
+
+
+	fac = frappe.new_doc("Solicitud")
+	fac.estab = doc.ordp_almacen
+	fac.tipo = "OTROS" 
+	fac.cliente = doc.ordp_cliente
+	fac.listaprecios =  doc.listaprecios
+	fac.bajarstock = 1
+	fac.bom_orden = doc.name
+	fac.saldo = 0
+	itotal=0
+
+	for pro in doc.bom_orden_detalle:
+		producto = frappe.get_doc("Productos", pro.bodp_producto)
+		itotal = itotal+ pro.bodp_precio * pro.bodp_cantidad
+		impven = frappe.get_doc("Impuestos Venta",producto.impuesto)
+		fac.append('detalle_solicitudcred', {
+                    "producto":  pro.bodp_producto,
+                    "codigoprincipal":producto.codigo ,
+                    "codigoauxiliar":producto.codigo ,
+                    "descripcion": producto.nombre,
+                    "cantidad":pro.bodp_cantidad ,
+                    "preciounitario":pro.bodp_precio ,
+                    "descuento": 0,
+					"sri_iva": impven.sri_iva,
+                    "preciototalsinimpuesto":  pro.bodp_precio * pro.bodp_cantidad,
+                    "tarifa_iva": 0,
+                    "iva_valor": 0,
+                    "totallinea":pro.bodp_precio * pro.bodp_cantidad  
+                })
+	fac.subtotal0 =  itotal
+	fac.iva_total  =  0.0
+	fac.totalsinimpuestos  = 0.0
+	fac.totaldescuento  =  0.0
+	fac.importetotal =  itotal
+	 
+	
+	fac.insert()
+	return {"existe":"NO","doc":"Solicitud", "name":fac.name , "msg":"Se ha generado una Nota de Venta u Otros Egresos"} 

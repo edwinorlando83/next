@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}}]",
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes Egresos\",\"col\":4}}]",
  "creation": "2022-10-03 15:41:26.219979",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -10,24 +10,6 @@
  "idx": 0,
  "label": "modventas",
  "links": [
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Reportes",
-   "link_count": 1,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "reporte_ventas",
-   "link_count": 0,
-   "link_to": "reporte_ventas",
-   "link_type": "Report",
-   "onboard": 0,
-   "type": "Link"
-  },
   {
    "hidden": 0,
    "is_query_report": 0,
@@ -103,9 +85,47 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reportes Egresos",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Facturas Electr\u00f3nicas Emitidas",
+   "link_count": 0,
+   "link_to": "reporte_ventas",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Otros Egresos Emitidos",
+   "link_count": 0,
+   "link_to": "reporte_ventas_nv",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Todos los Egresos",
+   "link_count": 0,
+   "link_to": "reporte_ventas_todos",
+   "link_type": "Report",
+   "onboard": 1,
+   "type": "Link"
   }
  ],
- "modified": "2022-10-23 06:16:55.053016",
+ "modified": "2022-11-12 06:34:18.661606",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "modventas",

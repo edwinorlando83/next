@@ -59,7 +59,7 @@ frappe.ui.form.on('Solicitud', {
     getPuntosEmision(frm)
   }
 
-})
+}) 
 function generarfactura () {
   frappe.confirm('¿Estas seguro que deseas continuar?',
     () => {
@@ -118,73 +118,117 @@ function getPuntosEmision (frm) {
 
 frappe.ui.form.on('detalle_solicitudcred', {
   cantidad: function (frm, cdt, cdn) {
-    calculosTotales()
+    const doc = frappe.get_doc(cdt, cdn)
+
+    calcular_valores()
   },
+  preciounitario: function (frm, cdt, cdn) {
+    const doc = frappe.get_doc(cdt, cdn)
+
+    calcular_valores()
+  },
+
   desporcentaje: function (frm, cdt, cdn) {
     const doc = frappe.get_doc(cdt, cdn)
-    calculosTotales()
+
+    calcular_valores()
   },
 
   producto: function (frm, cdt, cdn) {
     const doc = frappe.get_doc(cdt, cdn)
     if (doc !== undefined && doc !== null) {
       getPrecioEiva(frm, doc, cdt, cdn)
+      // stock_por_producto(frm, doc, cdt, cdn)
     }
+  },
+  detalle_solicitudcred_remove: (frm) => {
+
+    calcular_valores()
   }
-})
-function calculosTotales () {
-  var t_total = 0
-  var _totaldescuento = 0
-  var _totalsinimpuestos = 0
-  var _iva_total = 0
-  var _importetotal = 0
+
+});
+
+
+function calcular_valores() {
+  var totalDescuentos = 0;
+  var subtotal_iva12 = 0;
+  var subtotal_iva0 = 0;
+  var subtotal_nosujiva = 0;
+  
+  var iva_total = 0;
+
   $.each(cur_frm.doc.detalle_solicitudcred, function (i, row) {
-    var valordescuento = 0
-    if (row.desporcentaje)
-      valordescuento = (row.preciounitario * row.desporcentaje) / 100
-    row.descuento = roundNumber(valordescuento, 4)
-   // var ivavalor = ((row.preciounitario - valordescuento) * row.cantidad * row.tarifa_iva) / 100
-   var ivavalor = 0;   
-   row.iva_valor = roundNumber(ivavalor, 4)
-    row.preciototalsinimpuesto = (row.preciounitario - valordescuento) * row.cantidad
-    row.totallinea = row.preciototalsinimpuesto + row.iva_valor
-    _totaldescuento += row.descuento
-    _totalsinimpuestos += row.preciototalsinimpuesto
-    _iva_total += row.iva_valor
-    _importetotal += row.totallinea
+    // calcula descuento
+    let valordescuento = 0;
+    
+    if (row.desporcentaje > 0)
+      valordescuento = (row.preciounitario * row.desporcentaje) / 100;
+    
+    row.descuento = valordescuento
+    
+    let precio_calc =   roundNumber( (row.preciounitario - valordescuento) * row.cantidad,2);
+
+    if (row.sri_iva == "6") //No Objeto de Impuesto
+    {
+      subtotal_nosujiva+=precio_calc;
+      row.iva_valor = 0;
+    }
+    else
+      if (row.sri_iva == "0") //0%
+      {
+        subtotal_iva0 += precio_calc;
+        row.iva_valor = 0;
+      }
+      else // 12% / 14%
+      {
+        let  iva_valor = (precio_calc * row.tarifa_iva) / 100;
+        row.iva_valor = roundNumber(iva_valor, 2);
+        subtotal_iva12   += precio_calc;
+
+      }
+
+    row.preciototalsinimpuesto = precio_calc;
+    row.totallinea = roundNumber(precio_calc + row.iva_valor, 2);
+    totalDescuentos += row.descuento;        
+    iva_total += row.iva_valor;
   })
-  cur_frm.refresh_field('detalle_solicitudcred')
-  cur_frm.doc.totaldescuento = _totaldescuento
-  cur_frm.doc.totalsinimpuestos = _totalsinimpuestos
-  cur_frm.doc.iva_total = _iva_total
-  cur_frm.doc.importetotal = _importetotal
-  cur_frm.doc.saldo = _importetotal
 
-  cur_frm.refresh_field('totaldescuento')
-  cur_frm.refresh_field('totalsinimpuestos')
-  cur_frm.refresh_field('iva_total')
-  cur_frm.refresh_field('importetotal')
-  cur_frm.refresh_field('saldo')
+  cur_frm.doc.totaldescuento = totalDescuentos;
+  cur_frm.doc.totalsinimpuestos = subtotal_iva12;
+  cur_frm.doc.subtotal0 = subtotal_iva0;
+  cur_frm.doc.noobjetoiva = subtotal_nosujiva;
+  cur_frm.doc.iva_total = iva_total;
+  cur_frm.doc.importetotal =roundNumber( subtotal_iva12+ subtotal_iva0+subtotal_nosujiva ,2);
+  
+  cur_frm.doc.saldo = cur_frm.doc.importetotal;
+
+  cur_frm.refresh_fields();
 }
-
-function getPrecioEiva (frm, doc, cdt, cdn) {
+function getPrecioEiva(frm, doc, cdt, cdn) {
   if (cur_frm.doc.listaprecios === undefined) {
     frappe.msgprint('Seleccione una lista de precios')
     return
   }
-
   if (doc.producto !== undefined && doc.producto !== null) {
     frappe.call({
       method: 'next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.getPrecioEiva',
-      args: { inproducto: doc.producto, listaPrecio: frm.doc.listaprecios,
+      freeze: true,
+      args: {
+        inproducto: doc.producto,
+        listaPrecio: cur_frm.doc.listaprecios,
         inalmacen: cur_frm.doc.estab
       },
       callback: r => {
-        frappe.model.set_value(cdt, cdn, 'tarifa_iva', 0)
+        console.log(r.message)
         frappe.model.set_value(cdt, cdn, 'preciounitario', r.message[0])
-
-        calculosTotales()
+        frappe.model.set_value(cdt, cdn, 'tarifa_iva', r.message[1])
+        frappe.model.set_value(cdt, cdn, 'sri_iva', r.message[3])
+        cur_frm.refresh_fields()
+        calcular_valores()
       }
     })
   }
 }
+
+
+ 

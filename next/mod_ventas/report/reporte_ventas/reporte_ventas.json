@@ -32,6 +32,12 @@
    "width": 0
   },
   {
+   "fieldname": "subtotal0",
+   "fieldtype": "Currency",
+   "label": "Subtotal 0%",
+   "width": 0
+  },
+  {
    "fieldname": "iva_total",
    "fieldtype": "Currency",
    "label": "Iva",
@@ -41,7 +47,7 @@
    "fieldname": "importetotal",
    "fieldtype": "Currency",
    "label": "Total",
-   "width": 0
+   "width": 120
   }
  ],
  "creation": "2022-07-05 16:33:02.696325",
@@ -52,13 +58,13 @@
  "filters": [],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2022-07-05 17:24:19.818027",
+ "modified": "2022-11-12 06:24:28.338055",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "reporte_ventas",
  "owner": "Administrator",
  "prepared_report": 0,
- "query": "select  v.estab , v.ncliente, v.num_fac ,v.fechaemision, v.totalsinimpuestos, v.iva_total, v.importetotal \r\n from `tabFactura en Ventas`  v where v.docstatus=1",
+ "query": "select  v.estab , v.ncliente, v.num_fac ,v.fechaemision, v.totalsinimpuestos, v.subtotal0 , v.iva_total, v.importetotal \r\n from `tabFactura en Ventas`  v where v.docstatus=1",
  "ref_doctype": "Factura en Ventas",
  "report_name": "reporte_ventas",
  "report_type": "Query Report",

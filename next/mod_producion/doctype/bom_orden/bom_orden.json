@@ -11,6 +11,7 @@
   "ordp_cliente",
   "ordp_nombrecliente",
   "ordp_almacen",
+  "listaprecios",
   "ordp_estado",
   "column_break_3",
   "ordp_fecha_entrega",
@@ -47,7 +48,7 @@
   {
    "fieldname": "ordp_cliente",
    "fieldtype": "Link",
-   "label": "C\u00f3digo Cliente",
+   "label": "Cliente",
    "options": "Clientes"
   },
   {
@@ -67,6 +68,7 @@
    "fetch_from": "ordp_cliente.nombres",
    "fieldname": "ordp_nombrecliente",
    "fieldtype": "Read Only",
+   "hidden": 1,
    "label": "Nombre Cliente"
   },
   {
@@ -108,12 +110,19 @@
    "fieldname": "entregar_en",
    "fieldtype": "Select",
    "label": "Entregar en"
+  },
+  {
+   "fieldname": "listaprecios",
+   "fieldtype": "Link",
+   "label": "Lista de Precios",
+   "options": "Lista de Precios",
+   "reqd": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-07 05:25:39.456905",
+ "modified": "2022-11-12 04:46:32.184485",
  "modified_by": "Administrator",
  "module": "mod_producion",
  "name": "bom_orden",

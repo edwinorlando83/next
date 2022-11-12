@@ -13,10 +13,12 @@ frappe.ui.form.on('bom_orden', {
 			getSucursales();
 		}
 
-
+		cur_frm.add_custom_button(__('Generar Nota Venta'), function () {
+			generarNv();
+		  }).css({'background-color':'#0B50FC','font-weight': 'bold' , 'color':'white'});
 		cur_frm.add_custom_button(__('Generar Factura'), function () {
 			generarfactura();
-		  });
+		  }).css({'background-color':'#FCC60B','font-weight': 'bold' , 'color':'black'});
 
 
 		return new Promise((resolve) => {
@@ -36,7 +38,28 @@ frappe.ui.form.on('bom_orden', {
 	},
  
 });
+function generarNv () {
+	if (cur_frm.doc.docstatus==0){
+	    frappe.msgprint(__("Primero valide el pedido")); return;
+		 
+	}
+	frappe.confirm('¿Estas seguro que deseas continuar, se va ha generar una Nota de venta u Otros Egresos?',
+	  () => {
+		frappe.call({
+		  method: 'generarNc',
+		  doc: cur_frm.doc,
+		  freeze: true,
+		  callback: (r) => {  
+			if (r.message.existe == 'SI')
+			   frappe.msgprint(r.message.msg);
 
+			frappe.set_route('Form', r.message.doc , r.message.name)
+		  }
+		})
+	  }, () => {
+		// action to perform if No is selected
+	  })
+  }
 function generarfactura () {
 	if (cur_frm.doc.docstatus==0){
 	    frappe.msgprint(__("Primero valide el pedido")); return;
@@ -49,7 +72,12 @@ function generarfactura () {
 		  doc: cur_frm.doc,
 		  freeze: true,
 		  callback: (r) => {  
-			frappe.set_route('Form', 'Factura en Ventas', r.message)
+			if (r.message.existe == 'SI')
+			
+			   frappe.msgprint(r.message.msg);
+
+
+			frappe.set_route('Form', r.message.doc  , r.message.name)
 		  }
 		})
 	  }, () => {
