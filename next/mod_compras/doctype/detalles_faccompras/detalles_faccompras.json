@@ -1,6 +1,7 @@
 {
  "actions": [],
- "creation": "2019-05-03 17:23:15.063030",
+ "creation": "2022-11-12 11:47:45.791908",
+ "default_view": "List",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -8,18 +9,28 @@
   "producto",
   "nproducto",
   "codigoprincipal",
-  "descripcion",
   "cantidad",
   "preciounitario",
   "col001",
+  "desporcentaje",
   "descuento",
   "preciototalsinimpuesto",
-  "tarifa_iva",
+  "totallinea",
+  "section_break_11",
+  "impuesto_venta",
+  "column_break_15",
+  "sri_iva",
+  "column_break_151",
   "iva_valor",
-  "totallinea"
+  "tarifa_iva",
+  "stok_producto",
+  "esservicio",
+  "stock_section",
+  "html_stock"
  ],
  "fields": [
   {
+   "columns": 2,
    "fieldname": "producto",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -28,26 +39,33 @@
    "reqd": 1
   },
   {
+   "fetch_from": "producto.nombre",
+   "fieldname": "nproducto",
+   "fieldtype": "Read Only",
+   "hidden": 1,
+   "label": "Producto Nombre"
+  },
+  {
+   "columns": 3,
+   "fetch_from": "producto.codigo",
    "fieldname": "codigoprincipal",
    "fieldtype": "Data",
    "label": "C\u00f3digo Principal",
    "read_only": 1
   },
   {
-   "fieldname": "descripcion",
-   "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Descripci\u00f3n"
-  },
-  {
+   "columns": 1,
    "default": "1",
    "fieldname": "cantidad",
    "fieldtype": "Float",
    "in_list_view": 1,
    "label": "Cantidad",
-   "reqd": 1
+   "non_negative": 1,
+   "reqd": 1,
+   "width": "10px"
   },
   {
+   "columns": 1,
    "fieldname": "preciounitario",
    "fieldtype": "Currency",
    "in_list_view": 1,
@@ -59,12 +77,19 @@
    "fieldtype": "Column Break"
   },
   {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "desporcentaje",
+   "fieldtype": "Currency",
+   "label": "% Desc"
+  },
+  {
+   "columns": 1,
    "default": "0",
    "fieldname": "descuento",
    "fieldtype": "Currency",
-   "in_list_view": 1,
    "label": "Descuento",
-   "reqd": 1
+   "read_only": 1
   },
   {
    "fieldname": "preciototalsinimpuesto",
@@ -73,37 +98,81 @@
    "read_only": 1
   },
   {
-   "fieldname": "tarifa_iva",
-   "fieldtype": "Float",
-   "hidden": 1,
-   "label": "tarifa",
-   "read_only": 1
-  },
-  {
-   "fieldname": "iva_valor",
-   "fieldtype": "Float",
-   "label": "Iva Valor",
-   "read_only": 1
-  },
-  {
+   "columns": 1,
    "fieldname": "totallinea",
-   "fieldtype": "Data",
+   "fieldtype": "Currency",
    "in_list_view": 1,
    "label": "Total",
    "read_only": 1
   },
   {
-   "fetch_from": "producto.nombre",
-   "fieldname": "nproducto",
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "producto.impuesto",
+   "fieldname": "impuesto_venta",
+   "fieldtype": "Link",
+   "label": "Impuestos Venta",
+   "options": "Impuestos Venta",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sri_iva",
    "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Nombre Producto",
+   "label": "C\u00f3digo SRI",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_151",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 1,
+   "fieldname": "iva_valor",
+   "fieldtype": "Currency",
+   "label": "Iva Valor",
    "read_only": 1
+  },
+  {
+   "fieldname": "tarifa_iva",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "tarifa"
+  },
+  {
+   "fieldname": "stok_producto",
+   "fieldtype": "Float",
+   "hidden": 1,
+   "label": "stok_producto"
+  },
+  {
+   "default": "0",
+   "fetch_from": "producto.esservicio",
+   "fieldname": "esservicio",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "esservicio"
+  },
+  {
+   "fieldname": "stock_section",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "fieldname": "html_stock",
+   "fieldtype": "HTML"
   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2022-06-24 16:58:44.118047",
+ "modified": "2022-11-12 11:49:44.451038",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "detalles_faccompras",
@@ -112,5 +181,6 @@
  "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "track_changes": 1
 }

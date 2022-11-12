@@ -28,11 +28,15 @@
   "detalles_faccompras",
   "salto008",
   "totaldescuento",
-  "totalsinimpuestos",
-  "iva_total",
+  "noobjetoiva",
   "col009",
-  "importetotal",
+  "totalsinimpuestos",
+  "subtotal0",
+  "column_break_27",
+  "iva_total",
   "saldo",
+  "column_break_29",
+  "importetotal",
   "salto010",
   "clavedeacceso",
   "sec011",
@@ -126,13 +130,13 @@
   {
    "fieldname": "totaldescuento",
    "fieldtype": "Currency",
-   "label": "Total Descuentos",
+   "label": "TOTAL DESCUENTO",
    "read_only": 1
   },
   {
    "fieldname": "totalsinimpuestos",
    "fieldtype": "Currency",
-   "label": "Total Sin Impuestos",
+   "label": "SUBTOTAL 12%",
    "read_only": 1
   },
   {
@@ -150,14 +154,14 @@
    "fieldname": "importetotal",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Importe Total",
+   "label": "TOTAL",
    "read_only": 1
   },
   {
    "fieldname": "saldo",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "Saldo ",
+   "label": "SALDO",
    "read_only": 1
   },
   {
@@ -260,12 +264,32 @@
    "label": "Factura Aplica",
    "mandatory_depends_on": "eval:doc.tipo_comprobante=='04 - Nota de cr\u00e9dito'  ||\r\ndoc.tipo_comprobante=='05 - Nota de d\u00e9bito'",
    "options": "Factura de Compras"
+  },
+  {
+   "fieldname": "noobjetoiva",
+   "fieldtype": "Currency",
+   "label": "SUBTOTAL NO OBJETO DE IVA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "subtotal0",
+   "fieldtype": "Currency",
+   "label": "SUBTOTAL IVA 0%",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_27",
+   "fieldtype": "Column Break"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-12 11:33:02.060739",
+ "modified": "2022-11-12 12:02:38.154755",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",

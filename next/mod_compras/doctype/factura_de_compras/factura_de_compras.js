@@ -33,86 +33,112 @@ frappe.ui.form.on("Factura de Compras", {
   }
 });
 frappe.ui.form.on("detalles_faccompras", {
-  cantidad: function(frm, cdt, cdn) {
-    const doc = frappe.get_doc(cdt, cdn);
-    calculaPrecioTotalxLinea(doc, cdt, cdn);
+  cantidad: function (frm, cdt, cdn) {
+    const doc = frappe.get_doc(cdt, cdn)
+
+    calcular_valores()
   },
-  descuento: function(frm, cdt, cdn) {
-    const doc = frappe.get_doc(cdt, cdn);
-    calculaPrecioTotalxLinea(doc, cdt, cdn);
-  },
-  preciounitario: function(frm, cdt, cdn) {
-    const doc = frappe.get_doc(cdt, cdn);
-    calculaPrecioTotalxLinea(doc, cdt, cdn);
+  preciounitario: function (frm, cdt, cdn) {
+    const doc = frappe.get_doc(cdt, cdn)
+
+    calcular_valores()
   },
 
-  producto: function(frm, cdt, cdn) {
-    const doc = frappe.get_doc(cdt, cdn);
-    if(doc != undefined && doc.producto != undefined )
-    getPrecioEiva(frm, doc.producto, cdt, cdn);
+  desporcentaje: function (frm, cdt, cdn) {
+    const doc = frappe.get_doc(cdt, cdn)
+
+    calcular_valores()
+  },
+
+  producto: function (frm, cdt, cdn) {
+    const doc = frappe.get_doc(cdt, cdn)
+    if (doc !== undefined && doc !== null) {
+      getPrecioEiva(frm, doc, cdt, cdn)
+      // stock_por_producto(frm, doc, cdt, cdn)
+    }
+  },
+  detalles_facventas_remove: (frm) => {
+
+    calcular_valores()
   }
 });
-
-function calculaPrecioTotalxLinea(doc, cdt, cdn) {
-  var cantidad = doc.cantidad;
-  
-  var preciounitario = doc.preciounitario;
-  var descuento = doc.descuento;
-  var tarifa_iva = 0;
-  var iva_valor = 0;
-  if( cur_frm.doc.tipo_comprobante !='02 - Nota o boleta de venta')
-  {
-    tarifa_iva = doc.tarifa_iva;
-    iva_valor = ((preciounitario - descuento) * cantidad * tarifa_iva) / 100;
-    iva_valor =  roundNumber(iva_valor,2);
-  
-  }
-
-
-  var preciototalsinimpuesto = (preciounitario - descuento) * cantidad;
-  var totallinea = preciototalsinimpuesto + iva_valor;
  
 
-  frappe.model.set_value(cdt, cdn, "totallinea", totallinea);
-  frappe.model.set_value(cdt, cdn, "iva_valor", iva_valor);
-  frappe.model.set_value(
-    cdt,
-    cdn,
-    "preciototalsinimpuesto",
-    preciototalsinimpuesto
-  );
-
+function calcular_valores() {
   var totalDescuentos = 0;
-  var totalSinImpuestos = 0;
-  var ImporteTotal = 0;
+  var subtotal_iva12 = 0;
+  var subtotal_iva0 = 0;
+  var subtotal_nosujiva = 0;
+  
   var iva_total = 0;
-  $.each(frmCompras.doc["detalles_faccompras"], function(i, row) {
-    totalDescuentos += row.descuento;
-    totalSinImpuestos += row.preciototalsinimpuesto;
-    ImporteTotal += row.totallinea;
-    iva_total += iva_valor;
-  });
 
-  frmCompras.doc.totaldescuento = totalDescuentos;
-  frmCompras.doc.totalsinimpuestos = totalSinImpuestos;
-  frmCompras.doc.iva_total = iva_total;
-  frmCompras.doc.importetotal =     ImporteTotal ;
-  frmCompras.doc.saldo =   ImporteTotal ;
-  frmCompras.refresh_fields();
+  $.each(cur_frm.doc.detalles_faccompras, function (i, row) {
+    // calcula descuento
+    let valordescuento = 0;
+    
+    if (row.desporcentaje > 0)
+      valordescuento = (row.preciounitario * row.desporcentaje) / 100;
+    
+    row.descuento = valordescuento
+    
+    let precio_calc =   roundNumber( (row.preciounitario - valordescuento) * row.cantidad,2);
+
+    if (row.sri_iva == "6") //No Objeto de Impuesto
+    {
+      subtotal_nosujiva+=precio_calc;
+      row.iva_valor = 0;
+    }
+    else
+      if (row.sri_iva == "0") //0%
+      {
+        subtotal_iva0 += precio_calc;
+        row.iva_valor = 0;
+      }
+      else // 12% / 14%
+      {
+        let  iva_valor = (precio_calc * row.tarifa_iva) / 100;
+        row.iva_valor = roundNumber(iva_valor, 2);
+        subtotal_iva12   += precio_calc;
+
+      }
+
+    row.preciototalsinimpuesto = precio_calc;
+    row.totallinea = roundNumber(precio_calc + row.iva_valor, 2);
+    totalDescuentos += row.descuento;        
+    iva_total += row.iva_valor;
+  })
+
+  cur_frm.doc.totaldescuento = totalDescuentos;
+  cur_frm.doc.totalsinimpuestos = subtotal_iva12;
+  cur_frm.doc.subtotal0 = subtotal_iva0;
+  cur_frm.doc.noobjetoiva = subtotal_nosujiva;
+  cur_frm.doc.iva_total = iva_total;
+  cur_frm.doc.importetotal =roundNumber( subtotal_iva12+ subtotal_iva0+subtotal_nosujiva ,2);
+  
+  cur_frm.doc.saldo = cur_frm.doc.importetotal;
+
+  cur_frm.refresh_fields();
 }
 
-function getPrecioEiva(frm, inproducto, cdt, cdn) {
-  frappe.call({
-    method:
-      "next.mod_ventas.doctype.factura_en_ventas.factura_en_ventas.getIvaTarifa",
-    args: {
-      inproducto: inproducto
-    },
-    callback: r => {
-     
-      frappe.model.set_value(cdt, cdn, "tarifa_iva", r.message);
-    }
-  });
+function getPrecioEiva(frm, doc, cdt, cdn) {
+  
+  if (doc.producto !== undefined && doc.producto !== null) {
+    frappe.call({
+      method: 'next.mod_compras.doctype.factura_de_compras.factura_de_compras.getPrecioEiva',
+      freeze: true,
+      args: {
+        inproducto: doc.producto        
+      },
+      callback: r => {
+        console.log(r.message)
+        frappe.model.set_value(cdt, cdn, 'preciounitario', r.message[0])
+        frappe.model.set_value(cdt, cdn, 'tarifa_iva', r.message[1])
+        frappe.model.set_value(cdt, cdn, 'sri_iva', r.message[3])
+        cur_frm.refresh_fields()
+        calcular_valores()
+      }
+    })
+  }
 }
 
 function validadNumerofactura(num_fac) {

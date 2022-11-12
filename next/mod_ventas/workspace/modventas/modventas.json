@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes Egresos\",\"col\":4}}]",
+ "content": "[{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Factura Electr\u00f3nica\",\"col\":3}},{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes Egresos\",\"col\":4}}]",
  "creation": "2022-10-03 15:41:26.219979",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -10,64 +10,6 @@
  "idx": 0,
  "label": "modventas",
  "links": [
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Maestros",
-   "link_count": 5,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Clientes",
-   "link_count": 0,
-   "link_to": "Clientes",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Facturas",
-   "link_count": 0,
-   "link_to": "Factura en Ventas",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Lista de Precios",
-   "link_count": 0,
-   "link_to": "frmproductos_precios",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "CXC Iniciales",
-   "link_count": 0,
-   "link_to": "cuentasxcobrar",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "notasCredito",
-   "link_count": 0,
-   "link_to": "notasCredito",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
   {
    "hidden": 0,
    "is_query_report": 0,
@@ -123,9 +65,67 @@
    "link_type": "Report",
    "onboard": 1,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Maestros",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Clientes",
+   "link_count": 0,
+   "link_to": "Clientes",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Facturaci\u00f3n Electr\u00f3nica",
+   "link_count": 0,
+   "link_to": "Factura en Ventas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de Precios",
+   "link_count": 0,
+   "link_to": "frmproductos_precios",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CXC Iniciales",
+   "link_count": 0,
+   "link_to": "cuentasxcobrar",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "notasCredito",
+   "link_count": 0,
+   "link_to": "notasCredito",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-11-12 06:34:18.661606",
+ "modified": "2022-11-12 12:05:40.380324",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "modventas",
@@ -135,6 +135,14 @@
  "quick_lists": [],
  "roles": [],
  "sequence_id": 2.0,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "color": "Orange",
+   "doc_view": "New",
+   "label": "Crear Factura Electr\u00f3nica",
+   "link_to": "Factura en Ventas",
+   "type": "DocType"
+  }
+ ],
  "title": "modventas"
 }

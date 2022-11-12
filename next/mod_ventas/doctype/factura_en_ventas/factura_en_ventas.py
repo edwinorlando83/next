@@ -123,8 +123,8 @@ class FacturaenVentas(Document):
                 clavedeacceso =  generarnumfac (self)
                 ec.genenarXmlFacturas(clavedeacceso)   
                 
-            if self.pagoefectivo == 1:
-                registarCobro(self)
+            
+            registarCobro(self)
  
 
     def before_insert (doc):
@@ -297,14 +297,16 @@ def generarnumfacNoElectronica(doc):
    
 
 
-def registarCobro(doc):
-    if doc.pagoefectivo == 1:
+def registarCobro(indoc):
+    
+    if indoc.pagoefectivo == 1:
+        doc = frappe.get_doc("Factura en Ventas",indoc.name)
+
         rc = frappe.new_doc("Registro de Cobros")
         rc.tipo = "FACTURA"
         rc.fecha = datetime.datetime.now()
         rc.descripcion ="Pago en EFECTIVO de la factura: " + doc.num_fac
-        rc.clientes = doc.cliente
-        
+        rc.clientes = doc.cliente        
         rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad":doc.importetotal  })
         rc.append("detallepago_fac_ventas", {"factura":doc.name ,
             "totalfactura":doc.importetotal ,
@@ -313,7 +315,7 @@ def registarCobro(doc):
         rc.insert()
         rc.docstatus = 1
         rc.save()
-        doc.saldo = 0
+        indoc.saldo = 0
        
 
 def RegistarSalidaProductos(doc):

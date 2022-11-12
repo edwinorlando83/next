@@ -25,6 +25,20 @@ class FacturadeCompras(Document):
      
 
  
+@frappe.whitelist()
+def getPrecioEiva( inproducto  ):    
+
+        prod = frappe.get_doc("Productos",inproducto)
+        
+        precio_sin_iva =  0.0
+               
+        cantidad = 0  
+        
+        impven = frappe.get_doc("Impuestos Venta",prod.impuesto)
+        ivaporcentaje = impven.tarifa 
+
+        arr = [ precio_sin_iva , ivaporcentaje, cantidad  ,impven.sri_iva  ]
+        return arr
 
 def RegistarIngresoProductos(doc):
     if doc.docstatus==1 and doc.incrementarstock == 1:
