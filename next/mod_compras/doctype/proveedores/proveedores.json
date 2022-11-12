@@ -170,9 +170,14 @@
    "link_doctype": "Factura de Compras",
    "link_fieldname": "proveedor",
    "table_fieldname": "name"
+  },
+  {
+   "link_doctype": "Registro de Pagos",
+   "link_fieldname": "proveedores",
+   "table_fieldname": "name"
   }
  ],
- "modified": "2022-11-12 13:05:10.420927",
+ "modified": "2022-11-12 13:12:07.025836",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Proveedores",
