@@ -166,10 +166,11 @@
   }
  ],
  "links": [],
- "modified": "2022-08-11 11:16:07.274210",
+ "modified": "2022-11-12 11:31:48.821375",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Proveedores",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -198,8 +199,10 @@
   }
  ],
  "search_fields": "ruc,nombres,nombrecomercial",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "title_field": "nombres",
  "track_changes": 1
 }

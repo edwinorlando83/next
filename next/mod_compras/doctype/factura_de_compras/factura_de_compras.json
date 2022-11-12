@@ -12,8 +12,8 @@
   "tipo_comprobante",
   "forma_pago",
   "comentario",
-  "estab",
   "col1",
+  "estab",
   "nproveedor",
   "num_fac",
   "fecha_caducidad",
@@ -53,7 +53,7 @@
   {
    "fieldname": "proveedor",
    "fieldtype": "Link",
-   "label": "Id. de Proveedor",
+   "label": "Proveedor",
    "options": "Proveedores",
    "reqd": 1,
    "width": "100"
@@ -203,9 +203,9 @@
    "fetch_from": "proveedor.nombres",
    "fieldname": "nproveedor",
    "fieldtype": "Read Only",
+   "hidden": 1,
    "in_list_view": 1,
-   "label": "Raz\u00f3n Social",
-   "read_only": 1
+   "label": "Raz\u00f3n Social"
   },
   {
    "fieldname": "sec_interno",
@@ -265,10 +265,11 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-09-01 05:38:59.394461",
+ "modified": "2022-11-12 11:33:02.060739",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -300,5 +301,6 @@
  "search_fields": "nproveedor,importetotal",
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "track_changes": 1
 }

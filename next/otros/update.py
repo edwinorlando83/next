@@ -1,5 +1,6 @@
 import frappe
 
+# bench --site decorparquet.lexie.click execute next.otros.update.addprecioProducto
 # bench --site nextweb execute next.otros.update.addprecioProducto
 def addprecioProducto():
     lstprecios = frappe.db.get_list("Productos")
