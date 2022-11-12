@@ -215,8 +215,17 @@
   }
  ],
  "image_field": "foto",
- "links": [],
- "modified": "2022-11-12 04:02:52.433866",
+ "links": [
+  {
+   "link_doctype": "Factura en Ventas",
+   "link_fieldname": "cliente"
+  },
+  {
+   "link_doctype": "Registro de Cobros",
+   "link_fieldname": "clientes"
+  }
+ ],
+ "modified": "2022-11-12 13:16:16.816948",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",
