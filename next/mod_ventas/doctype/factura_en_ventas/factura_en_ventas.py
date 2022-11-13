@@ -43,6 +43,8 @@ class FacturaenVentas(Document):
         notac.totalsinimpuestos = self.totalsinimpuestos
         notac.iva_total= self.iva_total
         notac.importetotal= self.importetotal
+        notac.noobjetoiva= self.noobjetoiva
+        notac.subtotal0= self.subtotal0
         notac.saldo=  self.saldo     
         notac.numdocmodificado = self.sri_establecimiento + "-"+ self.ptoemi+"-"+ str(self.secuencial).zfill(9)
         femix = (self.clavedeacceso[0:-47] + '/' + self.clavedeacceso[2:-45] + '/' + self.clavedeacceso[4:-41])

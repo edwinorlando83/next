@@ -20,6 +20,7 @@
   "clave_firma",
   "contribuyente",
   "regimen",
+  "extra",
   "col101",
   "obligado",
   "tipo_ambiente",
@@ -215,10 +216,15 @@
    "fieldname": "regimen",
    "fieldtype": "Data",
    "label": "R\u00e9gimen"
+  },
+  {
+   "fieldname": "extra",
+   "fieldtype": "Data",
+   "label": "Informaci\u00f3n Extra"
   }
  ],
  "links": [],
- "modified": "2022-11-09 03:33:35.589469",
+ "modified": "2022-11-13 11:46:05.783262",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",
