@@ -304,7 +304,7 @@
   },
   {
    "fieldname": "subtotal0",
-   "fieldtype": "Data",
+   "fieldtype": "Currency",
    "label": "SUBTOTAL IVA 0%",
    "read_only": 1
   },
@@ -317,7 +317,7 @@
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-13 12:02:58.073124",
+ "modified": "2022-11-13 12:47:59.849591",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",
