@@ -86,16 +86,22 @@ class FacturaenVentas(Document):
         else:
             for pro in self.detalles_facventas:
                 notac.append('detalles_notascredito', {
-                    "producto":  pro.producto,
-                    "codigoprincipal":pro.codigoprincipal ,                  
-                    "cantidad":pro.cantidad ,
-                    "preciounitario":pro.preciounitario ,
-                    "descuento":pro.descuento ,
-                    "preciototalsinimpuesto": pro.preciototalsinimpuesto,
-                    "tarifa_iva": pro.tarifa_iva,
-                    "iva_valor": pro.iva_valor,
-                    "totallinea":pro.totallinea
+                     "producto": pro.producto  ,
+                "nproducto": pro.nproducto  ,
+                "codigoprincipal": pro.codigoprincipal  ,
+                "cantidad": pro.cantidad  ,
+                "preciounitario": pro.preciounitario  ,
+                "desporcentaje": pro.desporcentaje  ,
+                "descuento": pro.descuento  ,
+                "preciototalsinimpuesto": pro.preciototalsinimpuesto  ,
+                "totallinea": pro.totallinea  ,
+                "impuesto_venta": pro.impuesto_venta  ,
+                "sri_iva": pro.sri_iva  ,
+                "iva_valor": pro.iva_valor  ,
+                "tarifa_iva": pro.tarifa_iva  ,
+                "esservicio": pro.esservicio  ,
                 })
+ 
 
         notac.insert()
         return notac.name
