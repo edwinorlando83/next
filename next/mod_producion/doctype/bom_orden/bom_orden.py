@@ -139,6 +139,7 @@ def generar_factura(doc):
 		impven = frappe.get_doc("Impuestos Venta",producto.impuesto)
 		fac.append('detalles_facventas', {
                     "producto":  pro.bodp_producto,
+					 "nproducto":  producto.nombre,
                     "codigoprincipal":producto.codigo ,
                     "codigoauxiliar":producto.codigo ,
                     "descripcion": producto.nombre,

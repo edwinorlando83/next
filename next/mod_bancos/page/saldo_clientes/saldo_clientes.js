@@ -20,7 +20,7 @@ frappe.pages['saldo_clientes'].on_page_load = function (wrapper) {
 			fieldname: "clientes",
 			reqd: 1,
 			change: function () {
-				 
+
 				if (entidad.get_value()) {
 					show_entidad_info(entidad.get_value());
 					getsaldo(entidad.get_value());
@@ -31,8 +31,8 @@ frappe.pages['saldo_clientes'].on_page_load = function (wrapper) {
 	});
 	entidad.refresh();
 }
-function getsaldo (inentidad ) {
-	
+function getsaldo(inentidad) {
+
 	frappe.call({
 		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.getSaldoCLiente",
 		args: {
@@ -40,21 +40,21 @@ function getsaldo (inentidad ) {
 		},
 		freeze: true,
 		callback: function (r) {
-			 
+
 			if (r.message == undefined) {
 				data = ''
-			 
+
 			}
 			else {
-				
+
 				drawDataSaldo(r.message);
 			}
 
 		}
 	});
 }
- function show_entidad_info (inentidad ) {
-	 lstCuotas = [];
+function show_entidad_info(inentidad) {
+	lstCuotas = [];
 	frappe.call({
 		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.get_saldo_otros_egresos",
 		args: {
@@ -62,51 +62,49 @@ function getsaldo (inentidad ) {
 		},
 		freeze: true,
 		callback: function (r) {
- 
+
 			if (r.message == undefined) {
 				data = ''
 				//drawError()
 			}
 			else {
 
-				 lstCuotas =  r.message ;
-				 
+				lstCuotas = r.message;
+
 				drawData(r.message);
 			}
 
 		}
 	});
 }
-function calcularPago(){
-	 let suma =0.0;
-	 lstCutasapagar=[];
-	 lstCuotas.forEach((row) => {		 
-		 let val1 = $('#'+row.name).val();
-		if (val1)
-			{
-				valor_ = parseFloat(val1) ;
-				if( valor_ != 0)
-				{
-					suma+=valor_;	
-					let fila = {"name":row.name , "valor":valor_}		
-					lstCutasapagar.push(fila);		
-				}
-			}	  
-	 
+function calcularPago() {
+	let suma = 0.0;
+	lstCutasapagar = [];
+	lstCuotas.forEach((row) => {
+		let val1 = $('#' + row.name).val();
+		if (val1) {
+			valor_ = parseFloat(val1);
+			if (valor_ != 0) {
+				suma += valor_;
+				let fila = { "name": row.name, "valor": valor_ }
+				lstCutasapagar.push(fila);
+			}
+		}
+
 	});
-     let smg =  formatMoney(suma, ".", ",")
-	 $('#lbl_apagar').html(smg)
+	let smg = formatMoney(suma, ".", ",")
+	$('#lbl_apagar').html(smg)
 
 }
 function drawDataSaldo(datos) {
 
 	let html = `<div class="alert alert-warning">
 	  Cliente: <b> ${datos.cliente.nombres} </b>  CI/RUC: <b> ${datos.cliente.ruc} </b>
-	 Saldo total:$ ${formatMoney(datos.saldo, ".", ",") } 
+	 Saldo total:$ ${formatMoney(datos.saldo, ".", ",")} 
 	
 	</div> `;
 	me.page.main.find(".divResultadosaldo").html(html);
-	
+
 }
 function drawData(datos) {
 	let html = `<table id='tbl_cuotas' class="GeneratedTable">
@@ -128,16 +126,16 @@ function drawData(datos) {
 	 
 	   `;
 	let mostar = false;
-	let sumac=0;
-	let sumaatrasado=0;
-	
+	let sumac = 0;
+	let sumaatrasado = 0;
+
 	datos.forEach((row) => {
 		mostar = true;
-		sumac+=row.saldo;
-		var color ='';
+		sumac += row.saldo;
+		var color = '';
 		if (row.atrasado == 'SI') {
-			color='style="background-color:#E74C3C" ';
-			sumaatrasado+=row.saldo;
+			color = 'style="background-color:#E74C3C" ';
+			sumaatrasado += row.saldo;
 		}
 		html += `<tr ${color}  >
 		 
@@ -166,19 +164,19 @@ function drawData(datos) {
 
 	if (mostar)
 		me.page.main.find(".divResultado").html(html);
-		else{
-			me.page.main.find(".divResultado").html('<div class="alert alert-warning">No hay datos</div>');
-		}
+	else {
+		me.page.main.find(".divResultado").html('<div class="alert alert-warning">No hay datos</div>');
+	}
 }
-function iradoc(doc){
-	window.open('solicitud/'+doc,'_blank');
+function iradoc(doc) {
+	window.open('solicitud/' + doc, '_blank');
 }
-function copiarvalor(control, valor){
-	$('#'+control).val(parseFloat(valor));
- 
+function copiarvalor(control, valor) {
+	$('#' + control).val(parseFloat(valor));
+
 }
-function abonar( ){
-	if ( entidad.get_value().trim().length == 0 ) {
+function abonar() {
+	if (entidad.get_value().trim().length == 0) {
 		frappe.msgprint("Seleccione un cliente");
 		return;
 	}
@@ -198,66 +196,67 @@ function abonar( ){
 				fieldname: 'num_recivo',
 				fieldtype: 'Data',
 				default: '',
-			} 
+			}
 		],
 		primary_action_label: 'Aceptar',
 		primary_action(values) {
 
-			if(values.valor <=0){
+			if (values.valor <= 0) {
 				frappe.msgprint("El valor debe ser mayor a cero");
 				return;
 			}
-			abonarsw(values);	
-			 
+			abonarsw(values);
+
 			d.hide();
 		}
 	});
-	
+
 	d.show();
 
 
 }
 
-function abonar_2(){
-	let msg=` <b> A pagar </b> `;
+function abonar_2() {
+
+	console.log(lstCutasapagar);
+	let msg = ` <b> A pagar </b> `;
 	lstCutasapagar.forEach((row) => {
-	 
-    msg+= '<div>' + row.valor+'</div>';
+
+		msg += '<div>' + row.valor + '</div>';
 	});
 	let d = new frappe.ui.Dialog({
 		title: 'Enter details',
 		fields: [
-			{				 
+			{
 				fieldname: 'mensaje',
 				fieldtype: 'HTML'
-				 
-				 
+
 			},
 			{
 				label: '# Recivo',
 				fieldname: 'num_recivo',
 				fieldtype: 'Data',
 				default: '',
-			} 
+			}
 		],
 		primary_action_label: 'Aceptar',
 		primary_action(values) {
 
-			if(values.valor <=0){
+			if (values.valor <= 0) {
 				frappe.msgprint("El valor debe ser mayor a cero");
 				return;
 			}
-			abonarsw(values);	
-			
+			abonarsw(values,lstCutasapagar);
+
 			d.hide();
 		}
 	});
 	d.fields_dict.mensaje.$wrapper.append(msg);
 	d.show();
-	
+
 }
-function abonarsw(values){
- 
+function abonarsw(values,lstCutasapagar) {
+
 
 	let nrecivo = '';
 	if (values.num_recivo != undefined) {
@@ -268,8 +267,8 @@ function abonarsw(values){
 		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.abonar",
 		args: {
 			cliente: entidad.get_value(),
-			valor : values.valor,
-			num_recivo:nrecivo
+			valores: lstCutasapagar,
+			num_recivo: nrecivo
 		},
 		freeze: true,
 		callback: function (r) {
@@ -283,12 +282,12 @@ function abonarsw(values){
 					"&name=" + encodeURIComponent(r.message) +
 					"&format=" + encodeURIComponent('f_recivo') +
 					"&no_letterhead=0"));
-			
+
 			if (!w1) {
-						frappe.msgprint(__("Please enable pop-ups"));
-						return;
-					}
-			
+				frappe.msgprint(__("Please enable pop-ups"));
+				return;
+			}
+
 		}
 	});
 

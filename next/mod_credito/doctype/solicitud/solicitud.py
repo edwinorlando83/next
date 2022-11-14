@@ -99,9 +99,12 @@ def generar_factura(doc):
 	fac.iva_total  =  doc.iva_total
 	fac.totalsinimpuestos  =  doc.totalsinimpuestos
 	fac.totaldescuento  =  doc.totaldescuento
+	
 	for pro in doc.detalle_solicitudcred:
+		producto = frappe.get_doc("Productos", pro.bodp_producto)
 		fac.append('detalles_facventas', {
                     "producto":  pro.producto,
+					 "nproducto":  producto.nombre,
                     "codigoprincipal":pro.codigoprincipal ,
                     "codigoauxiliar":pro.codigoauxiliar ,
                     "descripcion": pro.descripcion,

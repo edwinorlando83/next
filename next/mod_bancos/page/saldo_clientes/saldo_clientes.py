@@ -1,5 +1,6 @@
 import frappe
 import datetime
+import json
 
 @frappe.whitelist()
 def get_saldo_otros_egresos(cliente):
@@ -22,7 +23,8 @@ def getSaldoCLiente(cliente):
 
 
 @frappe.whitelist()
-def abonar(cliente,valor,num_recivo):
+def abonar(cliente,valores,num_recivo):
+        
         txt=''
         if not num_recivo:
             txt = " #recivo: {0}".format(num_recivo)
@@ -32,20 +34,17 @@ def abonar(cliente,valor,num_recivo):
         rc.fecha = datetime.datetime.now()
         rc.descripcion ="PAGO DE CUOTAS "  + txt 
         rc.clientes = cliente        
+        total = 0
+        jsonvalores = json.loads(valores)
+        for rw in jsonvalores:
+           
+            rc.append("detalle_cuotas_cobros", {"cliente_deudas":rw["name"] ,"valor_pagado":float(rw["valor"] ) })
+            total += float(rw["valor"])
+            
+        rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad":float(total)  })
 
-        rc.append("detalle_pagos", {"tipo":"EFECTIVO" ,"cantidad":float(valor)  })
-        tmpvalor = float(valor)
-        lstdeudas = get_saldo_otros_egresos(cliente)
-        for deuda in lstdeudas:            
-            if deuda.saldo <= tmpvalor:
-                rc.append("detalle_cuotas_cobros", {"cliente_deudas":deuda.name ,"valor_pagado":deuda.saldo })
-                tmpvalor = tmpvalor - deuda.saldo
-            else:
-                if tmpvalor > 0:
-                    rc.append("detalle_cuotas_cobros", {"cliente_deudas":deuda.name ,"valor_pagado":tmpvalor })
-                    tmpvalor = 0
-            if tmpvalor == 0:
-                break      
+ 
+     
         rc.insert()
         rc.docstatus = 1
         rc.save()

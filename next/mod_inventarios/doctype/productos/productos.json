@@ -20,7 +20,7 @@
   "posee_variantes",
   "deshabilitado",
   "section_break_10",
-  "prod_alto",
+  "prod_largo",
   "salto13",
   "prod_ancho",
   "salto33",
@@ -345,11 +345,6 @@
    "label": "Costo Referencial"
   },
   {
-   "fieldname": "prod_alto",
-   "fieldtype": "Data",
-   "label": "Alto"
-  },
-  {
    "fieldname": "salto13",
    "fieldtype": "Column Break"
   },
@@ -370,12 +365,17 @@
   {
    "fieldname": "section_break_19",
    "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "prod_largo",
+   "fieldtype": "Data",
+   "label": "Largo"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-11-12 06:15:50.837089",
+ "modified": "2022-11-14 05:08:36.587696",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

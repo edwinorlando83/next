@@ -95,7 +95,7 @@ def updateSaldoCuotas(self):
 		sql_rc =""" update  `tabRegistro de Cobros` set descripcion='{0}' where name ='{1}' """.format(descripcion,self.name)
 		frappe.db.sql(sql_rc)
 
-	sql =""" select distinct solicitud from tabdetalle_cuotas_cobros tcc  where parent ='{0}' """.format(self.parent)
+	sql =""" select distinct solicitud from tabdetalle_cuotas_cobros tcc  where parent ='{0}' """.format(self.name)
 	res = frappe.db.sql(sql, as_dict=True)
 	for rw in res:
 		doc = frappe.get_doc("Solicitud", rw.solicitud )

@@ -192,6 +192,10 @@ def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
         obj_precio_lista = frappe.db.sql(sql,as_dict=1)
 
         prod = frappe.get_doc("Productos",inproducto)
+        largo = prod.prod_largo or " "
+        ancho  = prod.prod_ancho or " "
+        espesor  = prod.prod_espesor or " "
+        nombrepod = prod.nombre + " "+ espesor + " "+  ancho + " "+  largo
         if prod.esservicio == 0:
             cantidad = 99999
         else:
@@ -211,7 +215,7 @@ def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
         
         impven = frappe.get_doc("Impuestos Venta",prod.impuesto)
 
-        arr = [ precio_sin_iva , ivaporcentaje, cantidad  ,impven.sri_iva  ]
+        arr = [ precio_sin_iva , ivaporcentaje, cantidad  ,impven.sri_iva  , nombrepod ]
         return arr
 
 

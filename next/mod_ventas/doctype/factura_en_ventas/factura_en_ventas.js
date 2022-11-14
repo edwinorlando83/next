@@ -140,11 +140,12 @@ function getPrecioEiva(frm, doc, cdt, cdn) {
       },
       callback: r => {
         console.log(r.message)
-        frappe.model.set_value(cdt, cdn, 'preciounitario', r.message[0])
-        frappe.model.set_value(cdt, cdn, 'tarifa_iva', r.message[1])
-        frappe.model.set_value(cdt, cdn, 'sri_iva', r.message[3])
-        cur_frm.refresh_fields()
-        calcular_valores()
+        frappe.model.set_value(cdt, cdn, 'preciounitario', r.message[0]);
+        frappe.model.set_value(cdt, cdn, 'tarifa_iva', r.message[1]);
+        frappe.model.set_value(cdt, cdn, 'sri_iva', r.message[3]);
+        frappe.model.set_value(cdt, cdn, 'nproducto', r.message[4]);
+        cur_frm.refresh_fields();
+        calcular_valores();
       }
     })
   }

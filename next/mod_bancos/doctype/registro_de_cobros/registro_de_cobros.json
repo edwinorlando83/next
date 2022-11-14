@@ -12,6 +12,7 @@
   "col001",
   "nombre_cliente",
   "fecha",
+  "totalcobro",
   "sec004",
   "registro_cobros_cxc_iniciales",
   "cargo",
@@ -21,7 +22,6 @@
   "solicitud",
   "sec002",
   "detalle_pagos",
-  "totalcobro",
   "amended_from",
   "emisor"
  ],
@@ -123,6 +123,7 @@
    "reqd": 1
   },
   {
+   "default": "0",
    "fieldname": "totalcobro",
    "fieldtype": "Currency",
    "in_list_view": 1,
@@ -163,10 +164,11 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-09-06 03:56:43.952166",
+ "modified": "2022-11-14 06:02:24.239956",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "Registro de Cobros",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -199,5 +201,6 @@
  "search_fields": "clientes",
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "track_changes": 1
 }
