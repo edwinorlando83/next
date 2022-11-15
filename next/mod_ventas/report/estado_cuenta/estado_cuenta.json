@@ -1,0 +1,23 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2022-11-14 14:45:34.769346",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2022-11-15 07:40:47.158924",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "estado_cuenta",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "select 'FACTURA-ELECTRONICA' as  \"Tipo:Data:180\"    ,\r\nv.estab  \"# Almacen:Data:120\" ,\r\nv.ncliente \"# Cliente:Data:240\" ,  \r\nv.num_fac   \"# Factura:Data:180\" ,\r\nv.fechaemision  \"Fecha:Date:120\"  , \r\n \r\nv.importetotal  \"Total:Currency:140\",   \r\nv.saldo  \"Saldo:Currency:140\" \r\n from `tabFactura en Ventas`  v where v.docstatus=1 and saldo > 0 and cliente =%(p_cliente)s\r\n union \r\n  select v.tipo,   v.estab , v.razon_social , v.name ,v.fechaemision,\r\n   v.importetotal  , v.saldo \r\n from  tabSolicitud    v where v.docstatus=1 and saldo > 0 and cliente =%(p_cliente)s",
+ "ref_doctype": "Factura en Ventas",
+ "report_name": "estado_cuenta",
+ "report_type": "Query Report",
+ "roles": []
+}

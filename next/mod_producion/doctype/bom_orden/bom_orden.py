@@ -74,7 +74,7 @@ def crearProducto(ordp_producto,ordp_atributos,atri_valor):
 	maestro = frappe.get_doc("Productos", ordp_producto)                
 	newprod = frappe.copy_doc(maestro)
 	newprod.atributo_productos = []
-	newprod.nombre = maestro.nombre+ " "+ ordp_atributos + " "+ atri_valor
+	newprod.nombre = maestro.nombre + " "+ atri_valor
 	newprod.variante_de   = maestro.name
 	newprod.posee_variantes = False
 	newprod.atributo_valor = get_atributo_valor(ordp_atributos,atri_valor)
