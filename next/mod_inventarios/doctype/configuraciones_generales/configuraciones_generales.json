@@ -11,7 +11,9 @@
   "cnfg_inv_tallas",
   "ventas_section",
   "transporte",
-  "producto"
+  "producto",
+  "notas_de_cr\u00e9dito",
+  "producto_desc"
  ],
  "fields": [
   {
@@ -49,12 +51,23 @@
    "fieldtype": "Link",
    "label": "Cuenta de Transporte",
    "options": "Productos"
+  },
+  {
+   "fieldname": "producto_desc",
+   "fieldtype": "Link",
+   "label": "Cuenta Descuento en Ventas",
+   "options": "Productos"
+  },
+  {
+   "fieldname": "notas_de_cr\u00e9dito",
+   "fieldtype": "Section Break",
+   "label": "Notas de cr\u00e9dito"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2022-11-08 07:31:59.835346",
+ "modified": "2022-11-21 13:04:39.912313",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "configuraciones_generales",

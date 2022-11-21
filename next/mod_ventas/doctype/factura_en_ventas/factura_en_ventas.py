@@ -28,7 +28,7 @@ class FacturaenVentas(Document):
           ec.genenarXmlFacturas(self.clavedeacceso)
     
     @frappe.whitelist()
-    def generarNotaCredito(self, tipo):
+    def generarNotaCredito(self, tipo,valor):
         notac = frappe.new_doc("notasCredito")
         notac.fechaemision = self.fechaemision
         notac.tipo = tipo
@@ -40,12 +40,7 @@ class FacturaenVentas(Document):
         notac.sri_establecimiento = self.sri_establecimiento
         generarnumNC(notac)      
         notac.totaldescuento =0.0
-        notac.totalsinimpuestos = self.totalsinimpuestos
-        notac.iva_total= self.iva_total
-        notac.importetotal= self.importetotal
-        notac.noobjetoiva= self.noobjetoiva
-        notac.subtotal0= self.subtotal0
-        notac.saldo=  self.saldo     
+         
         notac.numdocmodificado = self.sri_establecimiento + "-"+ self.ptoemi+"-"+ str(self.secuencial).zfill(9)
         femix = (self.clavedeacceso[0:-47] + '/' + self.clavedeacceso[2:-45] + '/' + self.clavedeacceso[4:-41])
         notac.fechaemisiondocsustento = femix
@@ -59,31 +54,44 @@ class FacturaenVentas(Document):
              })
 
         if "Descuentos en Ventas" == tipo:
-            ncdescuento= frappe.db.sql(""" select   c.name,codigo,codigoaux ,iv.tarifa from  tabCargos c inner join `tabImpuestos Venta` iv on( c.impuesto = iv.name )  where ncdescuento =1 """ )
-            if ncdescuento:
-                nombreCargo = ncdescuento[0][0]
-                codigoprincipal = ncdescuento[0][1]
-                codigoauxiliar = ncdescuento[0][2]
-                tarifa = ncdescuento[0][3]
-                 
+            pro_des= frappe.db.get_single_value("configuraciones_generales","producto_desc")
+
+            if not pro_des:
+                
+                frappe.throw("Por favor seleccione  un Producto como servcio  para 'Descuento en ventas' ")
             else:
-                frappe.throw("Por favor Ingrese un Cargo desde la sección Otros->Cargos y marque la opción Utilizar para 'Descuento en ventas' en Notas de crédito")
-
-
-            notac.append('cargos_detalle_nc', {
-                    "cargos":  nombreCargo,
-                    "codigoprincipal":codigoprincipal ,
-                    "codigoauxiliar":codigoauxiliar ,
-                    "descripcion": ' ',
-                    "cantidad": 1 ,
-                    "preciounitario":self.totalsinimpuestos ,
-                    "descuento":0,
-                    "preciototalsinimpuesto": self.totalsinimpuestos,
-                    "tarifa_iva": tarifa,
-                    "iva_valor":self.iva_total,
-                    "totallinea":self.totalsinimpuestos
+                notac.totalsinimpuestos = self.totalsinimpuestos
+                notac.iva_total= 0
+                notac.importetotal= valor
+                notac.noobjetoiva= 0
+                notac.subtotal0= valor
+                notac.saldo=  valor  
+                prod_descuento = frappe.get_doc("Productos",pro_des)
+                ivac = frappe.get_doc("Impuestos Venta", prod_descuento.impuesto)
+                notac.append('detalles_notascredito', {
+                     "producto": prod_descuento.name  ,
+                "nproducto": prod_descuento.nombre  ,
+                "codigoprincipal": prod_descuento.codigo  ,
+                "cantidad": 1  ,
+                "preciounitario":valor ,
+                "desporcentaje":0  ,
+                "descuento": 0 ,
+                "preciototalsinimpuesto": valor,
+                "totallinea": valor  ,
+                "impuesto_venta": prod_descuento.impuesto  ,
+                "sri_iva": ivac.sri_iva  ,
+                "iva_valor": 0  ,
+                "tarifa_iva": ivac.tarifa  ,
+                "esservicio": prod_descuento.esservicio  
                 })
         else:
+            notac.totalsinimpuestos = self.totalsinimpuestos
+            notac.iva_total= self.iva_total
+            notac.importetotal= self.importetotal
+            notac.noobjetoiva= self.noobjetoiva
+            notac.subtotal0= self.subtotal0
+            notac.saldo=  self.saldo    
+
             for pro in self.detalles_facventas:
                 notac.append('detalles_notascredito', {
                      "producto": pro.producto  ,

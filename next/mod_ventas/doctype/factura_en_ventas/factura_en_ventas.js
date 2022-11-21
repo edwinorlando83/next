@@ -35,7 +35,7 @@ frappe.ui.form.on('Factura en Ventas', {
 
   refresh: function (frm) {
     generarNotaCredito();
- 
+    generarNotaCreditoDescuento();
 
     cur_frm.add_custom_button(__('VER RIDE'), function () {
       window.open(
@@ -284,7 +284,8 @@ function generarNotaCredito() {
           method: 'generarNotaCredito',
           args: {
             //  valor:  data.valor,
-            tipo: 'Devoluciones'
+            tipo: 'Devoluciones',
+            valor: 0
           },
           callback: r => {
             console.log(r)
@@ -296,6 +297,50 @@ function generarNotaCredito() {
             frappe.set_route('Form', 'notasCredito', r.message)
           }
         })
+      }, () => {
+      })
+  })
+  // }
+}
+
+function generarNotaCreditoDescuento() {
+  // if (cur_frm.doc.docstatus == 1 && cur_frm.doc.estado == 'AUTORIZADO') {
+  cur_frm.page.add_menu_item('GENERAR NC POR DESCUENTO', function () {
+    frappe.confirm('¿Esta seguro generar una Nota de credito por descuento?',
+      () => {
+
+        frappe.prompt({
+          label: 'Valor del Descuento',
+          fieldname: 'valor',
+          fieldtype: 'Currency',
+          requiered:1
+      }, (values) => {
+          console.log(values.valor);
+
+          frappe.call({
+            doc: cur_frm.doc,
+            method: 'generarNotaCredito',
+            args: {
+              //  valor:  data.valor,
+              tipo: 'Descuentos en Ventas',
+              valor: values.valor
+            },
+            callback: r => {
+              console.log(r)
+              frappe.show_alert({
+                indicator: 'green',
+                message: r.message
+              })
+  
+              frappe.set_route('Form', 'notasCredito', r.message)
+            }
+          })
+
+      })
+
+
+
+    
       }, () => {
       })
   })
