@@ -208,7 +208,7 @@
   },
   {
    "fieldname": "mensaje",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "label": "Mensaje",
    "read_only": 1
   },
@@ -311,7 +311,7 @@
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-22 03:31:07.922487",
+ "modified": "2022-11-22 09:50:08.853745",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",
