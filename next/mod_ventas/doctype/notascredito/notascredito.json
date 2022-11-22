@@ -45,7 +45,8 @@
   "fechaemisiondocsustento",
   "emisor",
   "barcode_ca",
-  "naming_series"
+  "naming_series",
+  "esdescuento"
  ],
  "fields": [
   {
@@ -297,13 +298,20 @@
   {
    "fieldname": "column_break_24",
    "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "esdescuento",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Es descuento"
   }
  ],
  "icon": "file-invoice",
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-21 13:15:25.851650",
+ "modified": "2022-11-22 03:31:07.922487",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",

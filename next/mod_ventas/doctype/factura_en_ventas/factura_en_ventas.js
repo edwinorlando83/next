@@ -342,7 +342,8 @@ function generarNotaCreditoDescuento() {
 
     
       }, () => {
-      })
+      });
+      
   })
   // }
 }

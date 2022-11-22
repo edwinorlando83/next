@@ -14,15 +14,37 @@ class notasCredito(Document):
         
     def on_update(self):
         if self.docstatus==1:
-            for item in self.detalles_notascredito:
-                cant = item.cantidad * -1
-                insert_kardex( "DEVOLUCIÓN - NC", self.estab,item.producto,item.preciounitario, cant,item.name )
+            if self.esdescuento == 0:
+                for item in self.detalles_notascredito:
+                    cant = item.cantidad * -1
+                    insert_kardex( "DEVOLUCIÓN - NC", self.estab,item.producto,item.preciounitario, cant,item.name )               
+                
+                sql = """ update `tabFactura en Ventas` set  docstatus = 2    where name='{0}' """.format(self.facturaventa)
+                frappe.db.sql(sql) 
             
-            sql = """ update `tabFactura en Ventas` set  docstatus = 2    where name='{0}' """.format(self.facturaventa)
-            frappe.db.sql(sql) 
             ec.genenarXmlNC(self.clavedeacceso,self)
+             
+            registarCobroNC(self,self.facturaventa)
 
-        
+
+def registarCobroNC(notacredito,factura):      
+    doc = frappe.get_doc("Factura en Ventas",factura)
+    rc = frappe.new_doc("Registro de Cobros")
+    rc.tipo = "FACTURA"
+    rc.fecha = datetime.datetime.now()
+    rc.descripcion ="Pago con NOTA DE CRÉDITO : " + notacredito.num_nota
+    rc.clientes = notacredito.cliente        
+    rc.append("detalle_pagos", {"tipo":"NOTA DE CREDITO" ,"notacredito":notacredito.name ,"cantidad":notacredito.importetotal  })
+    rc.append("detallepago_fac_ventas", {"factura":factura ,
+        "totalfactura":doc.importetotal ,
+        "saldo":doc.saldo,
+        "cantidad":notacredito.importetotal })
+    
+    rc.insert()
+    rc.docstatus = 1
+    rc.save()
+   
+
 @frappe.whitelist()     
 def get_facturas( doctype, txt, searchfield, start, page_len, filters):
         cond = ''

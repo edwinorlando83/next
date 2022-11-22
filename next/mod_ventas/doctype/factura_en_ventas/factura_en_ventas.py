@@ -29,90 +29,96 @@ class FacturaenVentas(Document):
     
     @frappe.whitelist()
     def generarNotaCredito(self, tipo,valor):
-        notac = frappe.new_doc("notasCredito")
-        notac.fechaemision = self.fechaemision
-        notac.tipo = tipo
-        notac.ptoemi = self.ptoemi
-        notac.cliente = self.cliente
-        notac.facturaventa = self.name
-        notac.estab = self.estab      
-        notac.razonmodificacion = tipo
-        notac.sri_establecimiento = self.sri_establecimiento
-        generarnumNC(notac)      
-        notac.totaldescuento =0.0
-         
-        notac.numdocmodificado = self.sri_establecimiento + "-"+ self.ptoemi+"-"+ str(self.secuencial).zfill(9)
-        femix = (self.clavedeacceso[0:-47] + '/' + self.clavedeacceso[2:-45] + '/' + self.clavedeacceso[4:-41])
-        notac.fechaemisiondocsustento = femix
-        #notac.detalles_notascredito= docfac.
-        #notac.infoadicional   
-        #notac.estado
-        for inf in self.infoadicional:
-            notac.append('infoadicional',{
-            "nombre":inf.nombre,
-            "valor": inf.valor
-             })
-
-        if "Descuentos en Ventas" == tipo:
-            pro_des= frappe.db.get_single_value("configuraciones_generales","producto_desc")
-
-            if not pro_des:
-                
-                frappe.throw("Por favor seleccione  un Producto como servcio  para 'Descuento en ventas' ")
-            else:
-                notac.totalsinimpuestos = self.totalsinimpuestos
-                notac.iva_total= 0
-                notac.importetotal= valor
-                notac.noobjetoiva= 0
-                notac.subtotal0= valor
-                notac.saldo=  valor  
-                prod_descuento = frappe.get_doc("Productos",pro_des)
-                ivac = frappe.get_doc("Impuestos Venta", prod_descuento.impuesto)
-                notac.append('detalles_notascredito', {
-                     "producto": prod_descuento.name  ,
-                "nproducto": prod_descuento.nombre  ,
-                "codigoprincipal": prod_descuento.codigo  ,
-                "cantidad": 1  ,
-                "preciounitario":valor ,
-                "desporcentaje":0  ,
-                "descuento": 0 ,
-                "preciototalsinimpuesto": valor,
-                "totallinea": valor  ,
-                "impuesto_venta": prod_descuento.impuesto  ,
-                "sri_iva": ivac.sri_iva  ,
-                "iva_valor": 0  ,
-                "tarifa_iva": ivac.tarifa  ,
-                "esservicio": prod_descuento.esservicio  
-                })
+        existe = frappe.db.exists("notasCredito",{"facturaventa":self.name})
+        if existe:
+            return existe
         else:
-            notac.totalsinimpuestos = self.totalsinimpuestos
-            notac.iva_total= self.iva_total
-            notac.importetotal= self.importetotal
-            notac.noobjetoiva= self.noobjetoiva
-            notac.subtotal0= self.subtotal0
-            notac.saldo=  self.saldo    
-
-            for pro in self.detalles_facventas:
-                notac.append('detalles_notascredito', {
-                     "producto": pro.producto  ,
-                "nproducto": pro.nproducto  ,
-                "codigoprincipal": pro.codigoprincipal  ,
-                "cantidad": pro.cantidad  ,
-                "preciounitario": pro.preciounitario  ,
-                "desporcentaje": pro.desporcentaje  ,
-                "descuento": pro.descuento  ,
-                "preciototalsinimpuesto": pro.preciototalsinimpuesto  ,
-                "totallinea": pro.totallinea  ,
-                "impuesto_venta": pro.impuesto_venta  ,
-                "sri_iva": pro.sri_iva  ,
-                "iva_valor": pro.iva_valor  ,
-                "tarifa_iva": pro.tarifa_iva  ,
-                "esservicio": pro.esservicio  ,
+            notac = frappe.new_doc("notasCredito")
+            notac.fechaemision = self.fechaemision
+            notac.tipo = tipo
+            notac.ptoemi = self.ptoemi
+            notac.cliente = self.cliente
+            notac.facturaventa = self.name
+            notac.estab = self.estab      
+            notac.razonmodificacion = tipo
+            
+            notac.sri_establecimiento = self.sri_establecimiento
+            generarnumNC(notac)      
+            notac.totaldescuento =0.0
+            
+            notac.numdocmodificado = self.sri_establecimiento + "-"+ self.ptoemi+"-"+ str(self.secuencial).zfill(9)
+            femix = (self.clavedeacceso[0:-47] + '/' + self.clavedeacceso[2:-45] + '/' + self.clavedeacceso[4:-41])
+            notac.fechaemisiondocsustento = femix
+            #notac.detalles_notascredito= docfac.
+            #notac.infoadicional   
+            #notac.estado
+            for inf in self.infoadicional:
+                notac.append('infoadicional',{
+                "nombre":inf.nombre,
+                "valor": inf.valor
                 })
- 
 
-        notac.insert()
-        return notac.name
+            if "Descuentos en Ventas" == tipo:
+                pro_des= frappe.db.get_single_value("configuraciones_generales","producto_desc")
+                if not pro_des:                
+                    frappe.throw("Por favor seleccione  un Producto como servcio  para 'Descuento en ventas' ")
+                else:
+                    notac.esdescuento = 1
+                    notac.totalsinimpuestos = self.totalsinimpuestos
+                    notac.iva_total= 0
+                    notac.importetotal= valor
+                    notac.noobjetoiva= 0
+                    notac.subtotal0= valor
+                    notac.saldo=  valor  
+                    prod_descuento = frappe.get_doc("Productos",pro_des)
+                    ivac = frappe.get_doc("Impuestos Venta", prod_descuento.impuesto)
+                    notac.append('detalles_notascredito', {
+                        "producto": prod_descuento.name  ,
+                    "nproducto": prod_descuento.nombre  ,
+                    "codigoprincipal": prod_descuento.codigo  ,
+                    "cantidad": 1  ,
+                    "preciounitario":valor ,
+                    "desporcentaje":0  ,
+                    "descuento": 0 ,
+                    "preciototalsinimpuesto": valor,
+                    "totallinea": valor  ,
+                    "impuesto_venta": prod_descuento.impuesto  ,
+                    "sri_iva": ivac.sri_iva  ,
+                    "iva_valor": 0  ,
+                    "tarifa_iva": ivac.tarifa  ,
+                    "esservicio": prod_descuento.esservicio  
+                    })
+            else:
+                notac.esdescuento = 0
+                notac.totalsinimpuestos = self.totalsinimpuestos
+                notac.iva_total= self.iva_total
+                notac.importetotal= self.importetotal
+                notac.noobjetoiva= self.noobjetoiva
+                notac.subtotal0= self.subtotal0
+                notac.saldo=  self.saldo    
+
+                for pro in self.detalles_facventas:
+                    notac.append('detalles_notascredito', {
+                        "producto": pro.producto  ,
+                    "nproducto": pro.nproducto  ,
+                    "codigoprincipal": pro.codigoprincipal  ,
+                    "cantidad": pro.cantidad  ,
+                    "preciounitario": pro.preciounitario  ,
+                    "desporcentaje": pro.desporcentaje  ,
+                    "descuento": pro.descuento  ,
+                    "preciototalsinimpuesto": pro.preciototalsinimpuesto  ,
+                    "totallinea": pro.totallinea  ,
+                    "impuesto_venta": pro.impuesto_venta  ,
+                    "sri_iva": pro.sri_iva  ,
+                    "iva_valor": pro.iva_valor  ,
+                    "tarifa_iva": pro.tarifa_iva  ,
+                    "esservicio": pro.esservicio  ,
+                    })
+    
+
+            notac.insert()
+        
+            return notac.name
           
 
 
@@ -337,6 +343,9 @@ def registarCobro(indoc):
         rc.save()
         indoc.saldo = 0
        
+
+       
+
 
 def RegistarSalidaProductos(doc):
     if doc.bajarstock == 1:
