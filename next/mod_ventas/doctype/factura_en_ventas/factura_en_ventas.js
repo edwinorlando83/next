@@ -317,6 +317,12 @@ function generarNotaCreditoDescuento() {
       }, (values) => {
           console.log(values.valor);
 
+          if(values.valor > cur_frm.doc.saldo )
+          {
+            frappe.msgprint( "EL valor de descuento debe ser menor al valor del saldo de la factura"); 
+            return;
+          }
+
           frappe.call({
             doc: cur_frm.doc,
             method: 'generarNotaCredito',
