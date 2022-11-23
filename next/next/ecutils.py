@@ -357,7 +357,7 @@ def genenarXmlNC(clave_acceso,docnc):
     codigo.text = "2"
 
     codigoPorcentaje = ET.SubElement(totalImpuesto, "codigoPorcentaje")
-    codigoPorcentaje.text = '2'#getCodigoImpuestoSri(clave_acceso)
+    codigoPorcentaje.text = '0'#getCodigoImpuestoSri(clave_acceso)
 
     
     baseImponible = ET.SubElement(totalImpuesto, "baseImponible")
