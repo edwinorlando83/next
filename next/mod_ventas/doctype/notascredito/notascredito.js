@@ -3,10 +3,7 @@
 
 frappe.ui.form.on("notasCredito", {
   refresh: function (frm) { },
-  btnregenerar: function (frm) {
-
-   alert('ddddd');
-
+  btnregenerar: function (frm) {  
     frappe.call({
       doc: frm.doc,
       method: "regenerar_xml",
