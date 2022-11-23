@@ -26,6 +26,10 @@ class notasCredito(Document):
              
             registarCobroNC(self,self.facturaventa)
 
+    @frappe.whitelist()
+    def regenerar_xml(self):
+        return ec.genenarXmlNC(self.clavedeacceso,self)
+
 
 def registarCobroNC(notacredito,factura):      
     doc = frappe.get_doc("Factura en Ventas",factura)

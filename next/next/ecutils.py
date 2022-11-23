@@ -415,10 +415,10 @@ def genenarXmlNC(clave_acceso,docnc):
         codigo_prod.text = "2"
 
         codigoPorcentaje_prod =  ET.SubElement(impuesto_prod, "codigoPorcentaje")
-        codigoPorcentaje_prod.text = "2"
+        codigoPorcentaje_prod.text = str(p[8])
 
         tarifa_prod =  ET.SubElement(impuesto_prod, "tarifa")
-        tarifa_prod.text = "12"
+        tarifa_prod.text =  str(p[9])
 
         baseImponible_prod =  ET.SubElement(impuesto_prod, "baseImponible")
         baseImponible_prod.text =  '{0:.2f}'.format(p[6])
@@ -500,7 +500,7 @@ def getSubtotalyDesc(clave_acceso):
     return obj_select
 
 def getSubtotalyDesc_NC(clave_acceso):
-    obj_select = frappe.db.sql("""SELECT totaldescuento,totalsinimpuestos,importetotal,' ' as formapago,iva_total FROM  tabnotasCredito where clavedeacceso =%s""",clave_acceso)
+    obj_select = frappe.db.sql("""SELECT totaldescuento,totalsinimpuestos + subtotal0 as totalsinimpuestos ,importetotal,' ' as formapago,iva_total FROM  tabnotasCredito where clavedeacceso =%s""",clave_acceso)
     return obj_select
  
 
@@ -538,7 +538,8 @@ def getProductos(clave_acceso):
 
 
 def getProductos_NC(clave_acceso):
-    sql ="""   select  totallinea,
+    sql ="""   select 
+         totallinea,
          p.nombre,
         preciounitario,
         dv.cantidad,
