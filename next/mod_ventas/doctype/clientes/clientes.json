@@ -98,7 +98,7 @@
   },
   {
    "fieldname": "direccion",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "label": "Direcci\u00f3n / Ubicaci\u00f3n",
    "reqd": 1
   },
@@ -231,7 +231,7 @@
    "link_fieldname": "clientes"
   }
  ],
- "modified": "2022-11-26 04:40:02.358398",
+ "modified": "2022-11-26 07:06:51.618036",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",
