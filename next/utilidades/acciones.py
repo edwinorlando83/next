@@ -28,7 +28,10 @@ order by NOMBRE
 
 """
 
-# bench --site  nextweb execute next.utilidades.acciones.productos_decorparquet
+# bench --site decorparquet.lexie.click execute next.utilidades.acciones.productos_decorparquet
+
+ 
+
 def productos_decorparquet():
     lstfac = frappe.db.get_list('notasCredito',{ "sri_ambiente":'1' })
     for fac in lstfac:			 

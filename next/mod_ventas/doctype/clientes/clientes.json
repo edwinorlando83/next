@@ -28,6 +28,7 @@
   "observacion",
   "lugar_trabajo",
   "direccion_trabajo",
+  "garante",
   "sec02",
   "zona",
   "sec03",
@@ -97,7 +98,7 @@
   },
   {
    "fieldname": "direccion",
-   "fieldtype": "Small Text",
+   "fieldtype": "Data",
    "label": "Direcci\u00f3n / Ubicaci\u00f3n",
    "reqd": 1
   },
@@ -212,6 +213,11 @@
    "fieldname": "cli_parroquia",
    "fieldtype": "Select",
    "label": "Parroquia"
+  },
+  {
+   "fieldname": "garante",
+   "fieldtype": "Data",
+   "label": "Garante"
   }
  ],
  "image_field": "foto",
@@ -225,7 +231,7 @@
    "link_fieldname": "clientes"
   }
  ],
- "modified": "2022-11-12 13:16:16.816948",
+ "modified": "2022-11-26 04:40:02.358398",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",
