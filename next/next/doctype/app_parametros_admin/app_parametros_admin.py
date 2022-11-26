@@ -30,7 +30,7 @@ class app_parametros_admin(Document):
 	def borrar_pruebas(self):
 		sql = """ update tabnotasCredito set docstatus=0 where sri_ambiente  <>  '2' or sri_ambiente is null """
 		frappe.db.sql(sql)
-		lstfac = frappe.db.get_list('notasCredito',{"docstatus":0})
+		lstfac = frappe.db.get_list('notasCredito',{ "sri_ambiente":'1' })
 		for fac in lstfac:			 
 			docfac= frappe.get_doc("notasCredito",fac.name)
 			docfac.delete()		
@@ -38,7 +38,7 @@ class app_parametros_admin(Document):
 		
 		sql = """ update `tabFactura en Ventas`  set docstatus=0 where sri_ambiente  <>  '2' or sri_ambiente is null """
 		frappe.db.sql(sql)
-		lstfac = frappe.db.get_list('Factura en Ventas',{"docstatus":0})
+		lstfac = frappe.db.get_list('Factura en Ventas',{ "sri_ambiente":'1'})
 		 
 
 		for fac in lstfac:

@@ -58,7 +58,8 @@
   "atributo_valor",
   "column_break_43",
   "prod_nombre",
-  "atrb_nombre"
+  "atrb_nombre",
+  "prod_medidas"
  ],
  "fields": [
   {
@@ -370,12 +371,18 @@
    "fieldname": "prod_largo",
    "fieldtype": "Data",
    "label": "Largo"
+  },
+  {
+   "fieldname": "prod_medidas",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "medidas"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2022-11-14 05:08:36.587696",
+ "modified": "2022-11-25 22:30:41.548350",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",
@@ -416,7 +423,7 @@
    "write": 1
   }
  ],
- "search_fields": "codigo,unidad,codbarra",
+ "search_fields": "codigo,prod_medidas",
  "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "ASC",

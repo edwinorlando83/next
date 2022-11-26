@@ -14,6 +14,14 @@ class Productos(Document):
         #intcodigo_pk = str(frappe.db.sql(sql)[0][0])
         #self.sec_interno = int(intcodigo_pk)
         #self.codigo_pk = 'PROD-'+ intcodigo_pk.zfill(6)
+    
+    def validate(self):
+        largo = self.prod_largo or " "
+        ancho  = self.prod_ancho or " "
+        espesor  = self.prod_espesor or " "
+        nombrepod =   espesor + " "+  ancho + " "+  largo
+        self.prod_medidas = nombrepod  
+
     def on_update(self):
         prod = frappe.get_doc("Productos", self.name)         
         for item in prod.productos_precios:            

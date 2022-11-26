@@ -167,13 +167,13 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
         cond = " and p.nombre   LIKE '%{0}%'".format(txt) 
         
            
-    sql = """ 	select p.name,  nombre, codigo , p.impuesto ,pa.cantidad 
+    sql = """ 	select p.name,  nombre, prod_medidas  ,pa.cantidad 
             from tabProductos p 
             inner join tabproducto_almacen pa on  ( p.name = pa.parent  )
             LEFT join tabfrmproductos_precios lp on ( lp.productos = p.name  )
            where lp.lista_de_precios = '{0}'   and  pa.almacen = '{1}'   {2}        
 			union all         
-          select p.name, p.nombre, p.codigo  , p.impuesto , 0
+          select p.name, p.nombre, prod_medidas  , 0
             from tabProductos p        
             inner join tabfrmproductos_precios lp on ( lp.productos = p.name  )
            WHERE  lp.lista_de_precios = '{0}'
@@ -210,6 +210,7 @@ def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
         ancho  = prod.prod_ancho or " "
         espesor  = prod.prod_espesor or " "
         nombrepod = prod.nombre + " "+ espesor + " "+  ancho + " "+  largo
+        nombrepod = prod.nombre
         if prod.esservicio == 0:
             cantidad = 99999
         else:
