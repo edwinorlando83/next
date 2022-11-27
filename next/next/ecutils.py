@@ -52,6 +52,7 @@ def generate_pin_with_dv():
     return pin + pin_dv_gen(pin)
 
 def generarClaveAcesso(fecha,tipoComprobante,ruc,ambiente,serie,secuencial):
+   
     arrayFecha = fecha.split('-')
     dia = arrayFecha[2]
     mes = arrayFecha[1]

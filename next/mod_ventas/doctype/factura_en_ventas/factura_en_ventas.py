@@ -29,30 +29,31 @@ class FacturaenVentas(Document):
     
     @frappe.whitelist()
     def generarNotaCredito(self, tipo,valor):
+        docfac = frappe.get_doc("Factura en Ventas",self.name)
         existe = frappe.db.exists("notasCredito",{"facturaventa":self.name})
         if existe:
             return existe
         else:
             notac = frappe.new_doc("notasCredito")
-            notac.fechaemision = self.fechaemision
+            notac.fechaemision = docfac.fechaemision
             notac.tipo = tipo
-            notac.ptoemi = self.ptoemi
-            notac.cliente = self.cliente
-            notac.facturaventa = self.name
-            notac.estab = self.estab      
+            notac.ptoemi = docfac.ptoemi
+            notac.cliente = docfac.cliente
+            notac.facturaventa = docfac.name
+            notac.estab = docfac.estab      
             notac.razonmodificacion = tipo
             
-            notac.sri_establecimiento = self.sri_establecimiento
+            notac.sri_establecimiento = docfac.sri_establecimiento
             generarnumNC(notac)      
             notac.totaldescuento =0.0
-            
-            notac.numdocmodificado = self.sri_establecimiento + "-"+ self.ptoemi+"-"+ str(self.secuencial).zfill(9)
-            femix = (self.clavedeacceso[0:-47] + '/' + self.clavedeacceso[2:-45] + '/' + self.clavedeacceso[4:-41])
+          
+            notac.numdocmodificado = docfac.sri_establecimiento + "-"+ docfac.ptoemi+"-"+ str(docfac.secuencial).zfill(9)
+            femix = (docfac.clavedeacceso[0:-47] + '/' + docfac.clavedeacceso[2:-45] + '/' + docfac.clavedeacceso[4:-41])
             notac.fechaemisiondocsustento = femix
             #notac.detalles_notascredito= docfac.
             #notac.infoadicional   
             #notac.estado
-            for inf in self.infoadicional:
+            for inf in docfac.infoadicional:
                 notac.append('infoadicional',{
                 "nombre":inf.nombre,
                 "valor": inf.valor
@@ -64,7 +65,7 @@ class FacturaenVentas(Document):
                     frappe.throw("Por favor seleccione  un Producto como servcio  para 'Descuento en ventas' ")
                 else:
                     notac.esdescuento = 1
-                    notac.totalsinimpuestos = self.totalsinimpuestos
+                    notac.totalsinimpuestos = docfac.totalsinimpuestos
                     notac.iva_total= 0
                     notac.importetotal= valor
                     notac.noobjetoiva= 0
@@ -90,14 +91,14 @@ class FacturaenVentas(Document):
                     })
             else:
                 notac.esdescuento = 0
-                notac.totalsinimpuestos = self.totalsinimpuestos
-                notac.iva_total= self.iva_total
-                notac.importetotal= self.importetotal
-                notac.noobjetoiva= self.noobjetoiva
-                notac.subtotal0= self.subtotal0
-                notac.saldo=  self.saldo    
+                notac.totalsinimpuestos = docfac.totalsinimpuestos
+                notac.iva_total= docfac.iva_total
+                notac.importetotal= docfac.importetotal
+                notac.noobjetoiva= docfac.noobjetoiva
+                notac.subtotal0= docfac.subtotal0
+                notac.saldo=  docfac.saldo    
 
-                for pro in self.detalles_facventas:
+                for pro in docfac.detalles_facventas:
                     notac.append('detalles_notascredito', {
                         "producto": pro.producto  ,
                     "nproducto": pro.nproducto  ,
@@ -414,7 +415,7 @@ def generarnumNC(doc):
         doc.sri_ambiente = sri_ambiente
 
 
-        claveacceso = ec.generarClaveAcesso( doc.fechaemision,tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
+        claveacceso = ec.generarClaveAcesso( str(doc.fechaemision),tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
         doc.clavedeacceso=claveacceso
         doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
         
