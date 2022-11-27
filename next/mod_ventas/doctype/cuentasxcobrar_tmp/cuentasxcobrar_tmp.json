@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "naming_series:",
  "creation": "2022-08-31 21:15:13.852486",
@@ -80,10 +81,11 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-09-01 18:30:19.739865",
+ "modified": "2022-11-27 06:31:26.070512",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "cuentasxcobrar_tmp",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -100,5 +102,6 @@
   }
  ],
  "sort_field": "modified",
- "sort_order": "DESC"
+ "sort_order": "DESC",
+ "states": []
 }

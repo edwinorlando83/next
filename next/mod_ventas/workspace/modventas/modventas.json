@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Factura Electr\u00f3nica\",\"col\":3}},{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes Egresos\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Estados de Cuenta\",\"col\":4}}]",
+ "content": "[{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Factura Electr\u00f3nica\",\"col\":3}},{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes Egresos\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Estado de Cuenta\",\"col\":4}}]",
  "creation": "2022-10-03 15:41:26.219979",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -127,7 +127,7 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Estados de Cuenta",
+   "label": "Estado de Cuenta",
    "link_count": 2,
    "onboard": 0,
    "type": "Card Break"
@@ -149,11 +149,11 @@
    "link_count": 0,
    "link_to": "estado_cuenta_todos",
    "link_type": "Report",
-   "onboard": 1,
+   "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2022-11-15 07:45:19.615540",
+ "modified": "2022-11-27 05:53:25.696101",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "modventas",

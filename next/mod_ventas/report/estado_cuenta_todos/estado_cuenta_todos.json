@@ -9,7 +9,7 @@
  "filters": [],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2022-11-15 07:44:31.793031",
+ "modified": "2022-11-27 05:54:23.372151",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "estado_cuenta_todos",
@@ -19,5 +19,9 @@
  "ref_doctype": "Factura en Ventas",
  "report_name": "estado_cuenta_todos",
  "report_type": "Query Report",
- "roles": []
+ "roles": [
+  {
+   "role": "EMPRESA - ADMINISTRADOR"
+  }
+ ]
 }
