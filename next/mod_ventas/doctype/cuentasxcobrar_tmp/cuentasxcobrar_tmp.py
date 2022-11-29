@@ -31,5 +31,6 @@ def sincronizar():
 			cct.cuentasxcobrar = cc.name
 			cct.save()
 			contador = contador + 1
+			
 
 	return "Se han ingresado " + str(contador) + " de "+ str(tt)

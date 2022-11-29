@@ -90,12 +90,12 @@
   }
  ],
  "index_web_pages_for_search": 1,
- "is_submittable": 1,
  "links": [],
- "modified": "2022-09-06 04:43:18.127209",
+ "modified": "2022-11-28 18:38:03.115310",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "cuentasxcobrar",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -126,5 +126,6 @@
  "search_fields": "cliente_nombre,numero_doc,saldo",
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "title_field": "cliente_nombre"
 }
