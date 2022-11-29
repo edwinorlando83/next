@@ -27,10 +27,13 @@ def sincronizar():
 			cc.observaciones = item.observaciones
 			cc.saldo = cc.valor
 			cc.insert()
+			cc.docstatus = 1
+			cc.save()
+			
 			cct = frappe.get_doc("cuentasxcobrar_tmp",item.name)
 			cct.cuentasxcobrar = cc.name
 			cct.save()
 			contador = contador + 1
-			
+
 
 	return "Se han ingresado " + str(contador) + " de "+ str(tt)
