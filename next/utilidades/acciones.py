@@ -90,8 +90,15 @@ from tmp_productos_ok """
     print("FIN")
         
 
-
-
+ #bench --site nextweb execute next.utilidades.acciones.artemueble
+def artemueble():
+    lstfac = frappe.db.get_list('cuentasxcobrar',{ "docstatus":0})
+    for item in lstfac:
+        cc = frappe.get_doc("cuentasxcobrar", item.name)
+        cc.docstatus = 1
+        cc.save()
+    print("FIN")
+    
     
     
 
