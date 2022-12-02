@@ -35,8 +35,7 @@ def abonar(cliente,valores,num_recivo):
         rc.clientes = cliente        
         total = 0
         jsonvalores = json.loads(valores)
-        for rw in jsonvalores:
-           
+        for rw in jsonvalores:           
             rc.append("detalle_cuotas_cobros", {"cliente_deudas":rw["name"] ,"valor_pagado":float(rw["valor"] ) })
             total += float(rw["valor"])
             

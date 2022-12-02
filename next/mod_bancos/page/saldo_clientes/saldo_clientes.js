@@ -173,7 +173,7 @@ function iradoc(doc) {
 }
 function copiarvalor(control, valor) {
 	$('#' + control).val(parseFloat(valor));
-
+	calcularPago();
 }
 function abonar() {
 	if (entidad.get_value().trim().length == 0) {
