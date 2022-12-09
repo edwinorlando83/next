@@ -20,6 +20,7 @@
   "fechaemision",
   "razon_social",
   "col2",
+  "numero_solicitud",
   "secuencial",
   "s001",
   "bajarstock",
@@ -321,12 +322,18 @@
    "label": "bom_orden",
    "options": "bom_orden",
    "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.tipo=='SOLICITUD DE CREDITO'",
+   "fieldname": "numero_solicitud",
+   "fieldtype": "Data",
+   "label": "# Solicitud"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-12 05:44:40.187884",
+ "modified": "2022-12-07 16:33:03.179864",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "Solicitud",
