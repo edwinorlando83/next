@@ -224,14 +224,14 @@ def getPrecioEiva( inproducto,listaPrecio , inalmacen ):
 
         if obj_precio_lista:
             precio_sin_iva = float(obj_precio_lista[0].precio_siniva)
-            ivaporcentaje = obj_precio_lista[0].ivaporcentaje
+            
         else:
             precio_sin_iva = 0
-            ivaporcentaje = 0
+          
         
         impven = frappe.get_doc("Impuestos Venta",prod.impuesto)
 
-        arr = [ precio_sin_iva , ivaporcentaje, cantidad  ,impven.sri_iva  , nombrepod ]
+        arr = [ precio_sin_iva , impven.tarifa, cantidad  ,impven.sri_iva  , nombrepod ]
         return arr
 
 
