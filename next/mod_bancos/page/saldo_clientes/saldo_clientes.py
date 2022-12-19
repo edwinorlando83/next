@@ -25,7 +25,7 @@ def getSaldoCLiente(cliente):
 @frappe.whitelist()
 def abonar(cliente,valores,num_recivo):        
         txt=''
-        if not num_recivo:
+        if num_recivo:
             txt = " #recivo: {0}".format(num_recivo)
 
         rc = frappe.new_doc("Registro de Cobros")

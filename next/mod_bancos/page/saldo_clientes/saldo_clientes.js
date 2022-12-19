@@ -226,7 +226,7 @@ function abonar_2() {
 		msg += '<div>' + row.valor + '</div>';
 	});
 	let d = new frappe.ui.Dialog({
-		title: 'Enter details',
+		title: 'Datos del Pago',
 		fields: [
 			{
 				fieldname: 'mensaje',
@@ -264,7 +264,7 @@ function abonarsw(values,lstCutasapagar) {
 	if (values.num_recivo != undefined) {
 		nrecivo = values.num_recivo;
 	}
-
+ 
 	frappe.call({
 		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.abonar",
 		args: {
