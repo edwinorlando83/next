@@ -196,6 +196,7 @@ function abonar() {
 				fieldname: 'num_recivo',
 				fieldtype: 'Data',
 				default: '',
+				reqd: 1
 			}
 		],
 		primary_action_label: 'Aceptar',
