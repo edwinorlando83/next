@@ -183,7 +183,7 @@ function abonar() {
 
 
 	let d = new frappe.ui.Dialog({
-		title: 'Enter details',
+		title: 'Ingrese los datos',
 		fields: [
 			{
 				label: 'VALOR EFECTIVO',
@@ -238,6 +238,7 @@ function abonar_2() {
 				fieldname: 'num_recivo',
 				fieldtype: 'Data',
 				default: '',
+				reqd: 1
 			}
 		],
 		primary_action_label: 'Aceptar',
