@@ -460,7 +460,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-07 21:09:50.860680",
+ "modified": "2023-01-02 19:30:00.547799",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",

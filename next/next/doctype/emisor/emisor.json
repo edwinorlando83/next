@@ -35,6 +35,9 @@
   "column_break_23",
   "inicr",
   "inicr_pruebas",
+  "column_break_30",
+  "iniret",
+  "iniret_pruebas",
   "section_break_21",
   "usuario",
   "emisor_usuarios"
@@ -221,10 +224,24 @@
    "fieldname": "extra",
    "fieldtype": "Data",
    "label": "Informaci\u00f3n Extra"
+  },
+  {
+   "fieldname": "column_break_30",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "iniret",
+   "fieldtype": "Int",
+   "label": "RETENCIONES PRODUCCI\u00d3N"
+  },
+  {
+   "fieldname": "iniret_pruebas",
+   "fieldtype": "Int",
+   "label": "RETENCIONES PRUEBAS"
   }
  ],
  "links": [],
- "modified": "2022-11-13 11:46:05.783262",
+ "modified": "2023-01-03 07:39:46.002426",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",

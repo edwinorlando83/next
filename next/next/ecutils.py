@@ -4,7 +4,7 @@ import frappe, os
 import random
 import barcode
 import tempfile
-
+from datetime import datetime
 #def pin_dv_gen(digs):
 #    l = len(digs)
 #    d=0
@@ -440,6 +440,132 @@ def genenarXmlNC(clave_acceso,docnc):
     #frappe.throw("fin   "+rutafile)
     os.system("""/home/frappe/frappe-bench/callfac.sh {0} {1} """.format(frappe.get_site_config().db_name , ruc) )
     return rutafile
+
+def genenarXmlRetencion(clave_acceso,doc):     
+    ruta = os.path.abspath(frappe.get_site_path("public", "files"))
+    directorio = ruta + "/xmls"
+    rutafile = directorio + "/" + clave_acceso + ".xml"
+
+    if not os.path.exists(directorio):
+        os.makedirs(directorio)
+   
+    ruc = clave_acceso[10:-26]
+    
+    comprobanteRetencion = ET.Element('comprobanteRetencion')
+    comprobanteRetencion.set("id", "comprobante")
+    comprobanteRetencion.set("version", "1.0.0")
+    infoTributaria = ET.SubElement(comprobanteRetencion, "infoTributaria")
+    ambiente = ET.SubElement(infoTributaria, "ambiente")
+    ambiente.text = clave_acceso[23:-25]
+    tipoEmision = ET.SubElement(infoTributaria, "tipoEmision")
+    tipoEmision.text = clave_acceso[47:-1]
+    razonSocial = ET.SubElement(infoTributaria, "razonSocial")
+    razonSocial.text = getRazonSocial(ruc)
+    nombreComercial = ET.SubElement(infoTributaria, "nombreComercial")
+    
+    nombrecomer = getNombreComercial(ruc)
+    if  nombrecomer  != "" and nombrecomer  is not None :
+        nombreComercial.text = nombrecomer
+    
+    _ruc = ET.SubElement(infoTributaria, "ruc")
+    _ruc.text = ruc
+    
+    claveAcceso = ET.SubElement(infoTributaria, "claveAcceso")
+    claveAcceso.text = clave_acceso
+    codDoc = ET.SubElement(infoTributaria, "codDoc")
+    codDoc.text = clave_acceso[8:-39]
+    estab = ET.SubElement(infoTributaria, "estab")
+    estab.text = clave_acceso[24:-22]
+    ptoEmi = ET.SubElement(infoTributaria, "ptoEmi")
+    ptoEmi.text = clave_acceso[27:-19]
+    secuencial = ET.SubElement(infoTributaria, "secuencial")
+    secuencial.text = clave_acceso[30:-10]
+    dirMatriz = ET.SubElement(infoTributaria, "dirMatriz")
+    dirMatriz.text = getdirMatriz(ruc)
+
+    infoCompRetencion = ET.SubElement(comprobanteRetencion, "infoCompRetencion")
+    fechaEmision = ET.SubElement(infoCompRetencion, "fechaEmision")
+    femi = (clave_acceso[0:-47] + '/' + clave_acceso[2:-45] + '/' + clave_acceso[4:-41])
+    fechaEmision.text = str(femi)
+    
+    dirEstablecimiento = ET.SubElement(infoCompRetencion, "dirEstablecimiento") 
+    dirEstablecimiento.text =  getdirEstablecimiento(clave_acceso[24:-22])
+
+
+    objespecial =getEspecial(ruc)
+    if  objespecial != "" and objespecial is not None :
+        contribuyenteEspecial = ET.SubElement(infoCompRetencion,"contribuyenteEspecial")
+        contribuyenteEspecial.text = objespecial
+
+
+    obligadoContabilidad = ET.SubElement(infoCompRetencion, "obligadoContabilidad")
+    obligadoContabilidad.text =  getContabilidad(ruc)
+
+    
+
+    proveedor = frappe.get_doc('proveedores',doc.proveedores)
+    tipoIden = '04'
+
+    tipoIdentificacionSujetoRetenido = ET.SubElement(infoCompRetencion,"tipoIdentificacionSujetoRetenido")
+    tipoIdentificacionSujetoRetenido.text = tipoIden
+
+    razonSocialSujetoRetenido = ET.SubElement(infoCompRetencion, "razonSocialSujetoRetenido")
+    razonSocialSujetoRetenido.text = proveedor.nombres
+
+    identificacionSujetoRetenido = ET.SubElement(infoCompRetencion, "identificacionSujetoRetenido")
+    identificacionSujetoRetenido.text = proveedor.ruc
+
+    periodoFiscal = ET.SubElement(infoCompRetencion, "periodoFiscal")
+    femi = (clave_acceso[2:-45] + '/' + clave_acceso[4:-41])
+    periodoFiscal.text = str(femi)
+
+    
+
+    impuestos = ET.SubElement(comprobanteRetencion, "impuestos")
+    arrayFecha =  datetime.strptime(str(doc.fecha_del_documento_a_modificar), '%Y-%m-%d')
+    dia = arrayFecha.strftime("%d")
+    mes = arrayFecha.strftime("%m")
+    anio = arrayFecha.strftime("%Y")
+    fecha = dia +"/"+ mes+"/" + anio
+
+    #comprobanteRetencion 
+    for p in doc.comprobante_retencion_detalle:
+        detalle = ET.SubElement(impuestos, "impuesto")
+        codigo = ET.SubElement(detalle, "codigo")
+        if p.tipo== "IVA":
+            num="2"
+        else:
+            num="1"
+        codigo.text = num
+
+        codigoRetencion = ET.SubElement(detalle, "codigoRetencion")
+        codigoRetencion.text = p.codigoretencion
+
+    
+        baseImponible =  ET.SubElement(detalle, "baseImponible")
+        baseImponible.text =  '{0:.2f}'.format(p.baseimponible)
+        porcentajeRetener =  ET.SubElement(detalle, "porcentajeRetener")
+        porcentajeRetener.text =  '{0:.2f}'.format(p.porcentajeretener)
+        valorRetenido =  ET.SubElement(detalle, "valorRetenido")
+        valorRetenido.text =  '{0:.2f}'.format(p.valorretenido)
+        
+        codDocSustento =  ET.SubElement(detalle, "codDocSustento")
+        codDocSustento.text =  "01"
+        numDocSustento =  ET.SubElement(detalle, "numDocSustento")
+        numDocSustento.text =  doc.numdocsustento
+        fechaEmisionDocSustento =  ET.SubElement(detalle, "fechaEmisionDocSustento")
+        fechaEmisionDocSustento.text =  fecha
+
+    infoAdicional =  ET.SubElement(comprobanteRetencion, "infoAdicional")
+    for i in doc.informacion_adicional:
+        campoAdicional =  ET.SubElement(infoAdicional, "campoAdicional")
+        campoAdicional.text = i.descripcion
+        campoAdicional.set('nombre',i.nombre)
+    tree = ET.ElementTree(comprobanteRetencion)
+    tree.write(rutafile, xml_declaration=True, encoding='UTF-8', method="xml")
+    #frappe.throw("fin   "+rutafile)
+    return rutafile
+
 
 def getRazonSocial(ruc):
     obj_rz = frappe.db.sql("""SELECT razon_social FROM   tabEmisor""" )

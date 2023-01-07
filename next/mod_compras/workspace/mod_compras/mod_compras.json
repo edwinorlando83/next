@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Compras</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Opciones\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}}]",
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Compras</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Opciones\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Retenciones\",\"col\":4}}]",
  "creation": "2022-10-03 09:41:21.365101",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -66,9 +66,47 @@
    "link_type": "Report",
    "onboard": 1,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Retenciones",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "comprobante_retencion",
+   "link_count": 0,
+   "link_to": "comprobante_retencion",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "retencion_iva",
+   "link_count": 0,
+   "link_to": "retencion_iva",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "retencion_renta",
+   "link_count": 0,
+   "link_to": "retencion_renta",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-11-12 13:05:57.341043",
+ "modified": "2023-01-02 19:25:41.822691",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "mod_compras",

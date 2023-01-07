@@ -44,7 +44,8 @@
   "amended_from",
   "emisor",
   "sec_interno",
-  "naming_series"
+  "naming_series",
+  "comprobante_retencion"
  ],
  "fields": [
   {
@@ -284,12 +285,18 @@
   {
    "fieldname": "column_break_27",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "comprobante_retencion",
+   "fieldtype": "Link",
+   "label": "comprobante_retencion",
+   "options": "comprobante_retencion"
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2022-11-12 13:02:47.090127",
+ "modified": "2023-01-02 21:28:36.847750",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",
@@ -323,8 +330,10 @@
   }
  ],
  "search_fields": "nproveedor,importetotal",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "ASC",
  "states": [],
+ "title_field": "num_fac",
  "track_changes": 1
 }
