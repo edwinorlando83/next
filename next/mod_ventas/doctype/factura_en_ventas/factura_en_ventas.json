@@ -12,7 +12,6 @@
   "col1",
   "fechaemision",
   "ncliente",
-  "ptoemi",
   "propina",
   "column_break_10",
   "bajarstock",
@@ -43,6 +42,7 @@
   "infoadicional",
   "moneda",
   "sec_sri",
+  "ptoemi",
   "formapago",
   "clavedeacceso",
   "barcode_ca",
@@ -91,8 +91,8 @@
   {
    "fieldname": "ptoemi",
    "fieldtype": "Data",
-   "hidden": 1,
-   "label": "Punto de Emisi\u00f3n"
+   "label": "Punto de Emisi\u00f3n",
+   "read_only": 1
   },
   {
    "columns": 1,
@@ -460,7 +460,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2023-01-02 19:30:00.547799",
+ "modified": "2023-01-10 16:36:21.627232",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
