@@ -7,6 +7,7 @@
  "field_order": [
   "informaci\u00f3n_general_section",
   "tipo_contribuyente",
+  "tipo_identificacion",
   "ruc",
   "column_break_5",
   "nombres",
@@ -101,7 +102,7 @@
    "fieldname": "tipo_contribuyente",
    "fieldtype": "Select",
    "label": "Tipo Contribuyente",
-   "options": "PN_OBLIGADA\nPN_NO_OBLIGADA\nSOCIEDAD\nCONTRI_ESPECIAL\nRISE\nLIQUI_COMPRA",
+   "options": "PN_OBLIGADA\nPN_NO_OBLIGADA\nSOCIEDAD\nCONTRI_ESPECIAL\nRISE\nLIQUI_COMPRA\nOTRO",
    "reqd": 1
   },
   {
@@ -163,6 +164,13 @@
    "fieldtype": "Link",
    "label": "Cuentas por pagar",
    "options": "plandecuentas"
+  },
+  {
+   "default": "RUC",
+   "fieldname": "tipo_identificacion",
+   "fieldtype": "Select",
+   "label": "Tipo Identificaci\u00f3n",
+   "options": "RUC\nCEDULA\nPASAPORTE\nIDENTIFICACI\u00d3N DEL EXTERIOR"
   }
  ],
  "links": [
@@ -177,7 +185,7 @@
    "table_fieldname": "name"
   }
  ],
- "modified": "2022-11-12 13:12:07.025836",
+ "modified": "2023-01-10 18:12:37.673522",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Proveedores",

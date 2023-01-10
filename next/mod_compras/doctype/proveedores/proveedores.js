@@ -6,10 +6,14 @@ frappe.ui.form.on('Proveedores', {
 
 	},
 	validate: function(frm){
-		var res = validarCedula(frm.doc.ruc) ; 
+		if(frm.doc.tipo_identificacion=='RUC' ){
+
+			var res = validarCedula(frm.doc.ruc) ; 
 	 
-		if( res==0    )
-		  frappe.throw(__("El # de cedula o ruc es incorrecto:" + frm.doc.ruc));
+			if( res==0    )
+			  frappe.throw(__("El # de cedula o ruc es incorrecto:" + frm.doc.ruc));
+		}
+	
 		
 		
 
