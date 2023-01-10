@@ -2,33 +2,33 @@
 // For license information, please see license.txt
 var frmCompras;
 frappe.ui.form.on("Factura de Compras", {
-  refresh: function(frm) {
+  refresh: function (frm) {
     frmCompras = frm;
 
-    
 
-    frm.set_query("factura_aplica" , function ( ) {
+
+    frm.set_query("factura_aplica", function () {
       return {
 
-        filters:[ 
-          ['tipo_comprobante', '=', '01 - Factura' ],
-          ['proveedor', '=', cur_frm.doc.proveedor ],
-       
+        filters: [
+          ['tipo_comprobante', '=', '01 - Factura'],
+          ['proveedor', '=', cur_frm.doc.proveedor],
+
         ]
       };
-    }); 
-    
- 
+    });
+
+
 
   },
-  num_fac: function(frm) {
-   // validadNumerofactura(frm.doc.num_fac);
+  num_fac: function (frm) {
+    // validadNumerofactura(frm.doc.num_fac);
   },
-  validate: function(frm) {
-   // validadNumerofactura(frm.doc.num_fac);
+  validate: function (frm) {
+    // validadNumerofactura(frm.doc.num_fac);
   },
 
-  cliente: function(frm) {
+  cliente: function (frm) {
     //	getDatosCliente(frm);
   }
 });
@@ -60,80 +60,91 @@ frappe.ui.form.on("detalles_faccompras", {
   detalles_facventas_remove: (frm) => {
 
     calcular_valores()
-  }
+  },
+  tipoiva: (frm) => {
+
+    calcular_valores()
+  },
 });
- 
+
 
 function calcular_valores() {
   var totalDescuentos = 0;
   var subtotal_iva12 = 0;
   var subtotal_iva0 = 0;
   var subtotal_nosujiva = 0;
-  
+
   var iva_total = 0;
 
   $.each(cur_frm.doc.detalles_faccompras, function (i, row) {
     // calcula descuento
     let valordescuento = 0;
-    
+
     if (row.desporcentaje > 0)
       valordescuento = (row.preciounitario * row.desporcentaje) / 100;
-    
-    row.descuento = valordescuento
-    
-    let precio_calc =   roundNumber( (row.preciounitario - valordescuento) * row.cantidad,2);
 
-    if (row.sri_iva == "6") //No Objeto de Impuesto
+    row.descuento = valordescuento;
+
+    let precio_calc = roundNumber((row.preciounitario - valordescuento) * row.cantidad, 2);
+    //IVA 12%
+    //IVA 0%
+    //NO OBJETO DE IVA
+    if (row.tipoiva == "NO OBJETO DE IVA") //No Objeto de Impuesto
     {
-      subtotal_nosujiva+=precio_calc;
+      subtotal_nosujiva += precio_calc;
       row.iva_valor = 0;
+      row.sri_iva = "6"
     }
     else
-      if (row.sri_iva == "0") //0%
+      if (row.tipoiva == "IVA 0%") //IVA 0%
       {
         subtotal_iva0 += precio_calc;
         row.iva_valor = 0;
+        row.sri_iva = "0"
       }
       else // 12% / 14%
       {
-        let  iva_valor = (precio_calc * row.tarifa_iva) / 100;
+        row.tarifa_iva = 12;
+        let iva_valor = (precio_calc * row.tarifa_iva) / 100;
         row.iva_valor = roundNumber(iva_valor, 2);
-        subtotal_iva12   += precio_calc;
+        subtotal_iva12 += precio_calc;
 
       }
-
+      console.log(precio_calc);
     row.preciototalsinimpuesto = precio_calc;
     row.totallinea = roundNumber(precio_calc + row.iva_valor, 2);
-    totalDescuentos += row.descuento;        
+
+    totalDescuentos += row.descuento;
     iva_total += row.iva_valor;
   })
+
 
   cur_frm.doc.totaldescuento = totalDescuentos;
   cur_frm.doc.totalsinimpuestos = subtotal_iva12;
   cur_frm.doc.subtotal0 = subtotal_iva0;
   cur_frm.doc.noobjetoiva = subtotal_nosujiva;
   cur_frm.doc.iva_total = iva_total;
-  cur_frm.doc.importetotal =roundNumber( subtotal_iva12+ subtotal_iva0+subtotal_nosujiva ,2);
-  
+  cur_frm.doc.importetotal = roundNumber(subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva, 2);
+
   cur_frm.doc.saldo = cur_frm.doc.importetotal;
 
   cur_frm.refresh_fields();
 }
 
 function getPrecioEiva(frm, doc, cdt, cdn) {
-  
+
   if (doc.producto !== undefined && doc.producto !== null) {
     frappe.call({
       method: 'next.mod_compras.doctype.factura_de_compras.factura_de_compras.getPrecioEiva',
       freeze: true,
       args: {
-        inproducto: doc.producto        
+        inproducto: doc.producto
       },
       callback: r => {
         console.log(r.message)
         frappe.model.set_value(cdt, cdn, 'preciounitario', r.message[0])
-        frappe.model.set_value(cdt, cdn, 'tarifa_iva', r.message[1])
-        frappe.model.set_value(cdt, cdn, 'sri_iva', r.message[3])
+        // frappe.model.set_value(cdt, cdn, 'tarifa_iva', r.message[1])
+        // frappe.model.set_value(cdt, cdn, 'sri_iva', r.message[3])
         cur_frm.refresh_fields()
         calcular_valores()
       }

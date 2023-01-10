@@ -14,7 +14,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Maestros",
-   "link_count": 2,
+   "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -31,15 +31,25 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "saldo_clientes",
+   "label": "Acreditar Cuotas",
    "link_count": 0,
    "link_to": "saldo_clientes",
    "link_type": "Page",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Estado de Cuenta ",
+   "link_count": 0,
+   "link_to": "saldo_clientes2",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-10-23 06:17:33.982706",
+ "modified": "2023-01-09 07:31:03.450151",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "mod_credito",

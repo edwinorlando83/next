@@ -10,6 +10,7 @@
   "nproducto",
   "codigoprincipal",
   "cantidad",
+  "tipoiva",
   "preciounitario",
   "col001",
   "desporcentaje",
@@ -168,11 +169,19 @@
   {
    "fieldname": "html_stock",
    "fieldtype": "HTML"
+  },
+  {
+   "columns": 1,
+   "fieldname": "tipoiva",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "IVA",
+   "options": "IVA 12%\nIVA 0%\nNO OBJETO DE IVA"
   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2022-11-12 11:49:44.451038",
+ "modified": "2023-01-08 19:39:04.271800",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "detalles_faccompras",

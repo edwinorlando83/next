@@ -111,7 +111,8 @@ function drawData(datos) {
 		<thead>
 		  <tr>
 		    
-			<th style="width:160px" > Documento </th>
+			<th style="width:160px" > Cod. Interno </th>
+			<th style="width:160px" > # Solicitud </th>
 			<th style="width:70px">#Cuota</th>
 			<th style="width:100px" >Fecha</th>
 			<th  style="width:120px" >Valor</th>
@@ -138,9 +139,10 @@ function drawData(datos) {
 			sumaatrasado += row.saldo;
 		}
 		html += `<tr ${color}  >
-		 
+		
 		<td> <div  onclick="iradoc('${row.solicitud}')"  style="cursor:pointer"> ${row.solicitud} </div>  </td>
-			<td style="text-align: center" >${row.cuota_numero} </td>
+		<td style="text-align: center" >${row.numero_solicitud} </td>	
+		<td style="text-align: center" >${row.cuota_numero} </td>
 			<td>${row.fecha} </td>
 			<td style="text-align:right;" >$ ${formatMoney(row.cuota_valor, ".", ",")} </td>
 			<td style="text-align:right;" >$ ${formatMoney(row.saldo)} </td>
