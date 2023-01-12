@@ -105,6 +105,7 @@ function calcular_valores() {
       else // 12% / 14%
       {
         row.tarifa_iva = 12;
+        row.sri_iva = "2"
         let iva_valor = (precio_calc * row.tarifa_iva) / 100;
         row.iva_valor = roundNumber(iva_valor, 2);
         subtotal_iva12 += precio_calc;
@@ -124,7 +125,7 @@ function calcular_valores() {
   cur_frm.doc.subtotal0 = subtotal_iva0;
   cur_frm.doc.noobjetoiva = subtotal_nosujiva;
   cur_frm.doc.iva_total = iva_total;
-  cur_frm.doc.importetotal = roundNumber(subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva, 2);
+  cur_frm.doc.importetotal = roundNumber(subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva + iva_total, 2);
 
   cur_frm.doc.saldo = cur_frm.doc.importetotal;
 

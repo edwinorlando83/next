@@ -12,12 +12,7 @@ frappe.ui.form.on('Proveedores', {
 	 
 			if( res==0    )
 			  frappe.throw(__("El # de cedula o ruc es incorrecto:" + frm.doc.ruc));
-		}
-	
-		
-		
-
-	 
+		} 
 
 	},
 	ruc: function(frm){
