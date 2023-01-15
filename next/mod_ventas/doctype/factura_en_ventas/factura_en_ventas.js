@@ -45,6 +45,16 @@ frappe.ui.form.on('Factura en Ventas', {
             + "&format=" + encodeURIComponent('RIDE-FACTURA')
             + "&no_letterhead=0"));
 		  }).css({'background-color':'#FCC60B','font-weight': 'bold' , 'color':'black'});
+
+      cur_frm.add_custom_button(__('VER RECIVO'), function () {
+        window.open(
+          frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
+              + "doctype=" + encodeURIComponent("Factura en Ventas")
+              + "&name=" + encodeURIComponent(cur_frm.doc.name)
+              + "&format=" + encodeURIComponent('FACTURA-RECIVO')
+              + "&no_letterhead=0"));
+        }).css({'background-color':'#FCC60B','font-weight': 'bold' , 'color':'black'});
+
     
   },
   validate(frm) {
