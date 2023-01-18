@@ -192,9 +192,7 @@ def getIvaTarifa (inproducto):
 
 @frappe.whitelist()
 def getPuntoEmision( almacen):
-        puntoemi = "001"
-        if almacen:
-            puntoemi =  frappe.db.sql(""" SELECT puntoemision FROM  tabAlmacenes where name=%s""",almacen)[0][0]
+        puntoemi =  frappe.db.sql(""" SELECT puntoemision FROM  tabAlmacenes where name=%s""",almacen)[0][0]
         return puntoemi
 
 
