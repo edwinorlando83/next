@@ -250,7 +250,7 @@ function getPuntosEmision(frm) {
   frappe.call({
     doc: frm.doc,
     method: 'getPuntoEmision',
-    args: { almacen: frm.get_field('estab').value },
+    args: { almacen: frm.get_field('ptoemi').value },
     callback: r => {
       frm.doc.ptoemi = r.message
       frm.refresh_fields()
