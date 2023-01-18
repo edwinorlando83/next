@@ -23,7 +23,9 @@
    "fieldtype": "Code",
    "label": "Codigo",
    "options": "I-",
-   "read_only": 1
+   "print_hide": 1,
+   "read_only": 1,
+   "report_hide": 1
   },
   {
    "default": "Today",
@@ -88,10 +90,11 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-17 20:15:25.870305",
+ "modified": "2023-01-18 16:58:10.760938",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Inventario Inicial",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -122,5 +125,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "track_changes": 1
 }
