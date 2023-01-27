@@ -290,6 +290,13 @@ def genenarXmlNC(clave_acceso,docnc):
     dirMatriz = ET.SubElement(infoTributaria, "dirMatriz")
     dirMatriz.text = getdirMatriz(ruc)
 
+    rimpe = getregimen(ruc)
+    vacio = len(strip(rimpe)) 
+    if vacio > 0:
+        contribuyenteRimpe = ET.SubElement(infoTributaria, "contribuyenteRimpe")
+        contribuyenteRimpe.text = getregimen(ruc)
+
+
     infoFactura = ET.SubElement(factura, "infoNotaCredito")
     fechaEmision = ET.SubElement(infoFactura, "fechaEmision")
     femi = (clave_acceso[0:-47] + '/' +
@@ -573,6 +580,15 @@ def getRazonSocial(ruc):
         frappe.throw("No se ha establecido la Razon Social ")
     sri_rz = obj_rz[0][0]
     return sri_rz
+
+
+def getregimen(ruc):
+    obj_rz = frappe.db.sql("""SELECT regimen FROM   tabEmisor""" )
+    if not obj_rz:
+        sri_rz = " "
+    sri_rz = obj_rz[0][0]
+    return sri_rz
+
 
 def getNombreComercial(ruc):
     obj_nc = frappe.db.sql("""SELECT nombre_comercial FROM   tabEmisor""")
