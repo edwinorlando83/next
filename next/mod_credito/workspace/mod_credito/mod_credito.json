@@ -8,13 +8,14 @@
  "hide_custom": 0,
  "icon": "loan",
  "idx": 0,
+ "is_hidden": 0,
  "label": "mod_credito",
  "links": [
   {
    "hidden": 0,
    "is_query_report": 0,
    "label": "Maestros",
-   "link_count": 3,
+   "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -40,16 +41,26 @@
   },
   {
    "hidden": 0,
-   "is_query_report": 0,
+   "is_query_report": 1,
    "label": "Estado de Cuenta ",
    "link_count": 0,
-   "link_to": "saldo_clientes2",
-   "link_type": "Page",
+   "link_to": "estado_cuenta",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "estado_cuenta_todos",
+   "link_count": 0,
+   "link_to": "estado_cuenta_todos",
+   "link_type": "Report",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2023-01-09 07:31:03.450151",
+ "modified": "2023-01-27 05:30:49.411063",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "mod_credito",

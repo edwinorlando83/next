@@ -8,6 +8,7 @@
  "hide_custom": 0,
  "icon": "small-file",
  "idx": 0,
+ "is_hidden": 0,
  "label": "modventas",
  "links": [
   {
@@ -26,44 +27,6 @@
    "link_to": "Solicitud",
    "link_type": "DocType",
    "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Reportes Egresos",
-   "link_count": 3,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Facturas Electr\u00f3nicas Emitidas",
-   "link_count": 0,
-   "link_to": "reporte_ventas",
-   "link_type": "Report",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Otros Egresos Emitidos",
-   "link_count": 0,
-   "link_to": "reporte_ventas_nv",
-   "link_type": "Report",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Todos los Egresos",
-   "link_count": 0,
-   "link_to": "reporte_ventas_todos",
-   "link_type": "Report",
-   "onboard": 1,
    "type": "Link"
   },
   {
@@ -151,9 +114,57 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reportes Egresos",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Facturas Electr\u00f3nicas Emitidas",
+   "link_count": 0,
+   "link_to": "reporte_ventas",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Otros Egresos Emitidos",
+   "link_count": 0,
+   "link_to": "reporte_ventas_nv",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Todos los Egresos",
+   "link_count": 0,
+   "link_to": "reporte_ventas_todos",
+   "link_type": "Report",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "estado_cuenta",
+   "link_count": 0,
+   "link_to": "estado_cuenta",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-11-27 05:53:25.696101",
+ "modified": "2023-01-27 05:02:31.245357",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "modventas",

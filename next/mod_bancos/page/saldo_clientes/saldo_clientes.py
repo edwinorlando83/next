@@ -7,7 +7,7 @@ def get_saldo_otros_egresos(cliente):
     sql = """ select d.solicitud,d.name, d.cuota_numero , d.fecha,d.cuota_valor ,d.saldo ,  case when (d.fecha <= CURRENT_DATE() ) then 'SI' else 'NO' end atrasado
  ,s.numero_solicitud 
  from tabcliente_deudas  d
- inner join tabSolicitud  s on ( s.name =  d.solicitud )
+ left join tabSolicitud  s on ( s.name =  d.solicitud )
     where d.saldo > 0  and  d.cliente ='{0}'  
     order by  d.fecha  """.format(cliente)
     return frappe.db.sql(sql,as_dict=True)
