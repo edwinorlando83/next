@@ -167,7 +167,15 @@ function drawData(datos) {
 	if (mostar)
 		me.page.main.find(".divResultado").html(html);
 	else {
+		if(datos.saldo==0){
+		
 		me.page.main.find(".divResultado").html('<div class="alert alert-warning">No hay datos</div>');
+	}
+		else{
+			me.page.main.find(".divResultado").html(`<div class="alert alert-warning"> 
+			Para registrar los pagos de CXC Iniciales, se debe ir a  <a href="/app/registro-de-cobros/new-registro-de-cobros-1" class="btn btn-sm btn-light"> Registros de cobros  </a> </div>
+			`);
+		}
 	}
 }
 function iradoc(doc) {
