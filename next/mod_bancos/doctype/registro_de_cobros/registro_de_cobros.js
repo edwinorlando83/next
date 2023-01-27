@@ -3,7 +3,18 @@
 
 frappe.ui.form.on('Registro de Cobros', {
   refresh: function (frm) {
-    borrarCobro()
+    borrarCobro();
+
+    cur_frm.add_custom_button(__('VER RECIVO'), function () {
+      window.open(
+        frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
+            + "doctype=" + encodeURIComponent("Registro de Cobros")
+            + "&name=" + encodeURIComponent(cur_frm.doc.name)
+            + "&format=" + encodeURIComponent('f_recivo')
+            + "&no_letterhead=0"));
+		  }).css({'background-color':'#FCC60B','font-weight': 'bold' , 'color':'black'});
+
+
   },
   onload: function (frm) {
     frm.set_query('factura', 'detallepago_fac_ventas', function (doc) {
@@ -26,7 +37,7 @@ frappe.ui.form.on('Registro de Cobros', {
       return {
         filters: [
           ['cliente', '=', frm.doc.clientes],
-          ['saldo', '>', 0]['docstatus', '=', 1]
+          ['saldo', '>', 0], ['docstatus', '=', 1]
         ]
       }
     })
@@ -40,8 +51,9 @@ frappe.ui.form.on('Registro de Cobros', {
         ]
       }
     })
-  }, 	validate: function (frm) {
-    validaciones()
+  },
+  validate: function (frm) {
+    validaciones();
     if (frm.doc.tipo == 'ANTICIPO') {
       frm.clear_table('detallepago_fac_ventas')
       frm.clear_table('detalle_cuotas_cobros')
@@ -49,8 +61,15 @@ frappe.ui.form.on('Registro de Cobros', {
     if (frm.doc.tipo == 'FACTURA') {
       frm.clear_table('detalle_cuotas_cobros')
     }
+    if (frm.doc.tipo == 'CXC INICIALES') {
+
+      validarpagoCXCINI();
+   
+    }
+   
+
   },
-  clientes: function (frm) {}
+  clientes: function (frm) { }
 
 
 
@@ -72,7 +91,7 @@ frappe.ui.form.on('detallepago_fac_ventas', {
 
 })
 
-function validaciones () {
+function validaciones() {
   let suma = 0
   $.each(cur_frm.doc.detalle_pagos, function (i, row) {
     suma += row.cantidad
@@ -82,13 +101,13 @@ function validaciones () {
   }
 }
 
-function verificarCantidad (frm, doc, cdt, cdn) {
+function verificarCantidad(frm, doc, cdt, cdn) {
   if (doc.cantidad > doc.saldo) {
-    frappe.show_alert({message: __('La cantidad a pagar es mayor que el saldo.'), indicator: 'red'})
+    frappe.show_alert({ message: __('La cantidad a pagar es mayor que el saldo.'), indicator: 'red' })
     doc.cantidad = doc.saldo
   }
 }
-function getdatosFactura (frm, doc, cdt, cdn) {
+function getdatosFactura(frm, doc, cdt, cdn) {
   if (doc.factura !== undefined && doc.factura !== null) {
     frappe.call({
       doc: frm.doc,
@@ -108,10 +127,10 @@ function getdatosFactura (frm, doc, cdt, cdn) {
 }
 
 frappe.ui.form.on('detalle_pagos', {
-  refresh: function (frm) {}, tipo: function (frm, cdt, cdn) {}
+  refresh: function (frm) { }, tipo: function (frm, cdt, cdn) { }
 })
 
-function calcula_total () {
+function calcula_total() {
   let t_total = 0
   $.each(cur_frm.doc.detallepago_fac_ventas, function (i, row) {
     t_total += row.cantidad
@@ -120,30 +139,45 @@ function calcula_total () {
 
   cur_frm.refresh_field('detalle_pagos')
 }
-function borrarCobro () {
+function borrarCobro() {
   if (cur_frm.doc.docstatus == 1) {
- 
-	cur_frm.page.add_menu_item('ANULAR/CANCELAR COBRO', function() {
-		frappe.confirm('¿Esta seguro de ANULAR/CANCELAR  el cobro seleccionado?',
-			() => {
+
+    cur_frm.page.add_menu_item('ANULAR/CANCELAR COBRO', function () {
+      frappe.confirm('¿Esta seguro de ANULAR/CANCELAR  el cobro seleccionado?',
+        () => {
 
 
-				frappe.call({
-					doc: cur_frm.doc,
-					method: 'borrarcobro',
-				 	callback: r => {
-						frappe.msgprint( r.message);
-						cur_frm.refresh_fields();
-			  
-					}
-				  });
-				 
-			
-			}, () => {
-				 
-			});
-	});
+          frappe.call({
+            doc: cur_frm.doc,
+            method: 'borrarcobro',
+            callback: r => {
+              frappe.msgprint(r.message);
+              cur_frm.refresh_fields();
 
- 
+            }
+          });
+
+
+        }, () => {
+
+        });
+    });
+
+
+  }
+}
+
+function validarpagoCXCINI(){
+  let saldocxc=0;
+  let saldodetpagos=0;
+
+  $.each(cur_frm.doc.registro_cobros_cxc_iniciales, function (i, row) {
+    saldocxc += row.valor;
+  });
+  $.each(cur_frm.doc.detalle_pagos, function (i, row) {
+    saldodetpagos += row.cantidad;
+  });
+  if(saldodetpagos != saldocxc || saldocxc == 0 || saldodetpagos==0  ){
+    frappe.throw('Los valores de CXC Inicial y Formas de Pago deben coincidir, y ser mayores que cero');
   }
 }
