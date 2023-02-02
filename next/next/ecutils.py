@@ -104,11 +104,11 @@ def genenarXmlFacturas(clave_acceso):
     dirMatriz = ET.SubElement(infoTributaria, "dirMatriz")
     dirMatriz.text = getdirMatriz(ruc)
     rimpe = getregimen(ruc)
-    vacio = len(strip(rimpe)) 
+    vacio = len(rimpe.strip()) 
     if vacio > 0:
         contribuyenteRimpe = ET.SubElement(infoTributaria, "contribuyenteRimpe")
         contribuyenteRimpe.text = getregimen(ruc)
-        
+
     infoFactura = ET.SubElement(factura, "infoFactura")
     fechaEmision = ET.SubElement(infoFactura, "fechaEmision")
     femi = (clave_acceso[0:-47] + '/' +
@@ -296,7 +296,7 @@ def genenarXmlNC(clave_acceso,docnc):
     dirMatriz.text = getdirMatriz(ruc)
 
     rimpe = getregimen(ruc)
-    vacio = len(strip(rimpe)) 
+    vacio = len(rimpe.strip()) 
     if vacio > 0:
         contribuyenteRimpe = ET.SubElement(infoTributaria, "contribuyenteRimpe")
         contribuyenteRimpe.text = getregimen(ruc)
