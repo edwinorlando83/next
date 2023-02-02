@@ -103,7 +103,12 @@ def genenarXmlFacturas(clave_acceso):
     secuencial.text = clave_acceso[30:-10]
     dirMatriz = ET.SubElement(infoTributaria, "dirMatriz")
     dirMatriz.text = getdirMatriz(ruc)
-
+    rimpe = getregimen(ruc)
+    vacio = len(strip(rimpe)) 
+    if vacio > 0:
+        contribuyenteRimpe = ET.SubElement(infoTributaria, "contribuyenteRimpe")
+        contribuyenteRimpe.text = getregimen(ruc)
+        
     infoFactura = ET.SubElement(factura, "infoFactura")
     fechaEmision = ET.SubElement(infoFactura, "fechaEmision")
     femi = (clave_acceso[0:-47] + '/' +
@@ -490,6 +495,7 @@ def genenarXmlRetencion(clave_acceso,doc):
     dirMatriz = ET.SubElement(infoTributaria, "dirMatriz")
     dirMatriz.text = getdirMatriz(ruc)
 
+
     infoCompRetencion = ET.SubElement(comprobanteRetencion, "infoCompRetencion")
     fechaEmision = ET.SubElement(infoCompRetencion, "fechaEmision")
     femi = (clave_acceso[0:-47] + '/' + clave_acceso[2:-45] + '/' + clave_acceso[4:-41])
@@ -585,7 +591,7 @@ def getRazonSocial(ruc):
 def getregimen(ruc):
     obj_rz = frappe.db.sql("""SELECT regimen FROM   tabEmisor""" )
     if not obj_rz:
-        sri_rz = " "
+        sri_rz = ""
     sri_rz = obj_rz[0][0]
     return sri_rz
 
