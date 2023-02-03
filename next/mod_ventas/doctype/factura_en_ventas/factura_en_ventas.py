@@ -137,6 +137,18 @@ class FacturaenVentas(Document):
         cnfg_inv_negativo = frappe.db.get_single_value("configuraciones_generales","cnfg_inv_negativo")
         if cnfg_inv_negativo == 0:
             ComprobarStock(self)
+        
+        #comprobar si es artesano
+        emisor = frappe.get_doc("Emisor",self.emisor)
+        if emisor.extra:
+            contiene=False
+            for inf in self.infoadicional:
+                if inf.nombre == 'Calif. Art':
+                    contiene = True
+            if contiene == False:
+                self.append("infoadicional",{"nombre":"Calif. Art", "valor":emisor.extra})
+
+
                  
 
     def on_update(self):        
