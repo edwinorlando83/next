@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Bancos</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}}]",
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Bancos</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}}]",
  "creation": "2022-10-03 14:40:37.249542",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -8,6 +8,7 @@
  "hide_custom": 0,
  "icon": "income",
  "idx": 0,
+ "is_hidden": 0,
  "label": "mod_bancos",
  "links": [
   {
@@ -67,9 +68,27 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reportes",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "reporte_cobros",
+   "link_count": 0,
+   "link_to": "reporte_cobros",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-10-23 06:17:18.155369",
+ "modified": "2023-02-12 08:16:02.435515",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "mod_bancos",
