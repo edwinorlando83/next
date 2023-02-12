@@ -1,7 +1,8 @@
 
 frappe.ui.form.on('Clientes', {
 	refresh: function (frm) {
-
+		//getCantones_frm();
+		//getParroquias();
 	},
 	cliente_sucursales_on_form_rendered: function (frm) {
 
@@ -27,38 +28,37 @@ frappe.ui.form.on('Clientes', {
 
 frappe.ui.form.on('cliente_sucursales', {  
     clsu_provincia(frm, cdt, cdn) {  
-        // frm: current ToDo form
-        // cdt: child DocType 'Dynamic Link'
-        // cdn: child docname (something like 'a6dfk76')
-        // cdt and cdn are useful for identifying which row triggered this event
-	 
-		getCantones(frm, cdt, cdn);
+    	getCantones(frm, cdt, cdn);
     },
 	clsu_canton(frm, cdt, cdn) {  
-        
-	 
-		getParroquias(frm, cdt, cdn);
+       getParroquias(frm, cdt, cdn);
     }
 });
 
 function getCantones(frm, cdt, cdn){
 	var fm = cur_frm.fields_dict["cliente_sucursales"].grid.fields_map;
 	const doc = frappe.get_doc(cdt, cdn);
-	frappe.call({
-		method: "next.next.doctype.dpa.dpa.get_cantones",
-		freeze: true,
-		freeze_message: "Buscar...",
-		args: {
-			provincia:	doc.clsu_provincia
-		},	 
-		callback: (r) => {		
-			cur_frm.fields_dict.cliente_sucursales.grid.update_docfield_property('clsu_canton', 'options',  r.message);		 
-		},
-	});
+	if (doc.clsu_provincia != null)
+	{		
+		frappe.call({
+			method: "next.next.doctype.dpa.dpa.get_cantones",
+			freeze: true,
+			freeze_message: "Buscar...",
+			args: {
+				provincia:	doc.clsu_provincia
+			},	 
+			callback: (r) => {		
+				cur_frm.fields_dict.cliente_sucursales.grid.update_docfield_property('clsu_canton', 'options',  r.message);		 
+			},
+		});
+	}
+	
 }
-function getParroquias(frm, cdt, cdn){
+function getParroquias( ){
 	var fm = cur_frm.fields_dict["cliente_sucursales"].grid.fields_map;
 	const doc = frappe.get_doc(cdt, cdn);
+	if (doc.clsu_canton != null)
+	{	
 	frappe.call({
 		method: "next.next.doctype.dpa.dpa.get_parroquia",
 		freeze: true,
@@ -71,6 +71,7 @@ function getParroquias(frm, cdt, cdn){
 			cur_frm.fields_dict.cliente_sucursales.grid.update_docfield_property('clsu_parroquia', 'options',  r.message);		 
 		},
 	});
+}
 }
 
 

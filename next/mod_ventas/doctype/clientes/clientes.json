@@ -20,6 +20,7 @@
   "cli_canton",
   "cli_parroquia",
   "direccion",
+  "cli_referencia",
   "sec01",
   "cliente_contactos",
   "sucursales_section",
@@ -171,7 +172,7 @@
   {
    "collapsible": 1,
    "fieldname": "otra_informaci\u00f3n_section",
-   "fieldtype": "Section Break",
+   "fieldtype": "Tab Break",
    "label": "Otra Informaci\u00f3n"
   },
   {
@@ -224,6 +225,11 @@
    "fieldname": "telefono_trabajo",
    "fieldtype": "Data",
    "label": "Tel\u00e9fono"
+  },
+  {
+   "fieldname": "cli_referencia",
+   "fieldtype": "Small Text",
+   "label": "Referencia de direcci\u00f3n"
   }
  ],
  "image_field": "foto",
@@ -237,7 +243,7 @@
    "link_fieldname": "clientes"
   }
  ],
- "modified": "2022-11-28 21:10:28.850984",
+ "modified": "2023-02-12 12:25:13.686698",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",

@@ -80,13 +80,26 @@ function show_entidad_info(inentidad) {
 function calcularPago() {
 	let suma = 0.0;
 	lstCutasapagar = [];
+	
 	lstCuotas.forEach((row) => {
 		let val1 = $('#' + row.name).val();
+		
+		 
 		if (val1) {
 			valor_ = parseFloat(val1);
+			let valsaldo = $('#' + row.name +"_saldo").html();	
+			valsaldo= valsaldo.replace("$","").trim() ;	 
+			let realsaldo = parseFloat(valsaldo);
+
+			if(valor_ >realsaldo  ){
+				$('#' + row.name).val(realsaldo)
+				frappe.msgprint("La cantidad máxima que puede abonar a la couta es:" + realsaldo);
+				valor_ = realsaldo;
+			}
+
 			if (valor_ != 0) {
 				suma += valor_;
-				let fila = { "name": row.name, "valor": valor_ }
+				let fila = { "name": row.name, "valor": valor_  , "saldo": realsaldo }
 				lstCutasapagar.push(fila);
 			}
 		}
@@ -116,7 +129,7 @@ function drawData(datos) {
 			<th style="width:70px">#Cuota</th>
 			<th style="width:100px" >Fecha</th>
 			<th  style="width:120px" >Valor</th>
-			<th style="width:120px" >Saldo Cuota</th>	
+			<th style="width:120px" >A Pagar</th>	
 			<th style="width:70px" >Atrasado</th>	
 			<th style="width:50px" > Abonar</th>	
 			<th style="width:40px" >  </th>		 
@@ -144,9 +157,9 @@ function drawData(datos) {
 		<td style="text-align: center" >${row.numero_solicitud} </td>	
 		<td style="text-align: center" >${row.cuota_numero} </td>
 			<td>${row.fecha} </td>
-			<td style="text-align:right;" >$ ${formatMoney(row.cuota_valor, ".", ",")} </td>
-			<td style="text-align:right;" >$ ${formatMoney(row.saldo)} </td>
-			<td style="text-align: center"  >${row.atrasado} </td>		
+			<td style="text-align:right;" ><font style="color:#d1d8dd"> $ ${formatMoney(row.cuota_valor, ".", ",")} </font> </td>
+			<td style="text-align:right; color:#1A6FC;" ><b style="font-size:18px; color:#1A6FC2" id="${row.name}_saldo" >$ ${formatMoney(row.saldo)} </b></td>
+			<td style="text-align: center; "  >${row.atrasado} </td>		
 			<td> <input onchange="calcularPago()" style="width:100px" type="number" id="${row.name}" name="${row.name}"   placeholder="0.00"
 			 > </td>	
 			 <td> <img onclick="copiarvalor('${row.name}', '${row.saldo}')"  style="cursor:pointer"  src="/assets/next/copy_icon.png" /> </td> 
@@ -229,12 +242,14 @@ function abonar() {
 
 function abonar_2() {
 
-	console.log(lstCutasapagar);
+ 
 	let msg = ` <b> A pagar </b> `;
 	lstCutasapagar.forEach((row) => {
 
 		msg += '<div>' + row.valor + '</div>';
 	});
+
+	console.log(lstCutasapagar);
 	let d = new frappe.ui.Dialog({
 		title: 'Datos del Pago',
 		fields: [
@@ -274,6 +289,7 @@ function abonarsw(values,lstCutasapagar) {
 	if (values.num_recivo != undefined) {
 		nrecivo = values.num_recivo;
 	}
+	return;
  
 	frappe.call({
 		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.abonar",
@@ -323,3 +339,38 @@ function formatMoney(amount, decimalCount = 2, decimal = ".", thousands = ",") {
 	}
 };
 
+function calcularAsigancionCuotas(){
+
+	let valor_asig = $('#txtPagar').val( );;
+	lstCutasapagar = []
+	lstCuotas.forEach((row) => {
+		  $('#' + row.name).val(); 
+	 
+			let valsaldo = $('#' + row.name +"_saldo").html();	
+			valsaldo= valsaldo.replace("$","").trim() ;	 
+			let realsaldo = parseFloat(valsaldo);
+			let fila ={};
+			if ( valor_asig> 0)
+			{
+						if(valor_asig > realsaldo){
+							$('#' + row.name).val(realsaldo);
+							fila = { "name": row.name, "valor": realsaldo  , "saldo": realsaldo };
+							lstCutasapagar.push(fila);
+							valor_asig = valor_asig - realsaldo;
+							
+						}
+						else{
+							$('#' + row.name).val(valor_asig);
+						
+							fila = { "name": row.name, "valor": valor_asig  , "saldo": realsaldo };
+							lstCutasapagar.push(fila);
+							valor_asig = 0; 
+						} 
+		}
+			 
+		 
+
+	});
+/*let smg = formatMoney(suma, ".", ",")
+	$('#lbl_apagar').html(smg)*/
+}

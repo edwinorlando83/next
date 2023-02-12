@@ -23,7 +23,7 @@
   {
    "fieldname": "cliente",
    "fieldtype": "Link",
-   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Cliente",
    "options": "Clientes",
    "reqd": 1,
@@ -56,6 +56,7 @@
   {
    "fieldname": "solicitud",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Solicitud",
    "options": "Solicitud",
    "set_only_once": 1
@@ -69,6 +70,7 @@
   {
    "fieldname": "saldo",
    "fieldtype": "Currency",
+   "in_list_view": 1,
    "label": "Saldo",
    "read_only": 1,
    "reqd": 1
@@ -109,10 +111,11 @@
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2022-09-06 04:48:11.622926",
+ "modified": "2023-02-12 11:13:40.603799",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "cliente_deudas",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
@@ -141,5 +144,7 @@
  ],
  "search_fields": "cuota_numero,fecha,cuota_valor",
  "sort_field": "fecha",
- "sort_order": "ASC"
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "ncliente"
 }
