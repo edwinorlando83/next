@@ -33,6 +33,7 @@ def abonar(cliente,valores,num_recivo):
 
         rc = frappe.new_doc("Registro de Cobros")
         rc.tipo = "CUOTAS"
+        rc.numero_recivo = num_recivo
         rc.fecha = datetime.datetime.now()
         rc.descripcion ="PAGO DE CUOTAS "  + txt 
         rc.clientes = cliente        

@@ -289,7 +289,7 @@ function abonarsw(values,lstCutasapagar) {
 	if (values.num_recivo != undefined) {
 		nrecivo = values.num_recivo;
 	}
-	return;
+ 
  
 	frappe.call({
 		"method": "next.mod_bancos.page.saldo_clientes.saldo_clientes.abonar",

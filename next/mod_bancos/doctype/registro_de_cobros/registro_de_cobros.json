@@ -8,6 +8,7 @@
   "clientes",
   "tipo",
   "descripcion",
+  "numero_recivo",
   "naming_series",
   "col001",
   "nombre_cliente",
@@ -161,11 +162,17 @@
    "label": "CXC Inicial",
    "mandatory_depends_on": "eval:doc.tipo=='CXC INICIALES'",
    "options": "registro_cobros_cxc_iniciales"
+  },
+  {
+   "fieldname": "numero_recivo",
+   "fieldtype": "Data",
+   "label": "# Recivo",
+   "unique": 1
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-12-19 16:02:29.127704",
+ "modified": "2023-02-12 18:00:54.100968",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "Registro de Cobros",
