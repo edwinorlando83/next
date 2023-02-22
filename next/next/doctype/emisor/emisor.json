@@ -219,7 +219,7 @@
    "fieldname": "regimen",
    "fieldtype": "Select",
    "label": "R\u00e9gimen",
-   "options": "\nCONTRIBUYENTE R\u00c9GIMEN RIMPE"
+   "options": "\nCONTRIBUYENTE R\u00c9GIMEN RIMPE\nCONTRIBUYENTE R\u00c9GIMEN GENERAL"
   },
   {
    "fieldname": "extra",
@@ -242,7 +242,7 @@
   }
  ],
  "links": [],
- "modified": "2023-02-03 11:38:03.477450",
+ "modified": "2023-02-22 10:32:28.095548",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",
