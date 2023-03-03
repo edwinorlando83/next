@@ -8,6 +8,7 @@
  "hide_custom": 0,
  "icon": "stock",
  "idx": 0,
+ "is_hidden": 0,
  "label": "mod_inventarios",
  "links": [
   {
@@ -69,34 +70,6 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Reportes",
-   "link_count": 2,
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Existencias",
-   "link_count": 0,
-   "link_to": "stock",
-   "link_type": "Report",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "kardex",
-   "link_count": 0,
-   "link_to": "Kardex",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Mestros",
    "link_count": 3,
    "onboard": 0,
@@ -149,9 +122,37 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reportes",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Existencias",
+   "link_count": 0,
+   "link_to": "stock",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "kardex",
+   "link_count": 0,
+   "link_to": "Reporte de Kardex",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2022-11-02 03:53:13.300386",
+ "modified": "2023-03-03 09:56:13.735039",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "mod_inventarios",
