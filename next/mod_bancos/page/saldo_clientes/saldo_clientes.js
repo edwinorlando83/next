@@ -88,8 +88,12 @@ function calcularPago() {
 		if (val1) {
 			valor_ = parseFloat(val1);
 			let valsaldo = $('#' + row.name +"_saldo").html();	
-			valsaldo= valsaldo.replace("$","").trim() ;	 
+			console.log('valsaldo',valsaldo);
+			valsaldo= valsaldo.replace("$","").replace(",","").trim() ;	 
+			console.log('valsaldo 2:',valsaldo);
 			let realsaldo = parseFloat(valsaldo);
+			console.log('realsaldo',realsaldo);
+			console.log('valor_',valor_);
 
 			if(valor_ >realsaldo  ){
 				$('#' + row.name).val(realsaldo)
