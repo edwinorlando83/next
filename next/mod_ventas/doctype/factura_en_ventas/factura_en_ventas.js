@@ -76,7 +76,7 @@ frappe.ui.form.on('Factura en Ventas', {
   },
   generarxml: function (frm) {
     if (frm.doc.estado != 'AUTORIZADO') {
-      if (frm.doc.estado == 'GENERADO') {
+      if (frm.doc.docstatus == 0) {
         frappe.throw(__('VALIDE LA FACTURA'))
       } else {
         frappe.call({
