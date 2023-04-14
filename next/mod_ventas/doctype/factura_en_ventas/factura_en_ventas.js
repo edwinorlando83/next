@@ -40,22 +40,22 @@ frappe.ui.form.on('Factura en Ventas', {
     cur_frm.add_custom_button(__('VER RIDE'), function () {
       window.open(
         frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
-            + "doctype=" + encodeURIComponent("Factura en Ventas")
-            + "&name=" + encodeURIComponent(cur_frm.doc.name)
-            + "&format=" + encodeURIComponent('RIDE-FACTURA')
-            + "&no_letterhead=0"));
-		  }).css({'background-color':'#FCC60B','font-weight': 'bold' , 'color':'black'});
+          + "doctype=" + encodeURIComponent("Factura en Ventas")
+          + "&name=" + encodeURIComponent(cur_frm.doc.name)
+          + "&format=" + encodeURIComponent('RIDE-FACTURA')
+          + "&no_letterhead=0"));
+    }).css({ 'background-color': '#FCC60B', 'font-weight': 'bold', 'color': 'black' });
 
-      cur_frm.add_custom_button(__('VER RECIVO'), function () {
-        window.open(
-          frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
-              + "doctype=" + encodeURIComponent("Factura en Ventas")
-              + "&name=" + encodeURIComponent(cur_frm.doc.name)
-              + "&format=" + encodeURIComponent('FACTURA-RECIVO')
-              + "&no_letterhead=0"));
-        }).css({'background-color':'#FCC60B','font-weight': 'bold' , 'color':'black'});
+    cur_frm.add_custom_button(__('VER RECIVO'), function () {
+      window.open(
+        frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
+          + "doctype=" + encodeURIComponent("Factura en Ventas")
+          + "&name=" + encodeURIComponent(cur_frm.doc.name)
+          + "&format=" + encodeURIComponent('FACTURA-RECIVO')
+          + "&no_letterhead=0"));
+    }).css({ 'background-color': '#FCC60B', 'font-weight': 'bold', 'color': 'black' });
 
-    
+
   },
   validate(frm) {
     frm.barcode_ca = frm.clavedeacceso
@@ -193,23 +193,23 @@ function calcular_valores() {
   var subtotal_iva12 = 0;
   var subtotal_iva0 = 0;
   var subtotal_nosujiva = 0;
-  
+
   var iva_total = 0;
 
   $.each(cur_frm.doc.detalles_facventas, function (i, row) {
     // calcula descuento
     let valordescuento = 0;
-    
+
     if (row.desporcentaje > 0)
       valordescuento = (row.preciounitario * row.desporcentaje) / 100;
-    
+
     row.descuento = valordescuento
-    
-    let precio_calc =   roundNumber( (row.preciounitario - valordescuento) * row.cantidad,2);
+
+    let precio_calc = roundNumber((row.preciounitario - valordescuento) * row.cantidad, 2);
 
     if (row.sri_iva == "6") //No Objeto de Impuesto
     {
-      subtotal_nosujiva+=precio_calc;
+      subtotal_nosujiva += precio_calc;
       row.iva_valor = 0;
     }
     else
@@ -220,17 +220,17 @@ function calcular_valores() {
       }
       else // 12% / 14%
       {
-      
-        let  iva_valor = (precio_calc * row.tarifa_iva) / 100;
+
+        let iva_valor = (precio_calc * row.tarifa_iva) / 100;
         row.iva_valor = roundNumber(iva_valor, 2);
-        
-        subtotal_iva12   += precio_calc;
+
+        subtotal_iva12 += precio_calc;
 
       }
 
     row.preciototalsinimpuesto = precio_calc;
     row.totallinea = roundNumber(precio_calc + row.iva_valor, 2);
-    totalDescuentos += row.descuento;        
+    totalDescuentos += row.descuento;
     iva_total += row.iva_valor;
   })
 
@@ -239,8 +239,8 @@ function calcular_valores() {
   cur_frm.doc.subtotal0 = subtotal_iva0;
   cur_frm.doc.noobjetoiva = subtotal_nosujiva;
   cur_frm.doc.iva_total = iva_total;
-  cur_frm.doc.importetotal =roundNumber( subtotal_iva12+ subtotal_iva0+subtotal_nosujiva + iva_total ,2);
-  
+  cur_frm.doc.importetotal = roundNumber(subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva + iva_total, 2);
+
   cur_frm.doc.saldo = cur_frm.doc.importetotal;
 
   cur_frm.refresh_fields();
@@ -325,13 +325,12 @@ function generarNotaCreditoDescuento() {
           label: 'Valor del Descuento',
           fieldname: 'valor',
           fieldtype: 'Currency',
-          requiered:1
-      }, (values) => {
+          requiered: 1
+        }, (values) => {
           console.log(values.valor);
 
-          if(values.valor > cur_frm.doc.saldo )
-          {
-            frappe.msgprint( "EL valor de descuento debe ser menor al valor del saldo de la factura"); 
+          if (values.valor > cur_frm.doc.saldo) {
+            frappe.msgprint("EL valor de descuento debe ser menor al valor del saldo de la factura");
             return;
           }
 
@@ -349,19 +348,19 @@ function generarNotaCreditoDescuento() {
                 indicator: 'green',
                 message: r.message
               })
-  
+
               frappe.set_route('Form', 'notasCredito', r.message)
             }
           })
 
-      })
+        })
 
 
 
-    
+
       }, () => {
       });
-      
+
   })
   // }
 }

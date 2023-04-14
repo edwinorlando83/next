@@ -278,7 +278,7 @@
   },
   {
    "allow_on_submit": 1,
-   "depends_on": "eval:doc.estado=='ERROR' ",
+   "depends_on": "eval:doc.estado!='AUTORIZADO' ",
    "fieldname": "generarxml",
    "fieldtype": "Button",
    "label": "Re-Generar XML ( En Caso de Error)"
@@ -460,7 +460,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2023-01-10 16:36:21.627232",
+ "modified": "2023-04-14 11:00:54.792121",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
