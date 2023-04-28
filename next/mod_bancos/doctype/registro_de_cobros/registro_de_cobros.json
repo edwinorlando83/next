@@ -47,6 +47,7 @@
    "default": "Today",
    "fieldname": "fecha",
    "fieldtype": "Date",
+   "in_list_view": 1,
    "label": "Fecha",
    "reqd": 1
   },
@@ -57,9 +58,8 @@
   {
    "fieldname": "clientes",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Id. de Cliente",
+   "label": "Cliente",
    "options": "Clientes",
    "print_hide": 1,
    "reqd": 1
@@ -67,7 +67,6 @@
   {
    "fieldname": "descripcion",
    "fieldtype": "Data",
-   "in_standard_filter": 1,
    "label": "Descripci\u00f3n",
    "mandatory_depends_on": "eval:doc.tipo=='ANTICIPO'"
   },
@@ -166,13 +165,15 @@
   {
    "fieldname": "numero_recivo",
    "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "# Recivo",
    "unique": 1
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2023-02-12 18:00:54.100968",
+ "modified": "2023-04-28 06:02:02.412276",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "Registro de Cobros",
@@ -210,5 +211,6 @@
  "sort_field": "modified",
  "sort_order": "ASC",
  "states": [],
+ "title_field": "nombre_cliente",
  "track_changes": 1
 }

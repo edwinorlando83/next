@@ -128,13 +128,15 @@ function drawData(datos) {
 		<thead>
 		  <tr>
 		    
-			<th style="width:160px" > Cod. Interno </th>
+			<th style="width:160px" > Ver Documento </th>
 			<th style="width:160px" > # Solicitud </th>
+			<th style="width:160px" > Fecha Emsión </th>
 			<th style="width:70px">#Cuota</th>
 			<th style="width:100px" >Fecha</th>
 			<th  style="width:120px" >Valor</th>
 			<th style="width:120px" >A Pagar</th>	
 			<th style="width:70px" >Atrasado</th>	
+			<th style="width:70px" >Dias Atrazo</th>	
 			<th style="width:50px" > Abonar</th>	
 			<th style="width:40px" >  </th>		 
 		  </tr>
@@ -152,18 +154,27 @@ function drawData(datos) {
 		sumac += row.saldo;
 		var color = '';
 		if (row.atrasado == 'SI') {
-			color = 'style="background-color:#E74C3C" ';
+			color = 'style="background-color:#F58B8B" ';
 			sumaatrasado += row.saldo;
 		}
+		let nsolicitud="";
+		if( row.numero_solicitud != 'null' && row.numero_solicitud != undefined)
+		{
+			nsolicitud = row.numero_solicitud;
+		}
 		html += `<tr ${color}  >
+
+		
 		
 		<td> <div  onclick="iradoc('${row.solicitud}')"  style="cursor:pointer"> ${row.solicitud} </div>  </td>
-		<td style="text-align: center" >${row.numero_solicitud} </td>	
+		<td style="text-align: center" >${nsolicitud} </td>	
+		<td style="text-align: center" >${row.fechaemision} </td>	
 		<td style="text-align: center" >${row.cuota_numero} </td>
 			<td>${row.fecha} </td>
-			<td style="text-align:right;" ><font style="color:#d1d8dd"> $ ${formatMoney(row.cuota_valor, ".", ",")} </font> </td>
-			<td style="text-align:right; color:#1A6FC;" ><b style="font-size:18px; color:#1A6FC2" id="${row.name}_saldo" >$ ${formatMoney(row.saldo)} </b></td>
-			<td style="text-align: center; "  >${row.atrasado} </td>		
+			<td style="text-align:right;" ><font style="color:#616A6B"> $ ${formatMoney(row.cuota_valor, ".", ",")} </font> </td>
+			<td style="text-align:right; color:#FAFCFF;" ><b style="font-size:18px; color:#616A6B" id="${row.name}_saldo" >$ ${formatMoney(row.saldo)} </b></td>
+			<td style="text-align: center; "  >${row.atrasado} </td>	
+			<td style="text-align: center" >${row.dias_atrazo} </td>		
 			<td> <input onchange="calcularPago()" style="width:100px" type="number" id="${row.name}" name="${row.name}"   placeholder="0.00"
 			 > </td>	
 			 <td> <img onclick="copiarvalor('${row.name}', '${row.saldo}')"  style="cursor:pointer"  src="/assets/next/copy_icon.png" /> </td> 
@@ -171,7 +182,7 @@ function drawData(datos) {
 
 	});
 	html += `	<tfoot>  <tr>
-	<td colspan="3"  style="text-align:right;"> <p>Total:</p>
+	<td colspan="5"  style="text-align:right;"> <p>Total:</p>
 	<p>Total atrasado:</p>
 	</td>
 	<td  style="text-align:left;" > <p> <b>$ ${formatMoney(sumac)} </b> </p> 
