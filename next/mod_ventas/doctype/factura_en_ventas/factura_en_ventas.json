@@ -368,6 +368,7 @@
    "fieldname": "naming_series",
    "fieldtype": "Code",
    "hidden": 1,
+   "label": "Codigo",
    "options": "VENT-.YYYY.-"
   },
   {
@@ -463,7 +464,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2023-05-15 18:39:38.268928",
+ "modified": "2023-06-07 05:09:57.614113",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
@@ -509,7 +510,7 @@
    "write": 1
   }
  ],
- "search_fields": "cliente,ncliente",
+ "search_fields": "num_fac,ncliente,importetotal,saldo",
  "sort_field": "modified",
  "sort_order": "ASC",
  "states": [],

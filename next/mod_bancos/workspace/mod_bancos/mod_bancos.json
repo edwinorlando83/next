@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Bancos</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}}]",
+ "content": "[{\"id\":\"aqX6InPWpo\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Bancos</span>\",\"col\":12}},{\"id\":\"wTF-K2K34M\",\"type\":\"card\",\"data\":{\"card_name\":\"Cobros de Clientes\",\"col\":4}},{\"id\":\"t-2aPalTG9\",\"type\":\"card\",\"data\":{\"card_name\":\"Pagos a proveedores\",\"col\":4}},{\"id\":\"jzXHdIJF77\",\"type\":\"card\",\"data\":{\"card_name\":\"Cheques Recibidos\",\"col\":4}},{\"id\":\"YHdKZ1FSPm\",\"type\":\"card\",\"data\":{\"card_name\":\"Caja\",\"col\":4}},{\"id\":\"XhWYlUDjn2\",\"type\":\"card\",\"data\":{\"card_name\":\"Bancos\",\"col\":4}},{\"id\":\"oCXpBKBXMY\",\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}}]",
  "creation": "2022-10-03 14:40:37.249542",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -14,17 +14,35 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Maestros",
-   "link_count": 5,
+   "label": "Reportes",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Reporte de Cobros",
+   "link_count": 0,
+   "link_to": "reporte_cobros",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheques Recibidos",
+   "link_count": 1,
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Bancos",
+   "label": "Cheques",
    "link_count": 0,
-   "link_to": "BANCOS",
+   "link_to": "cheque_postfechado",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -32,12 +50,10 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Registro de cobros",
-   "link_count": 0,
-   "link_to": "Registro de Cobros",
-   "link_type": "DocType",
+   "label": "Pagos a proveedores",
+   "link_count": 1,
    "onboard": 0,
-   "type": "Link"
+   "type": "Card Break"
   },
   {
    "hidden": 0,
@@ -52,7 +68,33 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Cierre de caja",
+   "label": "Cobros de Clientes",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Registro de Cobros",
+   "link_count": 0,
+   "link_to": "Registro de Cobros",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Caja",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cierre Caja",
    "link_count": 0,
    "link_to": "Cierre Caja",
    "link_type": "DocType",
@@ -62,36 +104,27 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "cheque_postfechado",
-   "link_count": 0,
-   "link_to": "cheque_postfechado",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Reportes",
+   "label": "Bancos",
    "link_count": 1,
    "onboard": 0,
    "type": "Card Break"
   },
   {
    "hidden": 0,
-   "is_query_report": 1,
-   "label": "reporte_cobros",
+   "is_query_report": 0,
+   "label": "Bancos",
    "link_count": 0,
-   "link_to": "reporte_cobros",
-   "link_type": "Report",
+   "link_to": "BANCOS",
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   }
  ],
- "modified": "2023-02-12 08:16:02.435515",
+ "modified": "2023-06-07 05:57:53.415718",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "mod_bancos",
+ "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,

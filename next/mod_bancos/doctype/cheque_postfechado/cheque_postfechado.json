@@ -24,7 +24,6 @@
   {
    "fieldname": "cliente",
    "fieldtype": "Link",
-   "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Id. de Cliente",
    "options": "Clientes",
@@ -74,8 +73,9 @@
   },
   {
    "fieldname": "banco_emisor",
-   "fieldtype": "Data",
+   "fieldtype": "Link",
    "label": "Banco Emisor",
+   "options": "BANCOS",
    "reqd": 1
   },
   {
@@ -109,10 +109,11 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2022-09-06 04:40:06.569612",
+ "modified": "2023-06-07 05:59:40.530474",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "cheque_postfechado",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -143,5 +144,6 @@
  "search_fields": "cliente,banco_emisor,numero_cheque,total",
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "title_field": "nombre_cliente"
 }

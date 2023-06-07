@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Factura Electr\u00f3nica\",\"col\":3}},{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes Egresos\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Estado de Cuenta\",\"col\":4}}]",
+ "content": "[{\"id\":\"x2tajODa-o\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Factura Electr\u00f3nica\",\"col\":3}},{\"id\":\"aMw5gpAkx4\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"id\":\"5m6OQ0GuJL\",\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"id\":\"EZDOaSuNps\",\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}},{\"id\":\"QyqfUR7Nm0\",\"type\":\"card\",\"data\":{\"card_name\":\"Reportes Egresos\",\"col\":4}},{\"id\":\"H3Sqvasgef\",\"type\":\"card\",\"data\":{\"card_name\":\"Estado de Cuenta\",\"col\":4}},{\"id\":\"OXMOzqs_Yu\",\"type\":\"card\",\"data\":{\"card_name\":\"Retenciones recibidas\",\"col\":4}}]",
  "creation": "2022-10-03 15:41:26.219979",
  "docstatus": 0,
  "doctype": "Workspace",
@@ -162,12 +162,31 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Retenciones recibidas",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de retenciones",
+   "link_count": 0,
+   "link_to": "Retenciones_recibidas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2023-02-12 17:07:51.986574",
+ "modified": "2023-06-07 04:33:52.326461",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "modventas",
+ "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
