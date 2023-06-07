@@ -116,6 +116,12 @@ after_install = "next.install.after_install"
 # Scheduled Tasks
 # ---------------
 
+scheduler_events = { 
+ 	"hourly": [ "next.tasks.hourly"
+	]
+ 
+  }
+
 # scheduler_events = {
 # 	"all": [
 # 		"next.tasks.all"

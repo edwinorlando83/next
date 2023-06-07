@@ -8,10 +8,10 @@
  "field_order": [
   "estab",
   "cliente",
-  "num_fac",
   "col1",
   "fechaemision",
   "ncliente",
+  "num_fac",
   "propina",
   "column_break_10",
   "bajarstock",
@@ -46,10 +46,10 @@
   "formapago",
   "clavedeacceso",
   "barcode_ca",
-  "fecha_auto",
   "generarxml",
   "sri_establecimiento",
   "col020",
+  "fecha_auto",
   "numero_auto",
   "sri_ambiente",
   "estado",
@@ -157,6 +157,7 @@
   {
    "fieldname": "bcdb",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Buscar por C\u00f3digo de Barras"
   },
   {
@@ -246,6 +247,7 @@
   {
    "fieldname": "salto009",
    "fieldtype": "Section Break",
+   "hidden": 1,
    "label": "Retenciones Aplicadas"
   },
   {
@@ -379,6 +381,7 @@
    "fetch_from": "cliente.nombres",
    "fieldname": "ncliente",
    "fieldtype": "Data",
+   "hidden": 1,
    "in_list_view": 1,
    "label": "Nombre del Cliente",
    "read_only": 1
@@ -460,7 +463,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2023-04-14 11:00:54.792121",
+ "modified": "2023-05-15 18:39:38.268928",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
