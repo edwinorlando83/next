@@ -19,8 +19,9 @@ class FacturadeCompras(Document):
     def on_update(self): 
             RegistarIngresoProductos(self)
             if self.pagoefectivo == 1:
-                registarPago(self)
-                self.saldo=0.0
+                if self.docstatus== 1:
+                    registarPago(self)
+                    self.saldo=0.0
 
      
 

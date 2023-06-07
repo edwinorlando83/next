@@ -185,6 +185,7 @@
    "fieldname": "registrocobro",
    "fieldtype": "Link",
    "label": "Registro de Pago",
+   "no_copy": 1,
    "options": "Registro de Pagos",
    "read_only": 1
   },
@@ -290,13 +291,15 @@
    "fieldname": "comprobante_retencion",
    "fieldtype": "Link",
    "label": "comprobante_retencion",
-   "options": "comprobante_retencion"
+   "no_copy": 1,
+   "options": "comprobante_retencion",
+   "read_only": 1
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2023-01-02 21:28:36.847750",
+ "modified": "2023-06-07 04:12:35.789110",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",
