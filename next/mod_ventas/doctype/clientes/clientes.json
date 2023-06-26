@@ -176,11 +176,13 @@
    "label": "Otra Informaci\u00f3n"
   },
   {
+   "allow_in_quick_entry": 1,
    "fieldname": "observacion",
    "fieldtype": "Small Text",
    "label": "Observaci\u00f3n"
   },
   {
+   "allow_in_quick_entry": 1,
    "fieldname": "direccion_trabajo",
    "fieldtype": "Data",
    "label": "Direcci\u00f3n del trabajo"
@@ -243,7 +245,7 @@
    "link_fieldname": "clientes"
   }
  ],
- "modified": "2023-02-12 12:25:13.686698",
+ "modified": "2023-06-26 17:32:36.629161",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",
