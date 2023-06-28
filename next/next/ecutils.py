@@ -104,10 +104,11 @@ def genenarXmlFacturas(clave_acceso):
     dirMatriz = ET.SubElement(infoTributaria, "dirMatriz")
     dirMatriz.text = getdirMatriz(ruc)
     rimpe = getregimen(ruc)
-    vacio = len(rimpe.strip()) 
-    if vacio > 0:
-        contribuyenteRimpe = ET.SubElement(infoTributaria, "contribuyenteRimpe")
-        contribuyenteRimpe.text = getregimen(ruc)
+    if rimpe:
+        vacio = len(rimpe.strip()) 
+        if vacio > 0:
+            contribuyenteRimpe = ET.SubElement(infoTributaria, "contribuyenteRimpe")
+            contribuyenteRimpe.text = getregimen(ruc)
 
     infoFactura = ET.SubElement(factura, "infoFactura")
     fechaEmision = ET.SubElement(infoFactura, "fechaEmision")
@@ -296,10 +297,11 @@ def genenarXmlNC(clave_acceso,docnc):
     dirMatriz.text = getdirMatriz(ruc)
 
     rimpe = getregimen(ruc)
-    vacio = len(rimpe.strip()) 
-    if vacio > 0:
-        contribuyenteRimpe = ET.SubElement(infoTributaria, "contribuyenteRimpe")
-        contribuyenteRimpe.text = getregimen(ruc)
+    if rimpe:
+        vacio = len(rimpe.strip()) 
+        if vacio > 0:
+            contribuyenteRimpe = ET.SubElement(infoTributaria, "contribuyenteRimpe")
+            contribuyenteRimpe.text = getregimen(ruc)
 
 
     infoFactura = ET.SubElement(factura, "infoNotaCredito")

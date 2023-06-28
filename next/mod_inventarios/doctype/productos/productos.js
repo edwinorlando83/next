@@ -37,14 +37,18 @@ frappe.ui.form.on('Productos', {
 })
 
 frappe.ui.form.on('productos_precios', {
-  precio_siniva: function (frm, cdt, cdn) {
+  precio: function (frm, cdt, cdn) {
     const docpp = frappe.get_doc(cdt, cdn);
     frappe.db.get_doc('Impuestos Venta', frm.doc.impuesto)
       .then(doc => {
-
-        let total = docpp.precio_siniva + (docpp.precio_siniva * doc.tarifa / 100);
-        total = roundNumber(total, 2);
-        docpp.precio = total;
+        console.log(doc );
+        let total = docpp.precio  / ( 1 + (doc.tarifa / 100));
+        console.log(docpp.precio );
+        console.log(doc.tarifa );
+        console.log(total);
+       // total = roundNumber(total );
+        precision('precio_siniva', docpp)
+        docpp.precio_siniva  = total;
         cur_frm.refresh_field('productos_precios');
       })
   }

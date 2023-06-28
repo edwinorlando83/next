@@ -205,8 +205,8 @@ function calcular_valores() {
 
     row.descuento = valordescuento
 
-    let precio_calc = roundNumber((row.preciounitario - valordescuento) * row.cantidad, 2);
-
+   // let precio_calc = roundNumber((row.preciounitario - valordescuento) * row.cantidad, 2);
+    let precio_calc =  (row.preciounitario - valordescuento) * row.cantidad;
     if (row.sri_iva == "6") //No Objeto de Impuesto
     {
       subtotal_nosujiva += precio_calc;
@@ -222,25 +222,36 @@ function calcular_valores() {
       {
 
         let iva_valor = (precio_calc * row.tarifa_iva) / 100;
-        row.iva_valor = roundNumber(iva_valor, 2);
+
+       
+
+        //row.iva_valor = roundNumber(iva_valor, 2);
 
         subtotal_iva12 += precio_calc;
 
       }
-
+      precision('iva_valor', row);
+      precision('preciototalsinimpuesto', row);
+      precision('totallinea', row);
     row.preciototalsinimpuesto = precio_calc;
     row.totallinea = roundNumber(precio_calc + row.iva_valor, 2);
     totalDescuentos += row.descuento;
     iva_total += row.iva_valor;
   })
-
+  precision('totaldescuento',  cur_frm.doc);
+  precision('totalsinimpuestos',  cur_frm.doc);
+  precision('subtotal0',  cur_frm.doc);
+  precision('noobjetoiva',  cur_frm.doc);
+  precision('iva_total',  cur_frm.doc);
+  precision('importetotal',  cur_frm.doc);
+  precision('saldo',  cur_frm.doc);
   cur_frm.doc.totaldescuento = totalDescuentos;
   cur_frm.doc.totalsinimpuestos = subtotal_iva12;
   cur_frm.doc.subtotal0 = subtotal_iva0;
   cur_frm.doc.noobjetoiva = subtotal_nosujiva;
   cur_frm.doc.iva_total = iva_total;
-  cur_frm.doc.importetotal = roundNumber(subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva + iva_total, 2);
-
+ // cur_frm.doc.importetotal = roundNumber(subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva + iva_total, 2);
+ cur_frm.doc.importetotal =  subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva + iva_total ;
   cur_frm.doc.saldo = cur_frm.doc.importetotal;
 
   cur_frm.refresh_fields();
