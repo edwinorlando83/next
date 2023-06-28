@@ -59,12 +59,12 @@
    "options": "Emisor"
   }
  ],
- "in_create": 1,
  "links": [],
- "modified": "2022-09-26 05:44:37.328896",
+ "modified": "2023-06-28 13:14:41.030844",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Lista de Precios",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
@@ -103,5 +103,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "track_changes": 1
 }
