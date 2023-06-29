@@ -24,6 +24,10 @@ class FacturaenVentas(Document):
         return frappe.db.sql(sql,as_dict=True)
 
     @frappe.whitelist()
+    def buscar_por_codigobarras(self ,codigo):         
+          return buscarporcodigobarras(self,codigo)
+
+    @frappe.whitelist()
     def generarxml(self ):         
           ec.genenarXmlFacturas(self.clavedeacceso)
     
@@ -479,3 +483,22 @@ def actualizar_secuencia_nc(ambiente,ruc):
 
 
 
+def buscarporcodigobarras (self,codigo):
+    existe = frappe.db.exists("Productos", {"codigo":codigo})
+    if not existe:
+        existe = frappe.db.exists("Productos", {"codbarra":codigo})
+        if not existe:
+            return {"estado":"error", "mensaje":"No existe un producto con el codigo de barras:" +codigo }
+        
+        else:
+            producto = frappe.get_doc("Productos", {"codbarra":codigo} )
+    else:
+        producto = frappe.get_doc("Productos", {"codigo":codigo} )
+    
+    
+    inproducto = producto.name
+    listaPrecio = self.listaprecios 
+    inalmacen = self.estab
+    datosprod = getPrecioEiva( inproducto,listaPrecio , inalmacen )
+
+    return {"estado":"ok", "mensaje": {"producto" : producto, "otros": datosprod }  }

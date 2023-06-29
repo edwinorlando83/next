@@ -2,6 +2,10 @@
 // For license information, please see license.txt
 var frmVentas
 frappe.ui.form.on('Factura en Ventas', {
+  bcdb: function (frm) {
+
+    buscar_por_codigobarras();
+  },
   onload: function (frm) {
     usa_facelec()
 
@@ -149,7 +153,7 @@ function getPrecioEiva(frm, doc, cdt, cdn) {
         inalmacen: cur_frm.doc.estab
       },
       callback: r => {
-        console.log(r.message)
+     
         frappe.model.set_value(cdt, cdn, 'preciounitario', r.message[0]);
         frappe.model.set_value(cdt, cdn, 'tarifa_iva', r.message[1]);
         frappe.model.set_value(cdt, cdn, 'sri_iva', r.message[3]);
@@ -180,7 +184,7 @@ function stock_por_producto(frm, doc, cdt, cdn) {
           html += `  <tr>   <td>  ${row.almacen}  </td>   <td>  ${row.cantidad}  </td>  </tr>  `
         })
         html += `  </table>`
-        console.log(html)
+      
         $(frm.fields_dict.detalles_facventas.wrapper).find('[data-fieldname=html_stock]').html(html)
         cur_frm.refresh_fields()
       }
@@ -205,8 +209,9 @@ function calcular_valores() {
 
     row.descuento = valordescuento
 
-   // let precio_calc = roundNumber((row.preciounitario - valordescuento) * row.cantidad, 2);
-    let precio_calc =  (row.preciounitario - valordescuento) * row.cantidad;
+    // let precio_calc = roundNumber((row.preciounitario - valordescuento) * row.cantidad, 2);
+    let precio_calc = (row.preciounitario - valordescuento) * row.cantidad;
+
     if (row.sri_iva == "6") //No Objeto de Impuesto
     {
       subtotal_nosujiva += precio_calc;
@@ -223,35 +228,35 @@ function calcular_valores() {
 
         let iva_valor = (precio_calc * row.tarifa_iva) / 100;
 
-       
 
-        //row.iva_valor = roundNumber(iva_valor, 2);
+
+        row.iva_valor = iva_valor;
 
         subtotal_iva12 += precio_calc;
 
       }
-      precision('iva_valor', row);
-      precision('preciototalsinimpuesto', row);
-      precision('totallinea', row);
+    precision('iva_valor', row);
+    precision('preciototalsinimpuesto', row);
+    precision('totallinea', row);
     row.preciototalsinimpuesto = precio_calc;
     row.totallinea = roundNumber(precio_calc + row.iva_valor, 2);
     totalDescuentos += row.descuento;
     iva_total += row.iva_valor;
   })
-  precision('totaldescuento',  cur_frm.doc);
-  precision('totalsinimpuestos',  cur_frm.doc);
-  precision('subtotal0',  cur_frm.doc);
-  precision('noobjetoiva',  cur_frm.doc);
-  precision('iva_total',  cur_frm.doc);
-  precision('importetotal',  cur_frm.doc);
-  precision('saldo',  cur_frm.doc);
+  precision('totaldescuento', cur_frm.doc);
+  precision('totalsinimpuestos', cur_frm.doc);
+  precision('subtotal0', cur_frm.doc);
+  precision('noobjetoiva', cur_frm.doc);
+  precision('iva_total', cur_frm.doc);
+  precision('importetotal', cur_frm.doc);
+  precision('saldo', cur_frm.doc);
   cur_frm.doc.totaldescuento = totalDescuentos;
   cur_frm.doc.totalsinimpuestos = subtotal_iva12;
   cur_frm.doc.subtotal0 = subtotal_iva0;
   cur_frm.doc.noobjetoiva = subtotal_nosujiva;
   cur_frm.doc.iva_total = iva_total;
- // cur_frm.doc.importetotal = roundNumber(subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva + iva_total, 2);
- cur_frm.doc.importetotal =  subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva + iva_total ;
+  // cur_frm.doc.importetotal = roundNumber(subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva + iva_total, 2);
+  cur_frm.doc.importetotal = subtotal_iva12 + subtotal_iva0 + subtotal_nosujiva + iva_total;
   cur_frm.doc.saldo = cur_frm.doc.importetotal;
 
   cur_frm.refresh_fields();
@@ -276,7 +281,7 @@ function getDatosCliente(frm) {
       method: 'getDatosCliente',
       args: { name: frm.doc.cliente },
       callback: r => {
-        console.log(r.message)
+     
         frm.clear_table('infoadicional')
         frm.add_child('infoadicional', { nombre: 'Correo', valor: r.message.correo })
       }
@@ -311,7 +316,7 @@ function generarNotaCredito() {
             valor: 0
           },
           callback: r => {
-            console.log(r)
+        
             frappe.show_alert({
               indicator: 'green',
               message: r.message
@@ -338,7 +343,7 @@ function generarNotaCreditoDescuento() {
           fieldtype: 'Currency',
           requiered: 1
         }, (values) => {
-          console.log(values.valor);
+         
 
           if (values.valor > cur_frm.doc.saldo) {
             frappe.msgprint("EL valor de descuento debe ser menor al valor del saldo de la factura");
@@ -354,7 +359,7 @@ function generarNotaCreditoDescuento() {
               valor: values.valor
             },
             callback: r => {
-              console.log(r)
+        
               frappe.show_alert({
                 indicator: 'green',
                 message: r.message
@@ -375,3 +380,63 @@ function generarNotaCreditoDescuento() {
   })
   // }
 }
+
+function buscar_por_codigobarras() {
+
+  if (!cur_frm.doc.bcdb) {
+
+    return;
+  }
+  frappe.call({
+    doc: cur_frm.doc,
+    method: 'buscar_por_codigobarras',
+    args: { codigo: cur_frm.doc.bcdb },
+
+    callback: r => {
+      
+      let dato = r.message;
+      if (dato.estado == "error") {
+
+        frappe.throw(dato.mensaje);
+      }
+      else {
+        let producto = dato.mensaje.producto;
+        let otrainfo = dato.mensaje.otros;
+
+        let existe_en_listado = false;
+        //buscar
+        $.each(cur_frm.doc.detalles_facventas, function (i, row) {
+
+          if (row.producto == producto.name) {
+            existe_en_listado = true;
+            row.cantidad = row.cantidad + 1;
+          }
+        });
+
+        if (!existe_en_listado) {
+
+          cur_frm.add_child('detalles_facventas', {
+            producto: producto.name,
+            nproducto: producto.nombre,
+            codigoprincipal: producto.codigo,
+            cantidad: 1,
+            preciounitario: otrainfo[0],
+            tarifa_iva: otrainfo[1],
+            sri_iva: otrainfo[3],
+            impuesto_venta: producto.impuesto
+          });
+
+        }
+
+        cur_frm.refresh_field("detalles_facventas");
+        calcular_valores();
+        cur_frm.doc.bcdb = "";
+        cur_frm.refresh_field("bcdb");
+      }
+
+    }
+  })
+
+
+}
+
