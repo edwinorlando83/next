@@ -395,9 +395,11 @@ function buscar_por_codigobarras() {
     callback: r => {
       
       let dato = r.message;
-      if (dato.estado == "error") {
+      if (dato.estado == "error") { 
+        frappe.show_alert(dato.mensaje, 5);
+        cur_frm.doc.bcdb = "";
+        cur_frm.refresh_field("bcdb");
 
-        frappe.throw(dato.mensaje);
       }
       else {
         let producto = dato.mensaje.producto;
