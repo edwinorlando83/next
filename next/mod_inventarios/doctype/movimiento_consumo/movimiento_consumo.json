@@ -1,0 +1,172 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2023-06-29 05:48:55.485434",
+ "default_view": "List",
+ "description": "Este formulario permite mover productos de una unidad de media a otra, por ejemplo mover 1 quintal de arroz a 100 libras ",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "fecha",
+  "almacenes_o",
+  "col001",
+  "almacenes_d",
+  "sec001",
+  "emisor",
+  "producto_origen",
+  "producto_destino",
+  "column_break_qhhls",
+  "producto_origen_um",
+  "producto_destino_um",
+  "column_break_px9et",
+  "producto_origen_cantidad",
+  "producto_destino_cantidad",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "C\u00f3digo",
+   "options": "MV-PROD-MED-",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "almacenes_o",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Ubicaci\u00f3n Origen",
+   "options": "Almacenes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col001",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "almacenes_d",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Ubicaci\u00f3n  Destino",
+   "options": "Almacenes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sec001",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
+  },
+  {
+   "fieldname": "producto_origen",
+   "fieldtype": "Link",
+   "label": "Producto Origen",
+   "options": "Productos",
+   "reqd": 1
+  },
+  {
+   "fieldname": "producto_destino",
+   "fieldtype": "Link",
+   "label": "Producto Destino",
+   "options": "Productos",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "movimiento_consumo",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_qhhls",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "producto_origen.unidad",
+   "fieldname": "producto_origen_um",
+   "fieldtype": "Read Only",
+   "label": "Unidad de medida"
+  },
+  {
+   "fetch_from": "producto_destino.unidad",
+   "fieldname": "producto_destino_um",
+   "fieldtype": "Read Only",
+   "label": "Unidad de medida"
+  },
+  {
+   "fieldname": "column_break_px9et",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "producto_origen_cantidad",
+   "fieldtype": "Float",
+   "label": "Cantidad",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "producto_destino_cantidad",
+   "fieldtype": "Float",
+   "label": "Cantidad",
+   "non_negative": 1,
+   "reqd": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2023-06-29 05:57:11.259490",
+ "modified_by": "Administrator",
+ "module": "mod_inventarios",
+ "name": "movimiento_consumo",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
