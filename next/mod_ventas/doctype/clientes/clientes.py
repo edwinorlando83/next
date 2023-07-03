@@ -11,7 +11,7 @@ class Clientes(Document):
 
 		if self.tipo_identificacion == "CEDULA-05" and len(self.ruc) != 10 :
 			frappe.throw("La cédula debe tener 10 digitos")
-		if self.tipo_identificacion == "RUC-04" and len(self.ruc) != 10 :
+		if self.tipo_identificacion == "RUC-04" and len(self.ruc) != 13 :
 			frappe.throw("El ruc debe tener 13 digitos")
 
 		if not self.correo:
