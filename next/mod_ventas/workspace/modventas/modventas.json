@@ -1,7 +1,8 @@
 {
  "charts": [],
- "content": "[{\"id\":\"x2tajODa-o\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Factura Electr\u00f3nica\",\"col\":3}},{\"id\":\"aMw5gpAkx4\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"id\":\"5m6OQ0GuJL\",\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"id\":\"EZDOaSuNps\",\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}},{\"id\":\"QyqfUR7Nm0\",\"type\":\"card\",\"data\":{\"card_name\":\"Reportes Egresos\",\"col\":4}},{\"id\":\"H3Sqvasgef\",\"type\":\"card\",\"data\":{\"card_name\":\"Estado de Cuenta\",\"col\":4}},{\"id\":\"OXMOzqs_Yu\",\"type\":\"card\",\"data\":{\"card_name\":\"Retenciones recibidas\",\"col\":4}}]",
+ "content": "[{\"id\":\"x2tajODa-o\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Factura Electr\u00f3nica\",\"col\":3}},{\"id\":\"aMw5gpAkx4\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Ventas</span>\",\"col\":12}},{\"id\":\"5m6OQ0GuJL\",\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}},{\"id\":\"EZDOaSuNps\",\"type\":\"card\",\"data\":{\"card_name\":\"Otros\",\"col\":4}},{\"id\":\"QyqfUR7Nm0\",\"type\":\"card\",\"data\":{\"card_name\":\"Reportes Egresos\",\"col\":4}},{\"id\":\"H3Sqvasgef\",\"type\":\"card\",\"data\":{\"card_name\":\"Estado de Cuenta\",\"col\":4}},{\"id\":\"OXMOzqs_Yu\",\"type\":\"card\",\"data\":{\"card_name\":\"Retenciones recibidas\",\"col\":4}},{\"id\":\"3AUdqyR1za\",\"type\":\"card\",\"data\":{\"card_name\":\"Gu\u00edas de remisi\u00f3n\",\"col\":4}}]",
  "creation": "2022-10-03 15:41:26.219979",
+ "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
@@ -180,9 +181,37 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gu\u00edas de remisi\u00f3n",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gu\u00edas de Remisi\u00f3n",
+   "link_count": 0,
+   "link_to": "guia_remision",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transportistas",
+   "link_count": 0,
+   "link_to": "transportistas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2023-06-07 04:33:52.326461",
+ "modified": "2023-07-27 09:09:34.060065",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "modventas",
