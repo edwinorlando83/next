@@ -1,0 +1,111 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2023-02-08 18:36:06.285747",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tipoidentificaciontransportista",
+  "identificaciontransportista",
+  "nombres",
+  "telefono",
+  "direccion",
+  "correo",
+  "placa",
+  "naming_series"
+ ],
+ "fields": [
+  {
+   "fieldname": "nombres",
+   "fieldtype": "Data",
+   "label": "Nombres",
+   "reqd": 1
+  },
+  {
+   "fieldname": "telefono",
+   "fieldtype": "Data",
+   "label": "Tel\u00e9fono"
+  },
+  {
+   "fieldname": "correo",
+   "fieldtype": "Data",
+   "label": "Correo",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "direccion",
+   "fieldtype": "Data",
+   "label": "Direcci\u00f3n"
+  },
+  {
+   "fieldname": "placa",
+   "fieldtype": "Data",
+   "label": "Placa",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tipoidentificaciontransportista",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tipo Identificaci\u00f3n",
+   "options": "04-RUC\n05-CEDULA\n06-PASAPORTE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "identificaciontransportista",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "RUC",
+   "reqd": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "C\u00f3digo",
+   "options": "TRANSP-"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2023-07-26 21:16:22.345669",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "transportistas",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nombres"
+}

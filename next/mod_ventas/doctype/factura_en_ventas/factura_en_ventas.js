@@ -40,7 +40,7 @@ frappe.ui.form.on('Factura en Ventas', {
   refresh: function (frm) {
     generarNotaCredito();
     generarNotaCreditoDescuento();
-
+    generarGuiaRemision();
     cur_frm.add_custom_button(__('VER RIDE'), function () {
       window.open(
         frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
@@ -330,6 +330,58 @@ function generarNotaCredito() {
   })
   // }
 }
+
+function generarGuiaRemision() {
+  // if (cur_frm.doc.docstatus == 1 && cur_frm.doc.estado == 'AUTORIZADO') {
+  cur_frm.page.add_menu_item('GENERAR GUIA DE REMISIÓN', function () {
+
+
+
+    let d = new frappe.ui.Dialog({
+      title: '¿Esta seguro de generar la Guia de Remisión?',
+      fields: [
+          {
+              label: 'Transportista',
+              fieldname: 'transportista',
+              fieldtype: 'Link',
+              options: "transportistas",
+              reqd: 1
+          } 
+      ],
+      size: 'large', // small, large, extra-large 
+      primary_action_label: 'Crear',
+      primary_action(values) {
+        console.log(values);
+   
+        frappe.call({
+          doc: cur_frm.doc,
+          method: 'generarGuiaRemision',
+          args: {
+            transportista: values.transportista
+          },
+          callback: r => {
+        
+            frappe.show_alert({
+              indicator: 'green',
+              message: r.message
+            })
+
+            frappe.set_route('Form', 'guia_remision', r.message)
+          }
+        })
+          d.hide();
+      }
+  });
+  
+  d.show();
+
+
+
+   
+  })
+  // }
+}
+
 
 function generarNotaCreditoDescuento() {
   // if (cur_frm.doc.docstatus == 1 && cur_frm.doc.estado == 'AUTORIZADO') {

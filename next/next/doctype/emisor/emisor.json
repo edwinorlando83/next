@@ -38,6 +38,9 @@
   "column_break_30",
   "iniret",
   "iniret_pruebas",
+  "column_break_hib0s",
+  "iniguia",
+  "iniguia_pruebas",
   "section_break_21",
   "usuario",
   "emisor_usuarios"
@@ -239,10 +242,26 @@
    "fieldname": "iniret_pruebas",
    "fieldtype": "Int",
    "label": "RETENCIONES PRUEBAS"
+  },
+  {
+   "fieldname": "column_break_hib0s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "iniguia",
+   "fieldtype": "Int",
+   "label": "GUIAS PRODUCCI\u00d3N"
+  },
+  {
+   "default": "0",
+   "fieldname": "iniguia_pruebas",
+   "fieldtype": "Int",
+   "label": "GUIAS PRUEBAS"
   }
  ],
  "links": [],
- "modified": "2023-02-22 10:32:28.095548",
+ "modified": "2023-07-25 21:27:40.160393",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "Emisor",

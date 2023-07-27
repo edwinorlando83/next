@@ -32,6 +32,10 @@ class FacturaenVentas(Document):
           ec.genenarXmlFacturas(self.clavedeacceso)
     
     @frappe.whitelist()
+    def generarGuiaRemision(self,transportista):
+        return generar_guia(self,transportista)
+
+    @frappe.whitelist()
     def generarNotaCredito(self, tipo,valor):
         docfac = frappe.get_doc("Factura en Ventas",self.name)
         existe = frappe.db.exists("notasCredito",{"facturaventa":self.name})
@@ -502,3 +506,52 @@ def buscarporcodigobarras (self,codigo):
     datosprod = getPrecioEiva( inproducto,listaPrecio , inalmacen )
 
     return {"estado":"ok", "mensaje": {"producto" : producto, "otros": datosprod }  }
+
+def generar_guia(self,transportista):
+    docfac = frappe.get_doc("Factura en Ventas",self.name)
+    existe = frappe.db.exists("guia_remision",{"factura":self.name})
+    if existe:
+        return existe
+    else:
+        cliente = frappe.get_doc("Clientes",self.cliente)
+
+        obj_ruc = frappe.db.sql("""select ruc from tabEmisor """)
+
+        if not obj_ruc:
+            frappe.throw("EL ruc no se ha establecido en el Emisor")
+        sri_ruc = obj_ruc[0][0]
+
+        emisor =  frappe.get_doc("Emisor",{"ruc":sri_ruc}) 
+        guia = frappe.new_doc("guia_remision")
+
+        guia = frappe.new_doc("guia_remision")
+        guia.transportistas = transportista
+        guia.cliente = self.cliente
+        guia.estab =  self.estab
+        guia.fecha =   datetime.datetime.now()
+        guia.fechainitransporte=  datetime.datetime.now()
+        guia.dirpartida= emisor.direccion_establecimiento 
+        guia.motivotraslado= "TRANSPORTE DE MERCADERIA"
+        guia.ruta= emisor.direccion_establecimiento  +  "   a " +  cliente.direccion 
+        guia.fechafintransporte =    datetime.datetime.now()
+        guia.direccion_del_destinatario = cliente.direccion 
+        guia.cod_estab_destinoopcional =   ""
+        guia.factura =  self.name
+        estemi = self.num_fac.split("-")[0]
+
+        guia.numdocsustento =  estemi[0:3]+"-"+ estemi[0:3] +"-" +self.num_fac.split("-")[1]
+        guia.numero_de_autorizacion =   self.clavedeacceso
+        guia.fecha_de_emision =   self.fechaemision
+        guia.documento_aduanero =   ""
+
+        for row in docfac.detalles_facventas:
+            guia.append("detalle_remision", {"producto":row.producto, "cantidad":row.cantidad } ) 
+        
+        for row in docfac.infoadicional:
+            guia.append("infoadicional", {"nombre":row.nombre, "valor":row.valor } ) 
+      
+
+        guia.insert()
+        return guia.name 
+
+ 

@@ -800,3 +800,183 @@ def get_svg_from_text_code128(value):
             final_content='<svg data-barcode-value="'+value+'" '+after_svg_tag	    
 
         return final_content
+
+def generarXMLGuiaRemision(doc,clave_acceso):
+ 
+    ruta = os.path.abspath(frappe.get_site_path("public", "files"))
+    directorio = ruta + "/xmls"
+    rutafile = directorio + "/" + clave_acceso + ".xml"
+
+    if not os.path.exists(directorio):
+        os.makedirs(directorio)
+
+  
+    obj_ruc = frappe.db.sql("""select ruc from tabEmisor """)[0][0]
+    emisor =   frappe.get_doc("Emisor",obj_ruc)
+
+    ruc = clave_acceso[10:-26]
+    datosDestinatario = frappe.get_doc('Clientes',doc.cliente)
+    guiaRemision = ET.Element('guiaRemision')
+    guiaRemision.set("id", "comprobante")
+    guiaRemision.set("version", "1.1.0")
+    infoTributaria = ET.SubElement(guiaRemision, "infoTributaria")
+    ambiente = ET.SubElement(infoTributaria, "ambiente")
+    ambiente.text = clave_acceso[23:-25]
+    tipoEmision = ET.SubElement(infoTributaria, "tipoEmision")
+    tipoEmision.text = clave_acceso[47:-1]
+    razonSocial = ET.SubElement(infoTributaria, "razonSocial")
+    razonSocial.text = emisor.razon_social
+    nombreComercial = ET.SubElement(infoTributaria, "nombreComercial")
+    
+    nombrecomer = emisor.nombre_comercial
+    if  nombrecomer  != "" and nombrecomer  is not None :
+        nombreComercial.text = nombrecomer
+    else:
+        nombreComercial.text = emisor.razon_social
+    _ruc = ET.SubElement(infoTributaria, "ruc")
+    _ruc.text = ruc
+
+    claveAcceso = ET.SubElement(infoTributaria, "claveAcceso")
+    claveAcceso.text = clave_acceso
+    codDoc = ET.SubElement(infoTributaria, "codDoc")
+    codDoc.text = clave_acceso[8:-39]
+    estab = ET.SubElement(infoTributaria, "estab")
+    estab.text = clave_acceso[24:-22]
+    ptoEmi = ET.SubElement(infoTributaria, "ptoEmi")
+    ptoEmi.text = clave_acceso[27:-19]
+    secuencial = ET.SubElement(infoTributaria, "secuencial")
+    secuencial.text = clave_acceso[30:-10]
+    dirMatriz = ET.SubElement(infoTributaria, "dirMatriz")
+    dirMatriz.text = emisor.direccion_establecimiento
+
+    #------infoGuiaRemision
+    infoGuiaRemision = ET.SubElement(guiaRemision, "infoGuiaRemision")
+
+    dirEstablecimiento = ET.SubElement(infoGuiaRemision, "dirEstablecimiento") 
+    dirEstablecimiento.text =  emisor.direccion_establecimiento
+
+    dirPartida = ET.SubElement(infoGuiaRemision, "dirPartida") 
+    dirPartida.text =  doc.dirpartida
+
+    datosTransportista = frappe.get_doc('transportistas',doc.transportistas)
+    tipoIdenTransportista = datosTransportista.tipoidentificaciontransportista
+
+    razonSocialTransportista =ET.SubElement(infoGuiaRemision, "razonSocialTransportista") 
+    razonSocialTransportista.text =  datosTransportista.nombres
+
+    tipoIdentificacionTransportista = ET.SubElement(infoGuiaRemision,"tipoIdentificacionTransportista")
+    tipoIdentificacionTransportista.text = tipoIdenTransportista[0:2]
+
+    rucTransportista =ET.SubElement(infoGuiaRemision, "rucTransportista") 
+    rucTransportista.text =  datosTransportista.identificaciontransportista
+    
+    #rise =ET.SubElement(infoGuiaRemision, "rise") 
+    #rise.text =  "Contribuyente Regimen Simplificado RISE"
+   
+    obligadoContabilidad = ET.SubElement(infoGuiaRemision, "obligadoContabilidad")
+    obligadoContabilidad.text = emisor.obligado   
+
+    objespecial = emisor.contribuyente
+    if  objespecial != "" and objespecial is not None :
+        contribuyenteEspecial = ET.SubElement(infoGuiaRemision,"contribuyenteEspecial")
+        contribuyenteEspecial.text = objespecial
+
+    fechainitransporte = ET.SubElement(infoGuiaRemision, "fechaIniTransporte")
+    arrayFecha =  datetime.strptime(str(doc.fechainitransporte), '%Y-%m-%d')
+    dia = arrayFecha.strftime("%d")
+    mes = arrayFecha.strftime("%m")
+    anio = arrayFecha.strftime("%Y")
+    fecha = dia +"/"+ mes+"/" + anio
+    fechainitransporte.text = fecha
+
+    fechafintransporte = ET.SubElement(infoGuiaRemision, "fechaFinTransporte")
+    arrayFecha =  datetime.strptime(str(doc.fechafintransporte), '%Y-%m-%d')
+    dia = arrayFecha.strftime("%d")
+    mes = arrayFecha.strftime("%m")
+    anio = arrayFecha.strftime("%Y")
+    fecha = dia +"/"+ mes+"/" + anio
+    fechafintransporte.text = fecha
+
+    placa = ET.SubElement(infoGuiaRemision, "placa")
+    placa.text = datosTransportista.placa       
+
+    ##################################################
+
+    destinatarios = ET.SubElement(guiaRemision, "destinatarios")
+
+    destinatario = ET.SubElement(destinatarios, "destinatario")
+
+    identificacionDestinatario = ET.SubElement(destinatario,"identificacionDestinatario")
+    identificacionDestinatario.text = datosDestinatario.ruc
+
+    razonSocialDestinatario = ET.SubElement(destinatario, "razonSocialDestinatario")
+    razonSocialDestinatario.text = datosDestinatario.nombres
+
+    dirDestinatario = ET.SubElement(destinatario, "dirDestinatario")
+    dirDestinatario.text = datosDestinatario.direccion
+
+    motivoTraslado = ET.SubElement(destinatario, "motivoTraslado")
+    motivoTraslado.text = doc.motivotraslado
+
+    if doc.documento_aduanero != "" and doc.documento_aduanero  is not None :
+        docAduaneroUnico = ET.SubElement(destinatario, "docAduaneroUnico")
+        docAduaneroUnico.text = doc.documento_aduanero
+
+    if doc.cod_estab_destinoopcional != "" and doc.cod_estab_destinoopcional  is not None :
+        codEstabDestino = ET.SubElement(destinatario, "codEstabDestino")
+        codEstabDestino.text = doc.cod_estab_destinoopcional
+
+    ruta = ET.SubElement(destinatario, "ruta")
+    ruta.text = doc.ruta
+
+    if doc.numero_de_autorizacion != "" and doc.numero_de_autorizacion  is not None :
+        codDocSustento = ET.SubElement(destinatario, "codDocSustento")
+        num_autorizacion=doc.numero_de_autorizacion
+        codDocSustento.text =  num_autorizacion[8:-39]
+
+    if doc.numdocsustento != "" and doc.numdocsustento  is not None :       
+        numDocSustento =  ET.SubElement(destinatario, "numDocSustento")
+        numDocSustento.text =  doc.numdocsustento
+
+    if doc.numero_de_autorizacion != "" and doc.numero_de_autorizacion  is not None :
+        numAutDocSustento = ET.SubElement(destinatario, "numAutDocSustento")
+        numAutDocSustento.text =  doc.numero_de_autorizacion
+
+    if doc.fecha_de_emision != "" and doc.fecha_de_emision  is not None :
+        arrayFecha =  datetime.strptime(str(doc.fecha_de_emision), '%Y-%m-%d')
+        dia = arrayFecha.strftime("%d")
+        mes = arrayFecha.strftime("%m")
+        anio = arrayFecha.strftime("%Y")
+        fecha = dia +"/"+ mes+"/" + anio
+        fechaEmisionDocSustento =  ET.SubElement(destinatario, "fechaEmisionDocSustento")
+        fechaEmisionDocSustento.text =  fecha
+
+    ##################################################
+
+    detalles = ET.SubElement(destinatario, "detalles")  
+    for p in doc.detalle_remision:
+        detalle = ET.SubElement(detalles, "detalle")
+        codigoInterno = ET.SubElement(detalle, "codigoInterno")
+        codigoInterno.text = p.producto
+
+        producto = frappe.get_doc("Productos",p.producto)
+
+        descripcion = ET.SubElement(detalle, "descripcion")
+        descripcion.text = producto.nombre
+
+        cantidad = ET.SubElement(detalle, "cantidad")
+        cantidad.text = '{0:.2f}'.format(p.cantidad)
+
+
+##################################################
+    infoAdicional =  ET.SubElement(guiaRemision, "infoAdicional")
+    for i in doc.infoadicional:
+        campoAdicional =  ET.SubElement(infoAdicional, "campoAdicional")
+        campoAdicional.text = i.valor
+        campoAdicional.set('nombre',i.nombre)
+    
+     
+    tree = ET.ElementTree(guiaRemision)
+    tree.write(rutafile, xml_declaration=True, encoding='UTF-8', method="xml")
+    os.system("""/home/frappe/frappe-bench/callfac.sh {0} {1} """.format(frappe.get_site_config().db_name , ruc) )
+    return rutafile

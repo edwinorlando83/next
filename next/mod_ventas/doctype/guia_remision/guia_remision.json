@@ -1,0 +1,341 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2023-02-07 12:57:47.217823",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "transportistas",
+  "nombre_transportista",
+  "cliente",
+  "salto_infotributaria",
+  "fecha",
+  "estab",
+  "ptoemi",
+  "infoguiaremision",
+  "fechainitransporte",
+  "dirpartida",
+  "motivotraslado",
+  "ruta",
+  "salto_columguiaremision",
+  "fechafintransporte",
+  "direccion_del_destinatario",
+  "cod_estab_destinoopcional",
+  "salto_factura",
+  "factura",
+  "numdocsustento",
+  "numero_de_autorizacion",
+  "salto_autorizaiocn_column",
+  "fecha_de_emision",
+  "documento_aduanero",
+  "detalle_section",
+  "detalle_remision",
+  "salto_infoadicional",
+  "infoadicional",
+  "salto_sri",
+  "clavedeacceso",
+  "estado",
+  "fecha_auto",
+  "mensaje",
+  "section_break_leg03",
+  "barcode_ca",
+  "naming_series",
+  "ambiente",
+  "numero_remi",
+  "secuencial",
+  "amended_from",
+  "sri_ambiente",
+  "sri_establecimiento",
+  "num_fac"
+ ],
+ "fields": [
+  {
+   "fieldname": "salto_infotributaria",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "infoguiaremision",
+   "fieldtype": "Section Break",
+   "label": "Informaci\u00f3n Gu\u00eda "
+  },
+  {
+   "fieldname": "salto_columguiaremision",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "default": "Transporte",
+   "fieldname": "motivotraslado",
+   "fieldtype": "Data",
+   "label": "Motivo de Traslado",
+   "reqd": 1
+  },
+  {
+   "fieldname": "numdocsustento",
+   "fieldtype": "Data",
+   "label": "Numero de Factura"
+  },
+  {
+   "fieldname": "detalle_section",
+   "fieldtype": "Section Break",
+   "label": "Detalle"
+  },
+  {
+   "fieldname": "infoadicional",
+   "fieldtype": "Table",
+   "options": "infoAdicional"
+  },
+  {
+   "fetch_from": "transportistas.nombres",
+   "fieldname": "nombre_transportista",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Nombre Transportista",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "label": "Fecha",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cliente",
+   "fieldtype": "Link",
+   "label": "Cliente",
+   "options": "Clientes",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "fechainitransporte",
+   "fieldtype": "Date",
+   "label": "Fecha inicio de Transporte",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "dirpartida",
+   "fieldtype": "Data",
+   "label": "Direcci\u00f3n de Partida",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "fechafintransporte",
+   "fieldtype": "Date",
+   "label": "Fecha fin Transporte",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "direccion_del_destinatario",
+   "fieldtype": "Data",
+   "label": "Direccion de Llegada",
+   "reqd": 1
+  },
+  {
+   "fieldname": "salto_factura",
+   "fieldtype": "Section Break",
+   "label": "Datos Factura"
+  },
+  {
+   "fieldname": "documento_aduanero",
+   "fieldtype": "Data",
+   "label": "Documento Aduanero"
+  },
+  {
+   "fieldname": "cod_estab_destinoopcional",
+   "fieldtype": "Data",
+   "label": "Cod. Estab destino(Opcional)"
+  },
+  {
+   "fieldname": "ruta",
+   "fieldtype": "Data",
+   "label": "Ruta",
+   "reqd": 1
+  },
+  {
+   "fieldname": "salto_autorizaiocn_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "detalle_remision",
+   "fieldtype": "Table",
+   "options": "detalle_remision"
+  },
+  {
+   "fieldname": "salto_infoadicional",
+   "fieldtype": "Section Break",
+   "label": "Informaci\u00f3n Adicional"
+  },
+  {
+   "fieldname": "salto_sri",
+   "fieldtype": "Section Break",
+   "label": "SRI "
+  },
+  {
+   "fieldname": "section_break_leg03",
+   "fieldtype": "Section Break",
+   "hidden": 1
+  },
+  {
+   "fieldname": "barcode_ca",
+   "fieldtype": "Barcode",
+   "label": "Clave de acceso"
+  },
+  {
+   "fieldname": "ambiente",
+   "fieldtype": "Select",
+   "label": "Ambiente",
+   "options": "1\n2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "numero_remi",
+   "fieldtype": "Data",
+   "label": "No. Documento",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secuencial",
+   "fieldtype": "Data",
+   "label": "Secuencial",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transportistas",
+   "fieldtype": "Link",
+   "label": "Transportista",
+   "options": "transportistas",
+   "reqd": 1
+  },
+  {
+   "fieldname": "factura",
+   "fieldtype": "Link",
+   "label": "Seleccione la Factura",
+   "options": "Factura en Ventas"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "options": "GUIA-"
+  },
+  {
+   "fieldname": "numero_de_autorizacion",
+   "fieldtype": "Data",
+   "label": "Numero de Autorizaci\u00f3n"
+  },
+  {
+   "fieldname": "fecha_de_emision",
+   "fieldtype": "Date",
+   "label": "Fecha de Emisi\u00f3n Factura"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "guia_remision",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "estab",
+   "fieldtype": "Link",
+   "label": "Almac\u00e9n",
+   "options": "Almacenes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ptoemi",
+   "fieldtype": "Data",
+   "label": "Punto de Emisi\u00f3n"
+  },
+  {
+   "fieldname": "clavedeacceso",
+   "fieldtype": "Data",
+   "label": "Clave de Acceso",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sri_ambiente",
+   "fieldtype": "Data",
+   "label": "sri_ambiente"
+  },
+  {
+   "fieldname": "sri_establecimiento",
+   "fieldtype": "Data",
+   "label": "sri_establecimiento"
+  },
+  {
+   "fieldname": "num_fac",
+   "fieldtype": "Data",
+   "label": "num_fac"
+  },
+  {
+   "fieldname": "estado",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Estado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mensaje",
+   "fieldtype": "Small Text",
+   "label": "Mensaje",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fecha_auto",
+   "fieldtype": "Data",
+   "label": "Fecha y Hora",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2023-07-27 03:19:05.481172",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "guia_remision",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "cliente"
+}
