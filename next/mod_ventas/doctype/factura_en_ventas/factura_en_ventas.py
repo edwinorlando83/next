@@ -545,7 +545,9 @@ def generar_guia(self,transportista):
         guia.documento_aduanero =   ""
 
         for row in docfac.detalles_facventas:
-            guia.append("detalle_remision", {"producto":row.producto, "cantidad":row.cantidad } ) 
+            prod = frappe.get_doc("Productos",row.producto)
+           
+            guia.append("detalle_remision", {"producto":row.producto, "cantidad":row.cantidad , "nproducto":prod.nombre} ) 
         
         for row in docfac.infoadicional:
             guia.append("infoadicional", {"nombre":row.nombre, "valor":row.valor } ) 

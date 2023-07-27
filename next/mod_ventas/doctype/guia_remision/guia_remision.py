@@ -8,11 +8,12 @@ from frappe.model.document import Document
 import next.next.ecutils as ec
 import random
 import datetime
-
+from next.utilidades.utils import *
 class guia_remision(Document):
     def before_insert (doc):
         if not doc.ptoemi  :
-                doc.ptoemi = getPuntoEmision(doc.estab)  
+                doc.ptoemi = getPuntoEmision(doc.estab)
+        setEmisor(doc) 
 
     def on_update(self):        
         if self.docstatus==1:  

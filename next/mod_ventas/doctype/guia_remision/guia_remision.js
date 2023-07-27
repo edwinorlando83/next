@@ -2,9 +2,17 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on('guia_remision', {
-	// refresh: function(frm) {
-
-	// }
+	  refresh: function(frm) {
+		cur_frm.add_custom_button(__('VER RIDE'), function () {
+			window.open(
+			  frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
+				+ "doctype=" + encodeURIComponent("guia_remision")
+				+ "&name=" + encodeURIComponent(cur_frm.doc.name)
+				+ "&format=" + encodeURIComponent('RIDE_REMISION')
+				+ "&no_letterhead=0"));
+		  }).css({ 'background-color': '#FCC60B', 'font-weight': 'bold', 'color': 'black' });
+	  
+	 },
 	onload: function (frm) {
 		 
 	},

@@ -7,7 +7,8 @@
  "engine": "InnoDB",
  "field_order": [
   "producto",
-  "cantidad"
+  "cantidad",
+  "nproducto"
  ],
  "fields": [
   {
@@ -25,12 +26,17 @@
    "in_list_view": 1,
    "label": "Cantidad",
    "reqd": 1
+  },
+  {
+   "fieldname": "nproducto",
+   "fieldtype": "Data",
+   "label": "Nombre Producto"
   }
  ],
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2023-07-25 17:32:53.387366",
+ "modified": "2023-07-27 04:01:29.743403",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "detalle_remision",
