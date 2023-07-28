@@ -30,6 +30,7 @@
   "salto_autorizaiocn_column",
   "fecha_de_emision",
   "documento_aduanero",
+  "placa",
   "detalle_section",
   "detalle_remision",
   "salto_infoadicional",
@@ -301,13 +302,19 @@
    "fieldname": "emisor",
    "fieldtype": "Data",
    "label": "emisor"
+  },
+  {
+   "fieldname": "placa",
+   "fieldtype": "Data",
+   "label": "Placa",
+   "reqd": 1
   }
  ],
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-07-27 03:46:25.280174",
+ "modified": "2023-07-28 17:56:19.570578",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "guia_remision",

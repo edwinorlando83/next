@@ -898,7 +898,7 @@ def generarXMLGuiaRemision(doc,clave_acceso):
     fechafintransporte.text = fecha
 
     placa = ET.SubElement(infoGuiaRemision, "placa")
-    placa.text = datosTransportista.placa       
+    placa.text = doc.placa       
 
     ##################################################
 
