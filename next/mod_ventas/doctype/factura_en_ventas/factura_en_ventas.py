@@ -528,7 +528,7 @@ def generar_guia(self,transportista):
         
         objtrans = frappe.get_doc("transportistas",transportista)
         guia.transportistas = transportista 
-        guia.placa = objtrans.placa or "-"
+        guia.placa =   "_"
         guia.cliente = self.cliente
         guia.estab =  self.estab
         guia.fecha =   datetime.datetime.now()
