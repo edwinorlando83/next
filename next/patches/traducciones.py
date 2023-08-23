@@ -1,7 +1,8 @@
 import frappe
 #  bench --site nextweb execute  next.patches.traducciones.execute
 def execute():
-    with open('/home/frappe/frappe-bench/apps/next/traducciones.csv', 'r') as openfile:
+    pass
+    """with open('/home/frappe/frappe-bench/apps/next/traducciones.csv', 'r') as openfile:
         for rw in openfile:	 
             cadena = rw.split(',')
             st = cadena[0]
@@ -16,3 +17,5 @@ def execute():
             tra.translated_text = tt
             tra.save()
         return "Importado Correctamente"
+
+        """
