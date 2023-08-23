@@ -7,6 +7,8 @@ import frappe
 from frappe.model.document import Document
 import datetime
 from next.utilidades.utils import *
+from zeep import Client
+import xml.etree.ElementTree as ET
 class FacturadeCompras(Document):
    
     def before_insert(self):
@@ -60,4 +62,26 @@ def registarPago(doc):
         rc.insert()
         doc.registrocobro = rc.name
 
+
+#bench --site nextweb execute next.mod_compras.doctype.factura_de_compras.factura_de_compras.getDatosFactura
+def getDatosFactura():
+    client = Client('https://cel.sri.gob.ec/comprobantes-electronicos-ws/AutorizacionComprobantesOffline?wsdl')
+    result = client.service.autorizacionComprobante(claveAccesoComprobante='1708202301010362888900120060040000942111234567810' )
+    autorizacion = result.autorizaciones.autorizacion[0]
+    #print(str( autorizacion.estado))
+    #print(str( autorizacion.numeroAutorizacion ))
+    #print(str( autorizacion.fechaAutorizacion ))
+    #print(str( autorizacion.ambiente ))
+    #print(str( autorizacion.comprobante))
+ 
+    root = ET.fromstring(autorizacion.comprobante)
+    ambiente = root.find('infoTributaria/ambiente').text
+    tipoEmision = root.find('infoTributaria/tipoEmision').text
+    razonSocial = root.find('infoTributaria/razonSocial').text
+
+    # Print the values
+    print("Ambiente:", ambiente)
+    print("Tipo de Emision:", tipoEmision)
+    print("Razon Social:", razonSocial)
+    
 

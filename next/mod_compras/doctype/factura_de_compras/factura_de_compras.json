@@ -299,7 +299,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2023-06-07 04:12:35.789110",
+ "modified": "2023-08-23 11:41:28.892484",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",
@@ -319,6 +319,8 @@
    "write": 1
   },
   {
+   "amend": 1,
+   "cancel": 1,
    "create": 1,
    "delete": 1,
    "email": 1,
