@@ -75,10 +75,11 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2022-06-26 19:27:51.105026",
+ "modified": "2023-08-24 12:09:57.080422",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "EgresosCaja",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -106,9 +107,31 @@
    "share": 1,
    "submit": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA -COMPRAS",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - FACTURACION",
+   "share": 1,
+   "write": 1
   }
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "track_changes": 1
 }

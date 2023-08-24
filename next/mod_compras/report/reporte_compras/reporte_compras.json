@@ -52,7 +52,7 @@
  "filters": [],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2022-07-05 17:19:03.952931",
+ "modified": "2023-08-24 11:42:47.895526",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "reporte_compras",
@@ -68,6 +68,18 @@
   },
   {
    "role": "EMPRESA - ADMINISTRADOR"
+  },
+  {
+   "role": "EMPRESA - BODEGA"
+  },
+  {
+   "role": "EMPRESA - FACTURACION"
+  },
+  {
+   "role": "EMPRESA - VENDEDOR"
+  },
+  {
+   "role": "EMPRESA -COMPRAS"
   }
  ]
 }

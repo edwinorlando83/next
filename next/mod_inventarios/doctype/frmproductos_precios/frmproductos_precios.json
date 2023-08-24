@@ -90,10 +90,11 @@
   }
  ],
  "links": [],
- "modified": "2022-09-21 17:19:35.580967",
+ "modified": "2023-08-24 10:42:43.826507",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "frmproductos_precios",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -131,10 +132,47 @@
    "role": "EMPRESA - ADMINISTRADOR",
    "share": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - BODEGA",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - FACTURACION",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - VENDEDOR",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA -COMPRAS",
+   "share": 1
   }
  ],
  "sort_field": "modified",
  "sort_order": "ASC",
+ "states": [],
  "title_field": "nproducto",
  "track_changes": 1
 }

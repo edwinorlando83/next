@@ -185,7 +185,7 @@
    "table_fieldname": "name"
   }
  ],
- "modified": "2023-01-10 18:12:37.673522",
+ "modified": "2023-08-24 11:38:25.301975",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Proveedores",
@@ -213,6 +213,45 @@
    "read": 1,
    "report": 1,
    "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - BODEGA",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - FACTURACION",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - VENDEDOR",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA -COMPRAS",
    "share": 1,
    "write": 1
   }

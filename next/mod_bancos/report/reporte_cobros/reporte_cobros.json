@@ -18,7 +18,7 @@
  ],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2023-02-12 05:55:48.215076",
+ "modified": "2023-08-24 12:05:59.062925",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "reporte_cobros",
@@ -34,6 +34,9 @@
   },
   {
    "role": "EMPRESA - ADMINISTRADOR"
+  },
+  {
+   "role": "EMPRESA - FACTURACION"
   }
  ]
 }

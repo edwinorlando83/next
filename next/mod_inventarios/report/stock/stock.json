@@ -51,7 +51,7 @@
  ],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2022-09-26 05:28:23.097386",
+ "modified": "2023-08-24 11:08:03.317568",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "stock",
@@ -70,6 +70,18 @@
   },
   {
    "role": "EMPRESA - ADMINISTRADOR"
+  },
+  {
+   "role": "EMPRESA - BODEGA"
+  },
+  {
+   "role": "EMPRESA - FACTURACION"
+  },
+  {
+   "role": "EMPRESA - VENDEDOR"
+  },
+  {
+   "role": "EMPRESA -COMPRAS"
   }
  ]
 }

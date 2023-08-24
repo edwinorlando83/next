@@ -9,7 +9,7 @@
  "filters": [],
  "idx": 0,
  "is_standard": "Yes",
- "modified": "2022-11-27 05:54:23.372151",
+ "modified": "2023-08-24 11:27:14.462746",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "estado_cuenta_todos",
@@ -22,6 +22,9 @@
  "roles": [
   {
    "role": "EMPRESA - ADMINISTRADOR"
+  },
+  {
+   "role": "All"
   }
  ]
 }

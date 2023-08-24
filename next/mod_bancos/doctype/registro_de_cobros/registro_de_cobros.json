@@ -173,7 +173,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2023-04-28 06:02:02.412276",
+ "modified": "2023-08-24 11:56:40.237696",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "Registro de Cobros",
@@ -205,6 +205,45 @@
    "share": 1,
    "submit": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - BODEGA",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - FACTURACION",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - VENDEDOR",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA -COMPRAS",
+   "share": 1
   }
  ],
  "search_fields": "clientes",
