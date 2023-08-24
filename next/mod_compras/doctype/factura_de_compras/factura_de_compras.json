@@ -131,20 +131,17 @@
   {
    "fieldname": "totaldescuento",
    "fieldtype": "Currency",
-   "label": "TOTAL DESCUENTO",
-   "read_only": 1
+   "label": "TOTAL DESCUENTO"
   },
   {
    "fieldname": "totalsinimpuestos",
    "fieldtype": "Currency",
-   "label": "SUBTOTAL 12%",
-   "read_only": 1
+   "label": "SUBTOTAL 12%"
   },
   {
    "fieldname": "iva_total",
    "fieldtype": "Currency",
-   "label": "IVA TOTAL",
-   "read_only": 1
+   "label": "IVA TOTAL"
   },
   {
    "fieldname": "col009",
@@ -155,8 +152,7 @@
    "fieldname": "importetotal",
    "fieldtype": "Currency",
    "in_list_view": 1,
-   "label": "TOTAL",
-   "read_only": 1
+   "label": "TOTAL"
   },
   {
    "fieldname": "saldo",
@@ -270,14 +266,12 @@
   {
    "fieldname": "noobjetoiva",
    "fieldtype": "Currency",
-   "label": "SUBTOTAL NO OBJETO DE IVA",
-   "read_only": 1
+   "label": "SUBTOTAL NO OBJETO DE IVA"
   },
   {
    "fieldname": "subtotal0",
    "fieldtype": "Currency",
-   "label": "SUBTOTAL IVA 0%",
-   "read_only": 1
+   "label": "SUBTOTAL IVA 0%"
   },
   {
    "fieldname": "column_break_29",
@@ -299,7 +293,7 @@
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2023-08-24 12:22:09.111707",
+ "modified": "2023-08-24 16:20:58.606710",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "Factura de Compras",

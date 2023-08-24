@@ -13,7 +13,9 @@
   "transporte",
   "producto",
   "notas_de_cr\u00e9dito",
-  "producto_desc"
+  "producto_desc",
+  "apertura_y_cierre_de_caja_section",
+  "cierre_caja"
  ],
  "fields": [
   {
@@ -25,7 +27,7 @@
    "default": "0",
    "fieldname": "cnfg_inv_negativo",
    "fieldtype": "Check",
-   "label": "Permitir stock negativo"
+   "label": "Permitir stock negativo para facturaci\u00f3n"
   },
   {
    "default": "0",
@@ -62,12 +64,24 @@
    "fieldname": "notas_de_cr\u00e9dito",
    "fieldtype": "Section Break",
    "label": "Notas de cr\u00e9dito"
+  },
+  {
+   "fieldname": "apertura_y_cierre_de_caja_section",
+   "fieldtype": "Section Break",
+   "label": "Apertura y Cierre de Caja"
+  },
+  {
+   "default": "0",
+   "description": "Cuando se activa esta opci\u00f3n el sistema solicitara que las facturas con pago en efectivo se lleven con apertura y cierre de caja",
+   "fieldname": "cierre_caja",
+   "fieldtype": "Check",
+   "label": "Activar"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2022-11-21 13:04:39.912313",
+ "modified": "2023-08-24 17:22:20.609971",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "configuraciones_generales",

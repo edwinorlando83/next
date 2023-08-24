@@ -41,6 +41,11 @@ frappe.ui.form.on('Factura en Ventas', {
     generarNotaCredito();
     generarNotaCreditoDescuento();
     generarGuiaRemision();
+
+    if (!frm.is_new()) {
+
+
+   
     cur_frm.add_custom_button(__('VER RIDE'), function () {
       window.open(
         frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
@@ -58,7 +63,7 @@ frappe.ui.form.on('Factura en Ventas', {
           + "&format=" + encodeURIComponent('FACTURA-RECIVO')
           + "&no_letterhead=0"));
     }).css({ 'background-color': '#FCC60B', 'font-weight': 'bold', 'color': 'black' });
-
+  }
 
   },
   validate(frm) {

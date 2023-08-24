@@ -241,11 +241,15 @@
    "link_fieldname": "cliente"
   },
   {
+   "link_doctype": "Solicitud",
+   "link_fieldname": "cliente"
+  },
+  {
    "link_doctype": "Registro de Cobros",
    "link_fieldname": "clientes"
   }
  ],
- "modified": "2023-08-24 11:12:55.957466",
+ "modified": "2023-08-24 16:58:55.377464",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",

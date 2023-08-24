@@ -1,11 +1,10 @@
 // Copyright (c) 2019, orlando and contributors
 // For license information, please see license.txt
 var frmCompras;
+var iva_procentaje = 12;
 frappe.ui.form.on("Factura de Compras", {
   refresh: function (frm) {
     frmCompras = frm;
-
-
 
     frm.set_query("factura_aplica", function () {
       return {
@@ -19,6 +18,18 @@ frappe.ui.form.on("Factura de Compras", {
     });
 
 
+    if (!frm.is_new()) {
+
+
+   
+      cur_frm.add_custom_button(__('Importar Factura Electrónica'), function () {
+   
+      }).css({ 'background-color': '#FCC60B', 'font-weight': 'bold', 'color': 'black' });
+  
+      
+    }
+
+
 
   },
   num_fac: function (frm) {
@@ -30,6 +41,16 @@ frappe.ui.form.on("Factura de Compras", {
 
   cliente: function (frm) {
     //	getDatosCliente(frm);
+  },
+  totaldescuento: function (frm) {
+    frm.doc.iva_total = ( frm.doc.totalsinimpuestos - frm.doc.totaldescuento) * 0.12 ;
+    frm.doc.importetotal =  ( frm.doc.totalsinimpuestos - frm.doc.totaldescuento) +  frm.doc.iva_total + frm.doc.noobjetoiva +  frm.doc.subtotal0 ;
+    frm.refresh_field('iva_total');
+  }
+  ,
+  importetotal: function (frm) {
+    frm.doc.saldo = frm.doc.importetotal;
+    frm.refresh_field('saldo');
   }
 });
 frappe.ui.form.on("detalles_faccompras", {
