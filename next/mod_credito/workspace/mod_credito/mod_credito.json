@@ -1,7 +1,8 @@
 {
  "charts": [],
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Cr\u00e9dito</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}}]",
+ "content": "[{\"id\":\"BzG_2WiJAX\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Acreditar Cuotas\",\"col\":3}},{\"id\":\"jgtLgehzT7\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Cr\u00e9dito</span>\",\"col\":12}},{\"id\":\"ls8Nol3Rgl\",\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}}]",
  "creation": "2022-10-08 05:07:02.280916",
+ "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
@@ -70,7 +71,7 @@
    "type": "Link"
   }
  ],
- "modified": "2023-04-09 15:29:41.112329",
+ "modified": "2023-08-26 18:25:18.820070",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "mod_credito",
@@ -81,6 +82,14 @@
  "quick_lists": [],
  "roles": [],
  "sequence_id": 6.0,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Acreditar Cuotas",
+   "link_to": "saldo_clientes",
+   "type": "Page"
+  }
+ ],
  "title": "mod_credito"
 }

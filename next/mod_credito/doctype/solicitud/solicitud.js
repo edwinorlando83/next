@@ -4,7 +4,7 @@ var frmVentas
 frappe.ui.form.on('Solicitud', {
   refresh: function (frm) {
     frmVentas = frm;
-    if (!frm.is_new()) {
+    if (frm.doc.docstatus==1) {
 
       cur_frm.add_custom_button(__('Generar Factura'), function () {
 

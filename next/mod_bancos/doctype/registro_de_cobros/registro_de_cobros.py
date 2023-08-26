@@ -19,7 +19,13 @@ class RegistrodeCobros(Document):
 		self.total_fac = suma_fac
 		if self.totalcobro != self.total_fac and self.detallepago_fac_ventas :
 			frappe.throw("El total de los pagos no coincide con el total de las facturas")
-    		
+
+		if self.tipo == "FACTURA": 	
+			self.detallepago_otros = []
+		
+		if self.tipo=="OTROS":
+			self.detallepago_fac_ventas = []
+
 	def on_update(doc):
 		if doc.docstatus == 1:
 			if doc.tipo == "FACTURA": 			
@@ -28,12 +34,19 @@ class RegistrodeCobros(Document):
 				updateSaldoCuotas(doc)
 			if doc.tipo=="CXC INICIALES":
 				updateSaldoCXC(doc)
+			if doc.tipo=="OTROS":
+				updateSaldoOtros(doc)
 
 	@frappe.whitelist()
 	def getdatosFactura(self,name):
 		factura=frappe.get_doc('Factura en Ventas',name)
 		return factura
-	
+
+	@frappe.whitelist()
+	def getdatosOtros(self,name):
+		factura=frappe.get_doc('Solicitud',name)
+		return factura
+
 	@frappe.whitelist()
 	def borrarcobro(self):
 		sql =""" update `tabRegistro de Cobros`   set docstatus = 2  where name = '{0}' """.format( self.name)
@@ -132,7 +145,21 @@ def updateSaldoCXC(self):
 		sql = """ update tabcuentasxcobrar set saldo = saldo - {0}  where name='{1}'  """.format( row.valor, row.cuentasxcobrar)
 		frappe.db.sql(sql)
 
+def updateSaldoOtros(self):
+	sqlup="UPDATE  `tabSolicitud` T1  INNER JOIN   `tabdetallepago_otros` T2    ON T1.name = T2.factura SET T1.saldo= T1.saldo + T2.cantidad WHERE T2.parent =   '"+self.name+"' "
+	frappe.db.sql(sqlup)
+	for rw in self.detallepago_fac_ventas:
+		doc = frappe.get_doc("Solicitud", rw.factura )
+		doc.reload()
+
+
 def updateSaldoCXC_anular(self):
 	for row in self.registro_cobros_cxc_iniciales:
 		sql = """ update tabcuentasxcobrar set saldo = saldo + {0}  where name='{1}'  """.format( row.valor, row.cuentasxcobrar)
 		frappe.db.sql(sql)
+
+@frappe.whitelist()
+def getOtrosDocumentosPendientesdePago(doctype, txt, searchfield, start, page_len, filters):
+	cliente= filters.get('cliente')
+	sql = "select   name, CONCAT('Total:',format(importetotal,2),'   Saldo:',format(saldo,2)) AS resumen  from  tabSolicitud where cliente ='{0}' and docstatus =1 and saldo <> 0 and tiene_cuotas=1 ".format(cliente)
+	return frappe.db.sql(sql)

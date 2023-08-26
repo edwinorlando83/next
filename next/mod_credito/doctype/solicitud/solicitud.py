@@ -17,6 +17,11 @@ class Solicitud(Document):
 			registarCobro(self)
 
 	def validate(self):
+		if len(self.solicitud_coutas) > 0 :
+			self.tiene_cuotas = 1
+		else:
+			self.tiene_cuotas = 0
+			
 		cnfg_inv_negativo = frappe.db.get_single_value("configuraciones_generales","cnfg_inv_negativo")
 		if cnfg_inv_negativo == 0:
 			ComprobarStock(self)

@@ -47,6 +47,7 @@
   "sec04",
   "btngenerar",
   "solicitud_coutas",
+  "tiene_cuotas",
   "amended_from",
   "emisor",
   "factura",
@@ -326,12 +327,19 @@
    "fieldname": "numero_solicitud",
    "fieldtype": "Data",
    "label": "# Solicitud"
+  },
+  {
+   "default": "0",
+   "fieldname": "tiene_cuotas",
+   "fieldtype": "Check",
+   "label": "Tiene cuotas",
+   "read_only": 1
   }
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
  "links": [],
- "modified": "2023-08-24 12:13:23.350607",
+ "modified": "2023-08-26 18:21:54.251391",
  "modified_by": "Administrator",
  "module": "mod_credito",
  "name": "Solicitud",
