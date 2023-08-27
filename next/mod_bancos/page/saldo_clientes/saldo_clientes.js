@@ -219,6 +219,12 @@ function abonar() {
 		return;
 	}
 
+	if ( $('#txtPagar').val( ) <= 0) {
+		frappe.msgprint("El valor de pago debe ser mayor a cero");
+		return;
+	}
+
+	
 
 	let d = new frappe.ui.Dialog({
 		title: 'Ingrese los datos',
@@ -256,6 +262,15 @@ function abonar() {
 }
 
 function abonar_2() {
+	if (entidad.get_value().trim().length == 0) {
+		frappe.msgprint("Seleccione un cliente");
+		return;
+	}
+
+	if ( $('#txtPagar').val( ) <= 0) {
+		frappe.msgprint("El valor de pago debe ser mayor a cero");
+		return;
+	}
 
  
 	let msg = ` <b> A pagar </b> `;
@@ -356,7 +371,7 @@ function formatMoney(amount, decimalCount = 2, decimal = ".", thousands = ",") {
 
 function calcularAsigancionCuotas(){
 
-	let valor_asig = $('#txtPagar').val( );;
+	let valor_asig = $('#txtPagar').val( );
 	lstCutasapagar = []
 	lstCuotas.forEach((row) => {
 		  $('#' + row.name).val(); 

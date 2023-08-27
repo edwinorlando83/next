@@ -56,7 +56,7 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.banco.read_only = 1;
 			fm.cheque.read_only = 1;
 			//fm.dep_cuenta.read_only = 1;
-			fm.dep_numero.read_only = 1;
+		 
 			fm.cheque_fecha.read_only = 1;
 			fm.ret_numero.reqd = 0;
 			fm.ret_iva.reqd = 0;
@@ -96,7 +96,7 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.banco.read_only = 1;
 			fm.cheque.read_only = 1;
 			//	fm.dep_cuenta.read_only = 1;
-			fm.dep_numero.read_only = 1;
+		 
 			fm.cheque_fecha.read_only = 1;
 			fm.ret_numero.reqd = 0;
 			fm.ret_iva.reqd = 0;
@@ -115,9 +115,9 @@ frappe.ui.form.on('detalle_pagos', {
 		if (doc.tipo == 'DEPOSITO BANCARIO' || doc.tipo == 'TRANSFERENCIA BANCARIA') {
 
 			//	fm.dep_cuenta.read_only = 0;
-			fm.dep_numero.read_only = 0;
+		 
 			//	fm.dep_cuenta.reqd = 1;
-			fm.dep_numero.reqd = 1;
+	 
 			fm.banco.hidden = 0;
 			fm.voucher.reqd = 0;
 			fm.voucher.read_only = 1;
@@ -162,7 +162,7 @@ frappe.ui.form.on('detalle_pagos', {
 			fm.banco.read_only = 1;
 			fm.cheque.read_only = 1;
 			//	fm.dep_cuenta.read_only = 1;
-			fm.dep_numero.read_only = 1;
+		 
 			fm.cheque_fecha.read_only = 1;
 		}
 

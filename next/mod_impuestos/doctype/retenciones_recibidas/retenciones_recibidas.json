@@ -221,7 +221,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2023-08-24 11:29:05.778324",
+ "modified": "2023-08-27 05:53:24.784577",
  "modified_by": "Administrator",
  "module": "mod_impuestos",
  "name": "Retenciones_recibidas",
@@ -261,6 +261,18 @@
    "read": 1,
    "report": 1,
    "role": "EMPRESA - FACTURACION",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
    "share": 1,
    "write": 1
   }
