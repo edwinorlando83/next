@@ -13,9 +13,6 @@
   "factura",
   "numfac",
   "section_break_6",
-  "concepto_renta",
-  "column_break_8",
-  "ejercicio_fiscal_renta",
   "column_break_10",
   "base_imponible_renta",
   "column_break_12",
@@ -23,9 +20,6 @@
   "column_break_14",
   "valor_renta",
   "impuesto_iva_section",
-  "concepto_iva",
-  "column_break_18",
-  "ejercicio_fiscal_iva",
   "column_break_20",
   "base_imponible_iva",
   "column_break_22",
@@ -51,7 +45,7 @@
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Cliente",
-   "options": "Proveedores",
+   "options": "Clientes",
    "reqd": 1
   },
   {
@@ -76,22 +70,6 @@
    "fieldname": "section_break_6",
    "fieldtype": "Section Break",
    "label": "Impuesto Renta"
-  },
-  {
-   "fieldname": "concepto_renta",
-   "fieldtype": "Data",
-   "label": "Concepto",
-   "mandatory_depends_on": "eval:doc.valor_renta >= 0"
-  },
-  {
-   "fieldname": "column_break_8",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "ejercicio_fiscal_renta",
-   "fieldtype": "Data",
-   "label": "Ejercicio Fiscal",
-   "mandatory_depends_on": "eval:doc.valor_renta >= 0"
   },
   {
    "fieldname": "column_break_10",
@@ -129,22 +107,6 @@
    "fieldname": "impuesto_iva_section",
    "fieldtype": "Section Break",
    "label": "Impuesto IVA"
-  },
-  {
-   "fieldname": "concepto_iva",
-   "fieldtype": "Data",
-   "label": "Concepto",
-   "mandatory_depends_on": "eval:doc.valor_iva >= 0"
-  },
-  {
-   "fieldname": "column_break_18",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "ejercicio_fiscal_iva",
-   "fieldtype": "Data",
-   "label": "Ejercicio Fiscal",
-   "mandatory_depends_on": "eval:doc.valor_iva >= 0"
   },
   {
    "fieldname": "column_break_20",
@@ -221,7 +183,7 @@
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2023-08-27 05:53:24.784577",
+ "modified": "2023-08-28 11:41:47.531789",
  "modified_by": "Administrator",
  "module": "mod_impuestos",
  "name": "Retenciones_recibidas",

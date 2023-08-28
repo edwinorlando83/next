@@ -462,8 +462,13 @@
  ],
  "icon": "file-invoice",
  "is_submittable": 1,
- "links": [],
- "modified": "2023-08-24 11:15:59.529490",
+ "links": [
+  {
+   "link_doctype": "Retenciones_recibidas",
+   "link_fieldname": "factura"
+  }
+ ],
+ "modified": "2023-08-28 11:43:13.242387",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",
