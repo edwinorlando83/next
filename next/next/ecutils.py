@@ -758,7 +758,7 @@ def envio_correo_factura(clavedeacceso):
         if frappe.db.exists("Email Template", 'FACTURA'):
             email_template = frappe.get_doc("Email Template", 'FACTURA')
             emisor = frappe.get_doc("Emisor", factura.emisor )        
-            context = {"doc": factura , "emisor":emisor}
+            context = {"doc": factura , "emisor":emisor , "cliente":datosComprador }
             get_subject  = frappe.render_template(email_template.subject, context)
             get_content = frappe.render_template(email_template.response, context)
         test = frappe.sendmail( reference_doctype='Factura en Ventas',reference_name= factura.name,	recipients= correos,subject=get_subject, message=get_content,attachments=fattachments,delayed=False)
