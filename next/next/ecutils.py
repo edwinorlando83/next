@@ -740,7 +740,7 @@ def envio_correo_nc(clavedeacceso):
             context = {"doc": notacredito , "emisor":emisor}
             get_subject  = frappe.render_template(email_template.subject, context)
             get_content = frappe.render_template(email_template.response, context)
-        frappe.sendmail( reference_doctype='notasCredito',reference_name= notacredito.name,	recipients= correos,subject=get_subject, message=get_content,attachments=fattachments)
+        frappe.sendmail( reference_doctype='notasCredito',reference_name= notacredito.name,	recipients= correos,subject=get_subject, message=get_content,attachments=fattachments,delayed=False)
         print ("enviado " +str(datosComprador.correo ))
 
 def envio_correo_factura(clavedeacceso):
@@ -761,7 +761,7 @@ def envio_correo_factura(clavedeacceso):
             context = {"doc": factura , "emisor":emisor}
             get_subject  = frappe.render_template(email_template.subject, context)
             get_content = frappe.render_template(email_template.response, context)
-        test = frappe.sendmail( reference_doctype='Factura en Ventas',reference_name= factura.name,	recipients= correos,subject=get_subject, message=get_content,attachments=fattachments)
+        test = frappe.sendmail( reference_doctype='Factura en Ventas',reference_name= factura.name,	recipients= correos,subject=get_subject, message=get_content,attachments=fattachments,delayed=False)
         print ("enviado " +str(datosComprador.correo ))
 
 
