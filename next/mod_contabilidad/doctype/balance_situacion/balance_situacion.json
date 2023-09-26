@@ -72,6 +72,7 @@
    "fieldname": "debe",
    "fieldtype": "Currency",
    "label": "Total Debe",
+   "print_hide": 1,
    "read_only": 1
   },
   {
@@ -79,6 +80,7 @@
    "fieldname": "haber",
    "fieldtype": "Currency",
    "label": "Total Haber",
+   "print_hide": 1,
    "read_only": 1
   },
   {
@@ -94,7 +96,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-09-26 05:39:59.327347",
+ "modified": "2023-09-26 05:43:20.552640",
  "modified_by": "Administrator",
  "module": "mod_contabilidad",
  "name": "balance_situacion",
