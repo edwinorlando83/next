@@ -1,0 +1,630 @@
+﻿1.....;ACTIVO;0;Débito;Activo
+1.1....;ACTIVO CORRIENTE;0;Débito;Activo
+1.1.1...;EFECTIVO Y EQUIVALENTES DE EFECTIVO;0;Débito;Activo
+1.1.1.01..;CAJA;0;Débito;Activo
+1.1.1.01.01.;CAJA GENERAL;0;Débito;Activo
+1.1.1.01.01.01;Caja General Oficina;1;Débito;Activo
+1.1.1.01.02.;CAJA CHICA;0;Débito;Activo
+1.1.1.01.02.01;Caja Chica Gastos;1;Débito;Activo
+1.1.1.02..;BANCOS;0;Débito;Activo
+1.1.1.02.01.;BANCOS LOCALES;0;Débito;Activo
+1.1.1.02.01.01;Banco del Pacifico;1;Débito;Activo
+1.1.2...;EXIGIBLE;0;Débito;Activo
+1.1.2.01..;CUENTAS POR COBRAR COMERCIALES;0;Débito;Activo
+1.1.2.01.01.;CLIENTES RELACIONADOS;0;Débito;Activo
+1.1.2.01.01.01;Clientes relacionados por cobrar;1;Débito;Activo
+1.1.2.01.02.;CLIENTES NO RELACIONADOS;0;Débito;Activo
+1.1.2.01.02.01;Clientes no relacionados por facturar;1;Débito;Activo
+1.1.2.01.02.02;Clientes no relacionados por cobrar;1;Débito;Activo
+1.1.2.01.99.;PROVISIÓN CUENTAS INCOBRABLES;0;Débito;Activo
+1.1.2.01.99.01;Provisión Cuentas Incobrables;1;Débito;Activo
+1.1.2.02..;ANTICIPOS A PROVEEDORES;0;Débito;Activo
+1.1.2.02.01.;ANTICIPO PROVEEDORES NACIONALES;0;Débito;Activo
+1.1.2.02.01.01;Anticipo Proveedores Nacionales Mercadería;1;Débito;Activo
+1.1.2.02.01.02;Anticipo Proveedores Nacionales bienes y servicios;1;Débito;Activo
+1.1.2.02.01.03;Anticipo Proveedor Juan Muyulema;1;Débito;Activo
+1.1.2.03..;CUENTAS POR COBRAR EMPLEADOS;0;Débito;Activo
+1.1.2.03.01.;PRÉSTAMOS Y ANTICIPOS EMPLEADOS;0;Débito;Activo
+1.1.2.03.01.01;Préstamos y anticipos empleados;1;Débito;Activo
+1.1.2.03.02.;ANTICIPO GASTOS DE VIAJE EMPLEADOS;0;Débito;Activo
+1.1.2.03.02.01;Anticipo gastos de viaje empleados;1;Débito;Activo
+1.1.2.03.03.;FALTANTES DE INVENTARIO EMPLEADOS;0;Débito;Activo
+1.1.2.03.03.01;Faltantes de Inventario Empleados ;1;Débito;Activo
+1.1.2.03.99.;OTRAS CUENTAS POR COBRAR EMPLEADOS;0;Débito;Activo
+1.1.2.03.99.01;Otras cuentas por cobrar empleados;1;Débito;Activo
+1.1.2.04..;ACTIVOS POR IMPUESTOS CORRIENTES;0;Débito;Activo
+1.1.2.04.01.;IMPUESTO AL VALOR AGREGADO;0;Débito;Activo
+1.1.2.04.01.01;IVA compra bienes y/o servicios;1;Débito;Activo
+1.1.2.04.01.02;IVA Importaciones;1;Débito;Activo
+1.1.2.04.01.03;IVA Activos Fijos;1;Débito;Activo
+1.1.2.04.01.04;Crédito Tributario por Adquisiciones;1;Débito;Activo
+1.1.2.04.01.50;Crédito Tributario por Retenciones;1;Débito;Activo
+1.1.2.04.01.51;Retenciones de IVA;1;Débito;Activo
+1.1.2.04.02.;IMPUESTO A LA RENTA;0;Débito;Activo
+1.1.2.04.02.01;Anticipo Impuesto a la Renta;1;Débito;Activo
+1.1.2.04.02.02;Retenciones Impuesto a la Renta del Período;1;Débito;Activo
+1.1.2.04.02.03;Crédito Tributario de Impuesto a la Renta;1;Débito;Activo
+1.1.2.99..;OTRAS CUENTAS POR COBRAR;0;Débito;Activo
+1.1.2.99.01.;OTRAS CUENTAS POR COBRAR RELACIONADOS;0;Débito;Activo
+1.1.2.99.01.01;Prestamos Socios;1;Débito;Activo
+1.1.2.99.01.02;Préstamos Empresas Relacionadas;1;Débito;Activo
+1.1.2.99.02.;OTRAS CUENTAS POR COBRAR NO RELACIONADOS;0;Débito;Activo
+1.1.2.99.02.01;Otras Cuentas por Cobrar no Relacionadas;1;Débito;Activo
+1.1.3...;REALIZABLE;0;Débito;Activo
+1.1.3.01..;INVENTARIO DE MATERIA PRIMA Y MATERIALES;0;Débito;Activo
+1.1.3.01.01.;MATERIA PRIMA NACIONAL;0;Débito;Activo
+1.1.3.01.01.01;Inv. de Materiales pétreos;1;Débito;Activo
+1.1.3.01.01.02;Inv. de Material asfaltico;1;Débito;Activo
+1.1.3.01.01.03;Inv. de materiales de construcción;1;Débito;Activo
+1.1.3.01.01.04;Inv. Seguridad Industrial;1;Débito;Activo
+1.1.3.01.01.05;Inv. Proveeduría;1;Débito;Activo
+1.1.3.01.01.06;Inv.de mantenimiento (herramientas, insum. y rep.);1;Débito;Activo
+1.1.3.01.01.07;Inv. de combustibles y lubricantes;1;Débito;Activo
+1.1.3.01.01.08;Inv. de Otros Materiales;1;Débito;Activo
+1.1.3.02..;INVENTARIO DE PRODUCTOS EN PROCESO;0;Débito;Activo
+1.1.3.02.01.;P.P. MATERIA PRIMA;0;Débito;Activo
+1.1.3.02.01.01;P.P. Materia Prima Minas;1;Débito;Activo
+1.1.3.02.01.02;P.P. Materia prima plantas de asfalto;1;Débito;Activo
+1.1.3.02.01.03;P.P. Materia prima planta de hormigón;1;Débito;Activo
+1.1.3.02.01.04;P.P. Materia prima materiales pétreos;1;Débito;Activo
+1.1.3.02.01.05;P.P. Materia prima material asfáltico;1;Débito;Activo
+1.1.3.02.01.06;P.P. Materia prima hormigón;1;Débito;Activo
+1.1.3.02.01.07;P.P. Materiales de construcción;1;Débito;Activo
+1.1.3.02.01.08;P.P. Materia prima Filtros;1;Débito;Activo
+1.1.3.02.01.09;P.P. Materia Prima Cables;1;Débito;Activo
+1.1.3.02.01.99;Liquidación de Costos Materia Prima;1;Débito;Activo
+1.1.3.02.02.;P.P. MANO DE OBRA;0;Débito;Activo
+1.1.3.02.02.01;P.P.Sueldos y salarios MOD;1;Débito;Activo
+1.1.3.02.02.02;P.P.Horas extras MOD;1;Débito;Activo
+1.1.3.02.02.03;P.P.Decimo tercer sueldo MOD;1;Débito;Activo
+1.1.3.02.02.04;P.P.Decimo cuarto sueldo MOD;1;Débito;Activo
+1.1.3.02.02.05;P.P.Aporte patronal MOD;1;Débito;Activo
+1.1.3.02.02.06;P.P.Fondo de reserva MOD;1;Débito;Activo
+1.1.3.02.02.07;P.P.Vacaciones MOD;1;Débito;Activo
+1.1.3.02.02.08;P. P. Jubilacion Patronal MOD;1;Débito;Activo
+1.1.3.02.02.09;P. P. Desahucio MOD;1;Débito;Activo
+1.1.3.02.02.10;P. P. Vacaciones MOD;1;Débito;Activo
+1.1.3.02.02.99;Liquidación de Costos MOD;1;Débito;Activo
+1.1.3.02.03.;P.P. COSTOS INDIRECTOS DE FABRICACIÓN;0;Débito;Activo
+1.1.3.02.03.01;P.P. Sueldos y salarios MOI;1;Débito;Activo
+1.1.3.02.03.02;P.P. Horas extras MOI;1;Débito;Activo
+1.1.3.02.03.03;P.P. Decimo tercer sueldo MOI;1;Débito;Activo
+1.1.3.02.03.04;P.P. Decimo cuarto sueldo MOI;1;Débito;Activo
+1.1.3.02.03.05;P.P. Aporte patronal MOI;1;Débito;Activo
+1.1.3.02.03.06;P.P. Fondo de reserva MOI;1;Débito;Activo
+1.1.3.02.03.07;P.P. Vacaciones MOI;1;Débito;Activo
+1.1.3.02.03.08;P.P. Gastos deprec.vehiculo;1;Débito;Activo
+1.1.3.02.03.09;P.P. Gastos deprec.maquinarias;1;Débito;Activo
+1.1.3.02.03.10;P.P. Combustibles y lubricantes;1;Débito;Activo
+1.1.3.02.03.11;P.P.  Mantenimiento maquinaria y vehículos;1;Débito;Activo
+1.1.3.02.03.12;P.P. Transporte;1;Débito;Activo
+1.1.3.02.03.13;P.P. Movilización;1;Débito;Activo
+1.1.3.02.03.14;P.P. Seguros maquinarias y vehículos;1;Débito;Activo
+1.1.3.02.03.15;P.P. Seguros de obra;1;Débito;Activo
+1.1.3.02.03.16;P.P. Alimentación;1;Débito;Activo
+1.1.3.02.03.17;P.P. Arriendo;1;Débito;Activo
+1.1.3.02.03.18;P.P. Equipo de seguridad;1;Débito;Activo
+1.1.3.02.03.19;P.P. Permiso ambiental;1;Débito;Activo
+1.1.3.02.03.20;P.P. Servicios básicos;1;Débito;Activo
+1.1.3.02.03.21;P.P. Regalías mineras;1;Débito;Activo
+1.1.3.02.03.22;P.P. Honorarios Profesionales;1;Débito;Activo
+1.1.3.02.03.23;P.P. Subcontratos;1;Débito;Activo
+1.1.3.02.03.24;P.P. Varios costos;1;Débito;Activo
+1.1.3.02.03.25;P.P. Alquiler de maquinaria;1;Débito;Activo
+1.1.3.02.03.99;Liquidación de Costos CIF;1;Débito;Activo
+1.1.3.03..;INVENTARIO DE PRODUCTOS TERMINADOS;0;Débito;Activo
+1.1.3.03.01.;PRODUCTO TERMINADO PLANTAS Y MINAS;0;Débito;Activo
+1.1.3.03.01.01;P.T. Pétreos;1;Débito;Activo
+1.1.3.03.01.02;P.T. Asfalto;1;Débito;Activo
+1.1.3.04.01.;INVENTARIO MERCADERÍA EN ALMACÉN;0;Débito;Activo
+1.1.3.04.01.01;Mercadería en Almacén;1;Débito;Activo
+1.1.3.99..;PROVISIONES INVENTARIO;0;Débito;Activo
+1.1.3.99.01.;(-) PROVISIÓN INVENTARIO VALOR NETO DE REALIZACIÓN;0;Débito;Activo
+1.1.3.99.01.01;(-) Provisión Inventario Valor Neto de Realización;1;Débito;Activo
+1.1.3.99.02.;(-) PROVISIÓN POR OBSOLESCENCIA DE INVENTARIO;0;Débito;Activo
+1.1.3.99.02.01;(-) Provisión por Obsolescencia de Inventario;1;Débito;Activo
+1.1.9...;OTROS ACTIVOS CORRIENTES;0;Débito;Activo
+1.1.9.01..;GASTOS ANTICIPADOS;0;Débito;Activo
+1.1.9.01.01.;SEGUROS PAGADOS POR ANTICIPADO;0;Débito;Activo
+1.1.9.01.01.01;Seguros Incendio Anticipado;1;Débito;Activo
+1.1.9.01.01.02;Seguros Robo y Asalto Anticipado;1;Débito;Activo
+1.1.9.01.01.03;Seguro Vehículos Anticipado;1;Débito;Activo
+1.1.9.01.01.04;Seguro Mercadería Anticipado;1;Débito;Activo
+1.1.9.01.01.05;Seguro Maquinaria Anticipado;1;Débito;Activo
+1.1.9.01.01.06;Seguro Accidentes Personales Anticipado;1;Débito;Activo
+1.1.9.01.01.07;Seguro Cumplimiento Contrato Anticipado;1;Débito;Activo
+1.1.9.01.01.08;Seguro Anticipado Buen Uso de Anticipo;1;Débito;Activo
+1.1.9.01.02.;MANTENIMIENTO MAYOR MAQUINARIA (OVERHAUL);0;Débito;Activo
+1.1.9.01.02.01;Mantenimiento Maquinaria;1;Débito;Activo
+1.1.9.01.02.02;Mantenimiento Instalaciones;1;Débito;Activo
+1.1.9.01.99.;OTROS GASTOS PAGADOS POR ANTICIPADO;0;Débito;Activo
+1.1.9.01.99.01;Seguros pagados por Anticipado;1;Débito;Activo
+1.1.9.01.99.02;Instalac. y Adecuac. en Locales Arrendados Anticip;1;Débito;Activo
+1.1.9.01.99.99;Otros Gastos por anticipado;1;Débito;Activo
+1.2....;ACTIVO NO CORRIENTE;0;Débito;Activo
+1.2.1...;ACTIVOS FIJOS;0;Débito;Activo
+1.2.1.01..;ACTIVOS NO DEPRECIABLES;0;Débito;Activo
+1.2.1.01.01.;ACTIVOS NO DEPRECIABLES;0;Débito;Activo
+1.2.1.01.01.01;Terrenos;1;Débito;Activo
+1.2.1.02..;ACTIVOS DEPRECIABLES;0;Débito;Activo
+1.2.1.02.01.;ACTIVOS DEPRECIABLES;0;Débito;Activo
+1.2.1.02.01.01;Edificios;1;Débito;Activo
+1.2.1.02.01.02;Muebles y Enseres;1;Débito;Activo
+1.2.1.02.01.03;Maquinaria y Equipo;1;Débito;Activo
+1.2.1.02.01.04;Equipo de Computación y Software;1;Débito;Activo
+1.2.1.02.01.05;Vehículos, Equipos de Transporte;1;Débito;Activo
+1.2.1.02.01.06;Equipo de Oficina;1;Débito;Activo
+1.2.1.02.01.07;Instalaciones;1;Débito;Activo
+1.2.1.02.01.99;Activos en Curso;1;Débito;Activo
+1.2.1.02.02.;DEPRECIACIÓN ACUMULADA;0;Débito;Activo
+1.2.1.02.02.01;Depreciación Acumulada Edificios;1;Débito;Activo
+1.2.1.02.02.02;Depreciación Acumulada Muebles y Enseres;1;Débito;Activo
+1.2.1.02.02.03;Depreciación Acumulada Maquinaria y Equipo;1;Débito;Activo
+1.2.1.02.02.04;Depreciación Acumulada Equipo de Comput. y Soft.;1;Débito;Activo
+1.2.1.02.02.05;Depreciación Acumulada Vehículos, Eq. de Transport;1;Débito;Activo
+1.2.1.02.02.06;Depreciación Acumulada Equipo de Oficina;1;Débito;Activo
+1.2.1.02.02.07;Depreciación Acumulada Instalaciones;1;Débito;Activo
+1.2.2...;ACTIVO DIFERIDO;0;Débito;Activo
+1.2.2.01..;ACTIVO DIFERIDO;0;Débito;Activo
+1.2.2.01.01.;IMPUESTOS DIFERIDOS;0;Débito;Activo
+1.2.2.01.01.01;Activo por Impuestos Diferidos;1;Débito;Activo
+1.2.3...;ACTIVOS DE INVERSION;0;Débito;Activo
+1.2.3.01..;ACTIVOS DE INVERSION;0;Débito;Activo
+1.2.3.01.01.;ACTIVOS DE INVERSION;0;Débito;Activo
+1.2.3.01.01.01;Terrenos - Act. Inversion;1;Débito;Activo
+1.2.9...;OTRAS CUENTAS POR COBRAR L/P;0;Débito;Activo
+1.2.9.01..;OTRAS CUENTAS POR COBRAR L/P;0;Débito;Activo
+1.2.9.01.01.;OTRAS CUENTAS POR COBRAR L/P;0;Débito;Activo
+1.2.9.01.01.01;Cuentas por Cobrar L/P;1;Débito;Activo
+1.2.9.01.01.02;Garantía de Arriendos;1;Débito;Activo
+2.....;PASIVO;0;Crédito;Pasivo
+2.1....;PASIVO CORRIENTE;0;Crédito;Pasivo
+2.1.1...;PASIVO CORTO PLAZO;0;Crédito;Pasivo
+2.1.1.01..;DOCUMENTOS Y CTAS. POR PAGAR CORTO PLAZO;0;Crédito;Pasivo
+2.1.1.01.01.;PROVEEDORES;0;Crédito;Pasivo
+2.1.1.01.01.01;Proveedores Nacionales;0;Crédito;Pasivo
+2.1.1.01.01.02;Otros Varios Acreedores;0;Crédito;Pasivo
+2.1.1.01.01.99;Compras por facturar;0;Crédito;Pasivo
+2.1.1.02..;OBLIGACIONES CON INSTITUCIONES FINANCIERAS;0;Crédito;Pasivo
+2.1.1.02.01.;PRÉSTAMOS BANCARIOS;0;Crédito;Pasivo
+2.1.1.02.01.01;Prestamo Banco del Pacífico;1;Crédito;Pasivo
+2.1.1.02.02.;SOBREGIROS BANCARIOS;0;Crédito;Pasivo
+2.1.1.02.02.01;Banco del Pacífico - Sobregiro;1;Crédito;Pasivo
+2.1.1.03..;OBLIGACIONES CON EMPLEADOS;0;Crédito;Pasivo
+2.1.1.03.01.;OBLIGACIONES CON EMPLEADOS;0;Crédito;Pasivo
+2.1.1.03.01.01;Sueldos por Pagar;1;Crédito;Pasivo
+2.1.1.03.01.02;Multas, Atrasos, Inasistencias empleados;1;Crédito;Pasivo
+2.1.1.03.01.03;Participación Trabajadores por Pagar;1;Crédito;Pasivo
+2.1.1.03.01.04;Liquidación de Haberes por Pagar;1;Crédito;Pasivo
+2.1.1.03.01.99;Otras obligaciones con empleados;1;Crédito;Pasivo
+2.1.1.03.02.;OBLIGACIONES IESS;0;Crédito;Pasivo
+2.1.1.03.02.01;9.45% Aporte Personal por Pagar;1;Crédito;Pasivo
+2.1.1.03.02.02;12.15% Aporte Patronal por Pagar;1;Crédito;Pasivo
+2.1.1.03.02.03;Fondo de Reserva por Pagar;1;Crédito;Pasivo
+2.1.1.03.02.04;Préstamos IESS Empleados;1;Crédito;Pasivo
+2.1.1.03.02.99;Otras obligaciones sociales;1;Crédito;Pasivo
+2.1.1.03.03.;PROVISIONES BENEFICIOS SOCIALES;0;Crédito;Pasivo
+2.1.1.03.03.01;Provisión XIII Sueldo;1;Crédito;Pasivo
+2.1.1.03.03.02;Provisión XIV Sueldo;1;Crédito;Pasivo
+2.1.1.03.03.03;Vacaciones;1;Crédito;Pasivo
+2.1.1.03.04.;OTRAS PROVISIONES;0;Crédito;Pasivo
+2.1.1.03.04.01;Provisión Jubilación Patronal;1;Crédito;Pasivo
+2.1.1.03.04.02;Provisión Desahucio;1;Crédito;Pasivo
+2.1.1.04..;OBLIGACIONES CON ADM. TRIBUTARIA;0;Crédito;Pasivo
+2.1.1.04.01.;IMPUESTOS POR PAGAR;0;Crédito;Pasivo
+2.1.1.04.01.01;IVA ventas;1;Crédito;Pasivo
+2.1.1.04.01.02;IVA a Liquidar Siguiente Mes por Ventas a Crédito;1;Crédito;Pasivo
+2.1.1.04.01.99;Impuesto al Valor Agregado por Pagar;1;Crédito;Pasivo
+2.1.1.04.02.;RETENCIONES FUENTE RENTA POR PAGAR;0;Crédito;Pasivo
+2.1.1.04.02.01;En relación de dependencia (302);1;Crédito;Pasivo
+2.1.1.04.02.02;Honorarios profesionales  10% (303);1;Crédito;Pasivo
+2.1.1.04.02.03;Predomina el intelecto 8%  (304);1;Crédito;Pasivo
+2.1.1.04.02.04;Predomina la mano de obra 2%  (307);1;Crédito;Pasivo
+2.1.1.04.02.05;Publicidad y comunicación 1% (309);1;Crédito;Pasivo
+2.1.1.04.02.06;Transporte privado de pasajeros o carga 1% (310);1;Crédito;Pasivo
+2.1.1.04.02.07;Transferencia de bienes muebles 1.75% (312);1;Crédito;Pasivo
+2.1.1.04.02.08;Arrendamiento bienes inmuebles 8% (320);1;Crédito;Pasivo
+2.1.1.04.02.09;Seguros y reaseguros (primas y cesiones)  (322);1;Crédito;Pasivo
+2.1.1.04.02.10;Rendimientos financieros  (323);1;Crédito;Pasivo
+2.1.1.04.02.11;Dividendos  (324);1;Crédito;Pasivo
+2.1.1.04.02.12;Otras retenciones 2.75% (344);1;Crédito;Pasivo
+2.1.1.04.02.13;A traves de liquidaciones de compra (311);1;Crédito;Pasivo
+2.1.1.04.02.14;Otras Retenciones 1% (343);1;Crédito;Pasivo
+2.1.1.04.02.99;Retenciones en la Fuente Renta por Pagar;1;Crédito;Pasivo
+2.1.1.04.03.;RETENCIONES FUENTE IVA POR PAGAR;0;Crédito;Pasivo
+2.1.1.04.03.01;Retención Fuente IVA 10%;1;Crédito;Pasivo
+2.1.1.04.03.02;Retención Fuente IVA 20%;1;Crédito;Pasivo
+2.1.1.04.03.03;Retención Fuente IVA 30%;1;Crédito;Pasivo
+2.1.1.04.03.04;Retención Fuente IVA 70%;1;Crédito;Pasivo
+2.1.1.04.03.05;Retención Fuente IVA 100%;1;Crédito;Pasivo
+2.1.1.04.04.;IMPUESTO A LA RENTA POR PAGAR;0;Crédito;Pasivo
+2.1.1.04.04.01;Impuesto a la Renta del Ejercicio por Pagar;1;Crédito;Pasivo
+2.1.1.04.04.02;Impuesto a la Renta de años anteriores por Pagar;1;Crédito;Pasivo
+2.1.1.05..;PROVISIONES A CORTO PLAZO;0;Crédito;Pasivo
+2.1.1.05.01.;PROVISIONES POR COMPRAS;0;Crédito;Pasivo
+2.1.1.05.01.01;Provisiones Por Compra de Inventarios;1;Crédito;Pasivo
+2.1.1.05.01.02;Provisiones por Compras de bienes y servicios;1;Crédito;Pasivo
+2.1.1.05.01.03;Provisiones por Compra Activos Fijos;1;Crédito;Pasivo
+2.1.1.06..;ANTICIPOS DE CLIENTES;0;Crédito;Pasivo
+2.1.1.06.01.;ANTICIPOS DE CLIENTES;0;Crédito;Pasivo
+2.1.1.06.01.01;Anticipos de Clientes Locales;1;Crédito;Pasivo
+2.1.1.06.01.02;Ingresos Diferidos;1;Crédito;Pasivo
+2.1.1.98..;OBLIGACIONES ACCIONISTAS Y RELACIONADOS;0;Crédito;Pasivo
+2.1.1.98.01.;SOCIOS;0;Crédito;Pasivo
+2.1.1.98.01.01;Prestamo de Socios;1;Crédito;Pasivo
+2.1.1.98.01.02;Dividendos por Pagar;1;Crédito;Pasivo
+2.1.1.99..;OTRAS CUENTAS POR PAGAR CORTO PLAZO;0;Crédito;Pasivo
+2.1.1.99.01.;CUENTAS POR PAGAR;0;Crédito;Pasivo
+2.1.1.99.01.01;Depósitos por Identificar;1;Crédito;Pasivo
+2.1.1.99.01.02;Intereses por Pagar;1;Crédito;Pasivo
+2.1.1.99.01.03;Ctas. Por Pagar Futuras Capitalizaciones;1;Crédito;Pasivo
+2.1.1.99.01.98;Por Reembolsar Caja Chica;1;Crédito;Pasivo
+2.1.1.99.01.99;Otras Cuentas por Pagar C/P;1;Crédito;Pasivo
+2.1.1.99.02.;IMPUESTOS DIFERIDOS;0;Crédito;Pasivo
+2.1.1.99.02.01;Pasivo por Impuestos Diferidos Corto Plazo;1;Crédito;Pasivo
+2.2....;PASIVO NO CORRIENTE;0;Crédito;Pasivo
+2.2.1...;PASIVO LARGO PLAZO;0;Crédito;Pasivo
+2.2.1.01..;PRÉSTAMOS A LARGO PLAZO;0;Crédito;Pasivo
+2.2.1.01.01.;PRÉSTAMOS A LARGO PLAZO LOCALES;0;Crédito;Pasivo
+2.2.1.01.01.01;Prestamo L/P Banco del Pacífico;1;Crédito;Pasivo
+2.2.1.01.02.;OTRAS CUENTAS POR PAGAR LARGO PLAZO;0;Crédito;Pasivo
+2.2.1.01.02.01;Varias Cuentas Por Pagar;1;Crédito;Pasivo
+2.2.1.01.02.02;Anticipos de Clientes LP;1;Crédito;Pasivo
+2.2.1.01.02.03;Cuentas por Pagar Relacionados L/P;1;Crédito;Pasivo
+2.2.1.01.02.04;Cuentas por Pagar No Relacionados L/P;1;Crédito;Pasivo
+2.2.1.02..;OBLIGACIONES CON EMPLEADOS L/P;0;Crédito;Pasivo
+2.2.1.02.01.;OTRAS PROVISIONES L/P;0;Crédito;Pasivo
+2.2.1.02.01.01;Provisión Jubilación Patronal L/P;1;Crédito;Pasivo
+2.2.1.02.01.02;Provisión Desahucio L/P;1;Crédito;Pasivo
+2.2.1.99..;PASIVO DIFERIDO;0;Crédito;Pasivo
+2.2.1.99.01.;PASIVOS POR IMPUESTOS DIFERIDOS;0;Crédito;Pasivo
+2.2.1.99.01.01;Pasivo por Impuestos Diferidos Largo Plazo;1;Crédito;Pasivo
+3.....;PATRIMONIO;0;Crédito;Patrimonio
+3.1....;PATRIMONIO;0;Crédito;Patrimonio
+3.1.1...;CAPITAL SOCIAL;0;Crédito;Patrimonio
+3.1.1.01..;CAPITAL  SUSCRITO;0;Crédito;Patrimonio
+3.1.1.01.01.;CAPITAL SUSCRITO;0;Crédito;Patrimonio
+3.1.1.01.01.01;Capital Suscrito;1;Crédito;Patrimonio
+3.1.1.02..;CAPITAL PAGADO;0;Crédito;Patrimonio
+3.1.1.02.01.;CAPITAL PAGADO;0;Crédito;Patrimonio
+3.1.1.02.01.01;Capital Pagado;1;Crédito;Patrimonio
+3.1.1.03..;APORTE PARA FUTURAS CAPITALIZACIONES;0;Crédito;Patrimonio
+3.1.1.03.01.;APORTE FUTURAS CAPITALIZACIONES;0;Crédito;Patrimonio
+3.1.1.03.01.01;Aporte Futuras Capitalizaciones;1;Crédito;Patrimonio
+3.1.2...;RESERVAS;0;Crédito;Patrimonio
+3.1.2.01..;RESERVA LEGAL;0;Crédito;Patrimonio
+3.1.2.01.01.;RESERVA LEGAL;0;Crédito;Patrimonio
+3.1.2.01.01.01;Reserva Legal;1;Crédito;Patrimonio
+3.1.3...;RESULTADOS ACUMULADOS;0;Crédito;Patrimonio
+3.1.3.01..;RESULTADOS ACUMULADOS DE EJERCICIOS ANTERIORES;0;Crédito;Patrimonio
+3.1.3.01.01.;RESULTADOS ACUMULADOS DE EJERCICIOS ANTERIORES;0;Crédito;Patrimonio
+3.1.3.01.01.01;Utilidades Acumuladas Ejercicios Anteriores;1;Crédito;Patrimonio
+3.1.3.01.01.02;(-) Perdidas Acumuladas Ejercicios Anteriores;1;Crédito;Patrimonio
+3.1.3.01.01.03;Resultados Acumulados Adopción Primera Vez de NIIF;1;Crédito;Patrimonio
+3.1.3.01.02.;RESULTADO DEL EJERCICIO;0;Crédito;Patrimonio
+3.1.3.01.02.01;Utilidad/Pérdida del Ejercicio;1;Crédito;Patrimonio
+3.1.3.01.03.;OTROS RESULTADOS INTEGRALES;0;Crédito;Patrimonio
+3.1.3.01.03.01;Ganancia/Perdida Actuarial Jubilación Patronal;1;Crédito;Patrimonio
+3.1.3.01.03.02;Ganancia/Perdida Actuarial Desahucio;1;Crédito;Patrimonio
+3.1.3.01.03.03;Superávit por Revaluación de Activos;1;Crédito;Patrimonio
+4.....;INGRESOS;0;Crédito;Ingresos
+4.1....;INGRESOS OPERACIONALES;0;Crédito;Ingresos
+4.1.1...;VENTAS NETAS;0;Crédito;Ingresos
+4.1.1.01..;VENTAS TARIFA 12 ;0;Crédito;Ingresos
+4.1.1.01.01.;VENTA DE MATERIALES;0;Crédito;Ingresos
+4.1.1.01.01.01;Venta de Material Pétreo;1;Crédito;Ingresos
+4.1.1.01.01.02;Venta de Material Asfaltico;1;Crédito;Ingresos
+4.1.1.01.01.03;Venta de Hormigón;1;Crédito;Ingresos
+4.1.1.01.01.04;Venta de Otros Materiales;1;Crédito;Ingresos
+4.1.1.01.02.;VENTA DE MERCADERIA;0;Crédito;Ingresos
+4.1.1.01.02.01;Venta Repuestos;1;Crédito;Ingresos
+4.1.1.01.03.;DEVOLUCIÓN EN VENTAS;0;Crédito;Ingresos
+4.1.1.01.03.01;Devolución Material Pétreo;1;Crédito;Ingresos
+4.1.1.01.03.02;Devolución Material Asfaltico;1;Crédito;Ingresos
+4.1.1.01.03.03;Devolución Hormigón;1;Crédito;Ingresos
+4.1.1.01.03.04;Devolución Repuestos;1;Crédito;Ingresos
+4.1.1.01.04.;DESCUENTO EN VENTAS;0;Crédito;Ingresos
+4.1.1.01.04.01;Dscto. Material Pétreo;1;Crédito;Ingresos
+4.1.1.01.04.02;Dscto. Material Asfaltico;1;Crédito;Ingresos
+4.1.1.01.04.03;Dscto. Hormigón;1;Crédito;Ingresos
+4.1.1.01.04.04;Dscto. Repuestos;1;Crédito;Ingresos
+4.1.1.01.05.;EJECUCION DE OBRAS;0;Crédito;Ingresos
+4.1.1.01.05.01;Ingreso por Avance de Obra Facturado;1;Crédito;Ingresos
+4.1.1.01.05.02;Ingreso por Avance de Obra por Facturar del Period;1;Crédito;Ingresos
+4.1.1.01.99.;OTROS INGRESOS GRAVADOS;0;Crédito;Ingresos
+4.1.1.01.99.01;Ingresos por Venta Herramientas y Repuestos;1;Crédito;Ingresos
+4.1.1.01.99.02;Ingresos por Servicios de Logística;1;Crédito;Ingresos
+4.1.1.01.99.03;Ingresos por Servicios Administrativos;1;Crédito;Ingresos
+4.1.1.01.99.04;Venta de Activos Fijos;1;Crédito;Ingresos
+4.1.1.01.99.05;Ingresos por Arriendos;1;Crédito;Ingresos
+4.1.8...;OTROS INGRESOS GRAVADOS;0;Crédito;Ingresos
+4.1.8.01..;OTROS INGRESOS GRAVADOS;0;Crédito;Ingresos
+4.1.8.01.01.;OTROS INGRESOS GRAVADOS;0;Crédito;Ingresos
+4.1.8.01.01.01;Recuperación de Gastos;1;Crédito;Ingresos
+4.1.8.01.01.02;Varios Ingresos Gravados;1;Crédito;Ingresos
+4.1.9...;INGRESOS EXENTOS;0;Crédito;Ingresos
+4.1.9.01..;INGRESOS EXENTOS;0;Crédito;Ingresos
+4.1.9.01.01.;INGRESOS EXENTOS;0;Crédito;Ingresos
+4.1.9.01.01.01;Dividendos de Sociedades;1;Crédito;Ingresos
+4.1.9.01.01.02;Indemnización de Seguros;1;Crédito;Ingresos
+4.2....;INGRESOS NO OPERACIONALES;0;Crédito;Ingresos
+4.2.1...;INGRESOS NO OPERACIONALES;0;Crédito;Ingresos
+4.2.1.01..;OTROS INGRESOS;0;Crédito;Ingresos
+4.2.1.01.01.;OTROS INGRESOS;0;Crédito;Ingresos
+4.2.1.01.01.01;Intereses Ganados;1;Crédito;Ingresos
+4.2.1.01.01.02;Utilidad en Venta de Activos Fijos;1;Crédito;Ingresos
+4.2.1.01.01.03;Ingreso por Reversión Valor Neto de Realización;1;Crédito;Ingresos
+4.2.1.01.01.04;Ingreso por reclamo de Mercadería;1;Crédito;Ingresos
+4.2.1.01.01.05;Ingreso por Cupo Compras;1;Crédito;Ingresos
+4.2.1.01.01.06;Sobrantes de cartera;1;Crédito;Ingresos
+4.2.1.01.01.07;Sobrantes en compras;1;Crédito;Ingresos
+4.2.1.01.01.08;Ingreso por Impuestos Diferidos;1;Crédito;Ingresos
+4.2.1.01.01.09;Ganancia Actuarial Jub. Patronal;1;Crédito;Ingresos
+4.2.1.01.01.10;Ingreso por Intereses Implicitos;1;Crédito;Ingresos
+4.2.1.01.01.99;Otros Ingresos;1;Crédito;Ingresos
+5.....;COSTOS Y GASTOS;0;Débito;Gastos
+5.1....;COSTOS;0;Débito;Gastos
+5.1.1...;COSTOS DE PRODUCCIÓN Y VENTAS;0;Débito;Gastos
+5.1.1.01..;COSTO DE VENTAS  DE MATERIALES;0;Débito;Gastos
+5.1.1.01.01.;COSTO DE VENTAS  DE MATERIALES;0;Débito;Gastos
+5.1.1.01.01.01;Costo de Venta de Material Pétreo;1;Débito;Gastos
+5.1.1.01.01.02;Costo de Venta de Material Asfaltico;1;Débito;Gastos
+5.1.1.01.01.03;Costo Venta de Hormigón;1;Débito;Gastos
+5.1.1.01.02.;COSTO DE VENTAS MERCADERIAS;0;Débito;Gastos
+5.1.1.01.02.01;Costo de ventas Repuestos;1;Débito;Gastos
+5.1.1.01.05.;COSTO EJECUCION DE OBRAS;0;Débito;Gastos
+5.1.1.01.05.01;Costo de Avance de Obra;1;Débito;Gastos
+5.1.1.01.05.99;Otros Costos de Obra;1;Débito;Gastos
+5.1.1.01.99.;OTROS COSTOS;0;Débito;Gastos
+5.2....;GASTOS;0;Débito;Gastos
+5.2.1...;GASTOS OPERACIONALES;0;Débito;Gastos
+5.2.1.01..;GASTOS DE VENTAS;0;Débito;Gastos
+5.2.1.01.01.;SUELDOS Y SALARIOS;0;Débito;Gastos
+5.2.1.01.01.01;Gastos Sueldos Ventas;1;Débito;Gastos
+5.2.1.01.01.02;Horas Extras Ventas;1;Débito;Gastos
+5.2.1.01.01.03;Bonificaciones Adicionales Ventas;1;Débito;Gastos
+5.2.1.01.01.04;Comisiones;1;Débito;Gastos
+5.2.1.01.02.;BENEFICIOS IESS;0;Débito;Gastos
+5.2.1.01.02.01;Aporte Patronal 12.15% Ventas;1;Débito;Gastos
+5.2.1.01.02.02;IECE y SECAP Ventas;1;Débito;Gastos
+5.2.1.01.02.03;Fondo de Reserva Ventas;1;Débito;Gastos
+5.2.1.01.03.;BENEFICIOS SOCIALES;0;Débito;Gastos
+5.2.1.01.03.01;XIII Sueldo Ventas;1;Débito;Gastos
+5.2.1.01.03.02;XIV Sueldo Ventas;1;Débito;Gastos
+5.2.1.01.03.03;Vacaciones Ventas;1;Débito;Gastos
+5.2.1.01.03.04;Bonificación por Jubilación Patronal Ventas;1;Débito;Gastos
+5.2.1.01.03.05;Bonificación por Desahucio Ventas;1;Débito;Gastos
+5.2.1.01.03.06;Bonificación por Despido Intempestivo  Ventas;1;Débito;Gastos
+5.2.1.01.04.;BENEFICIOS EMPLEADOS;0;Débito;Gastos
+5.2.1.01.04.01;Alimentación Empleados Ventas;1;Débito;Gastos
+5.2.1.01.04.02;Uniformes Ventas;1;Débito;Gastos
+5.2.1.01.04.03;Transporte de Personal Ventas;1;Débito;Gastos
+5.2.1.01.04.04;Seguro médico y de vida Ventas;1;Débito;Gastos
+5.2.1.01.04.05;Capacitación Empleados Ventas;1;Débito;Gastos
+5.2.1.01.04.99;Otros beneficios empleados Ventas;1;Débito;Gastos
+5.2.1.01.05.;GASTOS DE VIAJE;0;Débito;Gastos
+5.2.1.01.05.01;Gastos de Viaje empleados Ventas;1;Débito;Gastos
+5.2.1.01.06.;HONORARIOS PROFESIONALES;0;Débito;Gastos
+5.2.1.01.06.01;Honorarios Profesionales Personas Naturales Ventas;1;Débito;Gastos
+5.2.1.01.06.02;Honorarios Profesionales Personas Jurídicas Ventas;1;Débito;Gastos
+5.2.1.01.06.03;Comisiones Terceros;1;Débito;Gastos
+5.2.1.01.07.;ARRENDAMIENTO;0;Débito;Gastos
+5.2.1.01.07.01;Arrendamiento Inmuebles a Pers. Naturales Ventas;1;Débito;Gastos
+5.2.1.01.07.02;Arrendamiento Inmuebles a Sociedades Ventas;1;Débito;Gastos
+5.2.1.01.08.;MANTENIMIENTO;0;Débito;Gastos
+5.2.1.01.08.01;Mant. y Rep. De Instalaciones Ventas;1;Débito;Gastos
+5.2.1.01.08.02;Mant. y Rep. Vehículos Ventas;1;Débito;Gastos
+5.2.1.01.08.03;Mant. y Rep. Muebles y Enseres Ventas;1;Débito;Gastos
+5.2.1.01.08.04;Mant. y Rep. Equipo de Oficina Ventas;1;Débito;Gastos
+5.2.1.01.08.05;Mant. y Rep. Equipo y Sist. De Computo Ventas;1;Débito;Gastos
+5.2.1.01.08.06;Mant. y Rep. Maquinaria y Eq. Ventas;1;Débito;Gastos
+5.2.1.01.08.99;Mantenimientos Varios Ventas;1;Débito;Gastos
+5.2.1.01.09.;SEGUROS;0;Débito;Gastos
+5.2.1.01.09.01;Seguro Incendio Ventas;1;Débito;Gastos
+5.2.1.01.09.02;Seguro Vehículos Ventas;1;Débito;Gastos
+5.2.1.01.09.03;Seguro Fidelidad Ventas;1;Débito;Gastos
+5.2.1.01.09.04;Transporte Interno Ventas;1;Débito;Gastos
+5.2.1.01.09.05;Seguro contra Robo Ventas;1;Débito;Gastos
+5.2.1.01.09.06;Accidentes Personales Ventas;1;Débito;Gastos
+5.2.1.01.09.07;Seguro Cumplimiento Contrato ;1;Débito;Gastos
+5.2.1.01.09.08;Seguro Buen Uso ;1;Débito;Gastos
+5.2.1.01.10.;SERVICIOS BÁSICOS;0;Débito;Gastos
+5.2.1.01.10.01;Agua Ventas;1;Débito;Gastos
+5.2.1.01.10.02;Luz Ventas;1;Débito;Gastos
+5.2.1.01.10.03;Teléfono Ventas;1;Débito;Gastos
+5.2.1.01.10.04;Internet Ventas;1;Débito;Gastos
+5.2.1.01.10.05;Servicio Celular Ventas;1;Débito;Gastos
+5.2.1.01.11.;DEPRECIACION DEL COSTO HISTORICO;0;Débito;Gastos
+5.2.1.01.11.01;Depreciación de Edificios H. Ventas;1;Débito;Gastos
+5.2.1.01.11.02;Depreciación de Muebles y Enseres H.  Ventas;1;Débito;Gastos
+5.2.1.01.11.03;Depreciación Maquinaria y Equipo H.  Ventas;1;Débito;Gastos
+5.2.1.01.11.04;Depreciación de Eq. De Comp. y Soft. H.  Ventas;1;Débito;Gastos
+5.2.1.01.11.05;Depreciación de Vehículos, Eq. Transp. H. Ventas;1;Débito;Gastos
+5.2.1.01.11.06;Depreciación de Equipo de Oficina H.  Ventas;1;Débito;Gastos
+5.2.1.01.11.07;Depreciación de Instalaciones H.  Ventas;1;Débito;Gastos
+5.2.1.01.12.;DEPRECIACION DEL REAVALUO;0;Débito;Gastos
+5.2.1.01.12.01;Depreciación de Edificios Reavaluo Ventas;1;Débito;Gastos
+5.2.1.01.12.02;Depreciación de Muebles y Enseres Reavaluo Ventas;1;Débito;Gastos
+5.2.1.01.12.03;Depreciación Maquinaria y Equipo Reavaluo Ventas;1;Débito;Gastos
+5.2.1.01.12.04;Depreciación de Eq. De Comp. y Soft. Reavaluo Vent;1;Débito;Gastos
+5.2.1.01.12.05;Depreciación de Vehículos, Eq.Transp. Reavaluo Ven;1;Débito;Gastos
+5.2.1.01.12.06;Depreciación de Equipo de Oficina Reavaluo Ventas;1;Débito;Gastos
+5.2.1.01.12.07;Depreciación de Instalaciones por Reavaluo Ventas;1;Débito;Gastos
+5.2.1.01.13.;IMPUESTOS Y CONTRIBUCIONES;0;Débito;Gastos
+5.2.1.01.13.01;Impuesto Predial Ventas;1;Débito;Gastos
+5.2.1.01.13.02;Impuesto Salida de Capitales Ventas;1;Débito;Gastos
+5.2.1.01.13.03;Contribuciones Ventas;1;Débito;Gastos
+5.2.1.01.13.04;Impuesto 1.5 por Mil Activos Ventas;1;Débito;Gastos
+5.2.1.01.13.05;Impuesto Patente Ventas;1;Débito;Gastos
+5.2.1.01.13.06;Impuesto Matriculas Ventas;1;Débito;Gastos
+5.2.1.01.13.99;Otros Impuestos Ventas;1;Débito;Gastos
+5.2.1.01.14.;GASTOS DE GESTIÓN;0;Débito;Gastos
+5.2.1.01.14.01;Agasajos al Personal Ventas;1;Débito;Gastos
+5.2.1.01.14.02;Atención a Proveedores Ventas;1;Débito;Gastos
+5.2.1.01.14.03;Atención Funcionarios Ventas;1;Débito;Gastos
+5.2.1.01.14.04;Atención Clientes Ventas;1;Débito;Gastos
+5.2.1.01.15.;SUMINISTROS Y MATERIALES;0;Débito;Gastos
+5.2.1.01.15.01;Materiales y Suministros de Oficina Ventas;1;Débito;Gastos
+5.2.1.01.15.02;Materiales y Suministros de Limpieza Ventas;1;Débito;Gastos
+5.2.1.01.15.03;Material de Empaque Ventas;1;Débito;Gastos
+5.2.1.01.16.;COMBUSTIBLES Y LUBRICANTES;0;Débito;Gastos
+5.2.1.01.16.01;Combustibles Ventas;1;Débito;Gastos
+5.2.1.01.17.;FLETES Y MOVILIZACIÓN;0;Débito;Gastos
+5.2.1.01.17.01;Fletes Mercadería Ventas;1;Débito;Gastos
+5.2.1.01.18.;PUBLICIDAD;0;Débito;Gastos
+5.2.1.01.18.01;Propaganda y Publicidad Ventas;1;Débito;Gastos
+5.2.1.01.18.02;Promociones Ventas;1;Débito;Gastos
+5.2.1.01.19.;AMORTIZACIONES;0;Débito;Gastos
+5.2.1.01.19.01;Amortización Costo Software Ventas;1;Débito;Gastos
+5.2.1.01.97.;SISTEMA DE GESTIÓN INTEGRAL;0;Débito;Gastos
+5.2.1.01.97.01;Vigilancia de la Salud Ventas;1;Débito;Gastos
+5.2.1.01.97.02;Seguridad Industrial Ventas;1;Débito;Gastos
+5.2.1.01.97.03;Medio Ambiente Ventas;1;Débito;Gastos
+5.2.1.01.98.;PROVISIÓN CUENTAS INCOBRABLES;0;Débito;Gastos
+5.2.1.01.98.01;Provisión Cuentas Incobrables Ventas;1;Débito;Gastos
+5.2.1.01.99.;OTROS GASTOS DE VENTAS;0;Débito;Gastos
+5.2.1.01.99.01;Servicio de Correspondencia Ventas;1;Débito;Gastos
+5.2.1.01.99.02;Servicio de Imprenta Ventas;1;Débito;Gastos
+5.2.1.01.99.03;Suscripciones Ventas;1;Débito;Gastos
+5.2.1.01.99.04;Trabajo de Terceros Ventas;1;Débito;Gastos
+5.2.1.01.99.05;Servicio de Limpieza Ventas;1;Débito;Gastos
+5.2.1.01.99.06;Guardianía y Vigilancia Ventas;1;Débito;Gastos
+5.2.1.01.99.07;Faltante en Compras Ventas;1;Débito;Gastos
+5.2.1.01.99.08;Faltante en Cartera Ventas;1;Débito;Gastos
+5.2.1.01.99.09;Valor Neto Realizacion Ventas;1;Débito;Gastos
+5.2.1.01.99.10;Perdida en Venta de Activos Fijos;1;Débito;Gastos
+5.2.1.01.99.11;Provisión por Obsolescencia de Inventarios;1;Débito;Gastos
+5.2.1.01.99.12;Servicios varios terceros;1;Débito;Gastos
+5.2.1.01.99.99;Otros Gastos de Ventas;1;Débito;Gastos
+5.2.1.02..;GASTOS DE ADMINISTRACIÓN;0;Débito;Gastos
+5.2.1.02.01.;SUELDOS Y SALARIOS;0;Débito;Gastos
+5.2.1.02.01.01;Gastos Sueldos Adm.;1;Débito;Gastos
+5.2.1.02.01.02;Horas Extras Adm.;1;Débito;Gastos
+5.2.1.02.01.03;Bonificaciones Adm.;1;Débito;Gastos
+5.2.1.02.01.99;Gasto Salario Digno Adm.;1;Débito;Gastos
+5.2.1.02.02.;BENEFICIOS IESS;0;Débito;Gastos
+5.2.1.02.02.01;Aporte Patronal 12.15% Adm.;1;Débito;Gastos
+5.2.1.02.02.02;IECE y SECAP Adm.;1;Débito;Gastos
+5.2.1.02.02.03;Fondo de Reserva Adm.;1;Débito;Gastos
+5.2.1.02.02.04;Seguro Salud Tiempo parcial Adm.;1;Débito;Gastos
+5.2.1.02.03.;BENEFICIOS SOCIALES;0;Débito;Gastos
+5.2.1.02.03.01;XIII Sueldo Adm.;1;Débito;Gastos
+5.2.1.02.03.02;XIV Sueldo Adm.;1;Débito;Gastos
+5.2.1.02.03.03;Vacaciones Adm.;1;Débito;Gastos
+5.2.1.02.03.04;Bonificación por Jubilación Patronal Adm.;1;Débito;Gastos
+5.2.1.02.03.05;Bonificación por Desahucio Adm.;1;Débito;Gastos
+5.2.1.02.03.06;Bonificación por Despido Intempestivo Adm.;1;Débito;Gastos
+5.2.1.02.04.;BENEFICIOS EMPLEADOS;0;Débito;Gastos
+5.2.1.02.04.01;Alimentación Empleados Adm.;1;Débito;Gastos
+5.2.1.02.04.02;Uniformes Adm.;1;Débito;Gastos
+5.2.1.02.04.03;Transporte de Personal Adm.;1;Débito;Gastos
+5.2.1.02.04.04;Seguro médico y de vida Adm.;1;Débito;Gastos
+5.2.1.02.04.05;Capacitación Empleados Adm.;1;Débito;Gastos
+5.2.1.02.04.98;Gasto Participación Trabajadores Adm.;1;Débito;Gastos
+5.2.1.02.04.99;Otros beneficios empleados Adm.;1;Débito;Gastos
+5.2.1.02.05.;GASTOS DE VIAJE;0;Débito;Gastos
+5.2.1.02.05.01;Gastos de Viaje empleados Adm.;1;Débito;Gastos
+5.2.1.02.06.;HONORARIOS PROFESIONALES;0;Débito;Gastos
+5.2.1.02.06.01;Honorarios Profesionales Personas Naturales Adm.;1;Débito;Gastos
+5.2.1.02.06.02;Honorarios Profesionales Personas Jurídicas Adm.;1;Débito;Gastos
+5.2.1.02.06.03;Notarios y Registradores de la Propiedad Adm.;1;Débito;Gastos
+5.2.1.02.07.;ARRENDAMIENTO;0;Débito;Gastos
+5.2.1.02.07.01;Arrendamiento Inmuebles a Pers. Naturales Adm.;1;Débito;Gastos
+5.2.1.02.07.02;Arrendamiento Inmuebles a Sociedades Adm.;1;Débito;Gastos
+5.2.1.02.08.;MANTENIMIENTO;0;Débito;Gastos
+5.2.1.02.08.01;Mant. Y Rep. De Instalaciones Adm.;1;Débito;Gastos
+5.2.1.02.08.02;Mant. Y Rep. Vehículos Adm.;1;Débito;Gastos
+5.2.1.02.08.03;Mant. y Rep. Muebles y Enseres Adm.;1;Débito;Gastos
+5.2.1.02.08.04;Mant. y Rep. Equipo de Oficina Adm.;1;Débito;Gastos
+5.2.1.02.08.05;Mant. y Rep. Equipo y Sist. De Computo Adm.;1;Débito;Gastos
+5.2.1.02.08.06;Mant. y Rep. Maquinaria y Eq. Adm.;1;Débito;Gastos
+5.2.1.02.08.99;Mantenimientos Varios Adm.;1;Débito;Gastos
+5.2.1.02.09.;SEGUROS;0;Débito;Gastos
+5.2.1.02.09.01;Seguro Incendio Adm.;1;Débito;Gastos
+5.2.1.02.09.02;Seguro Vehículos Adm.;1;Débito;Gastos
+5.2.1.02.09.03;Seguro Fidelidad Adm.;1;Débito;Gastos
+5.2.1.02.09.04;Transporte Interno Adm.;1;Débito;Gastos
+5.2.1.02.09.05;Seguro contra Robo Adm.;1;Débito;Gastos
+5.2.1.02.09.06;Accidentes Personales Adm.;1;Débito;Gastos
+5.2.1.02.09.07;Seguro Salud Adm.;1;Débito;Gastos
+5.2.1.02.10.;SERVICIOS BÁSICOS;0;Débito;Gastos
+5.2.1.02.10.01;Agua Adm.;1;Débito;Gastos
+5.2.1.02.10.02;Luz Adm.;1;Débito;Gastos
+5.2.1.02.10.03;Teléfono Adm.;1;Débito;Gastos
+5.2.1.02.10.04;Internet Adm.;1;Débito;Gastos
+5.2.1.02.10.05;Servicio Celular Adm.;1;Débito;Gastos
+5.2.1.02.11.;DEPRECIACION DEL COSTO HISTORICO;0;Débito;Gastos
+5.2.1.02.11.01;Depreciación de Edificios Hist. Adm.;1;Débito;Gastos
+5.2.1.02.11.02;Depreciación de Muebles y Enseres Hist. Adm.;1;Débito;Gastos
+5.2.1.02.11.03;Depreciación Maquinaria y Equipo Hist. Adm.;1;Débito;Gastos
+5.2.1.02.11.04;Depreciación de Eq. De Comp. y Soft. Hist. Adm.;1;Débito;Gastos
+5.2.1.02.11.05;Depreciación de Vehículos, Eq. Transp. Hist. Adm.;1;Débito;Gastos
+5.2.1.02.11.06;Depreciación de Equipo de Oficina Hist. Adm.;1;Débito;Gastos
+5.2.1.02.11.07;Depreciación de Instalaciones Hist. Adm.;1;Débito;Gastos
+5.2.1.02.12.;DEPRECIACION DEL REAVALUO;0;Débito;Gastos
+5.2.1.02.12.01;Depreciación de Edificios Reavaluo Adm.;1;Débito;Gastos
+5.2.1.02.12.02;Depreciación de Muebles y Enseres Reavaluo Adm.;1;Débito;Gastos
+5.2.1.02.12.03;Depreciación Maquinaria y Equipo Reavaluo Adm.;1;Débito;Gastos
+5.2.1.02.12.04;Depreciación de Eq. De Comp. y Soft. Reavaluo Adm.;1;Débito;Gastos
+5.2.1.02.12.05;Depreciación de Vehículos, Eq. Transp. Reavaluo Ad;1;Débito;Gastos
+5.2.1.02.12.06;Depreciación de Equipo de Oficina Reavaluo Adm.;1;Débito;Gastos
+5.2.1.02.12.07;Depreciación de Instalaciones por Revaluo Adm.;1;Débito;Gastos
+5.2.1.02.13.;IMPUESTOS Y CONTRIBUCIONES;0;Débito;Gastos
+5.2.1.02.13.01;Impuesto Predial Administrativo;1;Débito;Gastos
+5.2.1.02.13.02;Impuesto Salida de Capitales Adm.;1;Débito;Gastos
+5.2.1.02.13.03;Contribuciones Adm.;1;Débito;Gastos
+5.2.1.02.13.04;Impuesto 1.5 por Mil - Activos Adm.;1;Débito;Gastos
+5.2.1.02.13.05;Impuesto Patente Adm.;1;Débito;Gastos
+5.2.1.02.13.06;Impuesto Matriculas Adm.;1;Débito;Gastos
+5.2.1.02.13.98;Gasto Impuesto a la Renta;1;Débito;Gastos
+5.2.1.02.13.99;Otros Impuestos  Adm.;1;Débito;Gastos
+5.2.1.02.14.;GASTOS DE GESTIÓN;0;Débito;Gastos
+5.2.1.02.14.01;Agasajos al Personal Adm.;1;Débito;Gastos
+5.2.1.02.14.02;Atención a Proveedores Adm.;1;Débito;Gastos
+5.2.1.02.14.03;Atención Funcionarios Adm.;1;Débito;Gastos
+5.2.1.02.15.;SUMINISTROS Y MATERIALES;0;Débito;Gastos
+5.2.1.02.15.01;Materiales y Suministros de Oficina Adm.;1;Débito;Gastos
+5.2.1.02.15.02;Materiales y Suministros de Limpieza Adm.;1;Débito;Gastos
+5.2.1.02.16.;COMBUSTIBLES Y LUBRICANTES;0;Débito;Gastos
+5.2.1.02.16.01;Combustibles Adm.;1;Débito;Gastos
+5.2.1.02.97.;SISTEMA DE GESTION INTEGRAL;0;Débito;Gastos
+5.2.1.02.97.01;Vigilancia de la Salud Adm.;1;Débito;Gastos
+5.2.1.02.97.02;Seguridad Industrial Adm.;1;Débito;Gastos
+5.2.1.02.97.03;Medio Ambiente Adm.;1;Débito;Gastos
+5.2.1.02.98.;GASTOS NO DEDUCIBLES;0;Débito;Gastos
+5.2.1.02.98.01;Multas e Intereses;1;Débito;Gastos
+5.2.1.02.98.02;Remuneraciones ND;1;Débito;Gastos
+5.2.1.02.98.03;Donaciones y Contribuciones ND;1;Débito;Gastos
+5.2.1.02.98.04;Pérdida  Activos Fijos (Relacionados);1;Débito;Gastos
+5.2.1.02.98.05;Jubilación Patronal ND;1;Débito;Gastos
+5.2.1.02.98.06;Otros gastos no deducibles;1;Débito;Gastos
+5.2.1.02.99.;OTROS GASTOS DE ADMINISTRACIÓN;0;Débito;Gastos
+5.2.1.02.99.01;Servicio de Correspondencia Adm.;1;Débito;Gastos
+5.2.1.02.99.02;Servicio de Imprenta Adm.;1;Débito;Gastos
+5.2.1.02.99.03;Suscripciones Adm.;1;Débito;Gastos
+5.2.1.02.99.04;Servicio Facturación Electrónica;1;Débito;Gastos
+5.2.1.02.99.05;Servicio de Limpieza Adm.;1;Débito;Gastos
+5.2.1.02.99.06;Guardianía y Vigilancia Adm.;1;Débito;Gastos
+5.2.1.02.99.07;Faltante en Compras Adm.;1;Débito;Gastos
+5.2.1.02.99.08;Perdida por Robo Mercaderia Adm.;1;Débito;Gastos
+5.2.1.02.99.09;Gastos Caja chica Alimentación;1;Débito;Gastos
+5.2.1.02.99.11;Pliegos;1;Débito;Gastos
+5.2.1.02.99.97;Gasto por Impuesto Diferidos;1;Débito;Gastos
+5.2.1.02.99.98;Reembolso de Gastos;1;Débito;Gastos
+5.2.1.02.99.99;Otros Gastos Administrativos;1;Débito;Gastos
+5.2.2...;GASTOS NO OPERACIONALES;0;Débito;Gastos
+5.2.2.01..;GASTOS FINANCIEROS;0;Débito;Gastos
+5.2.2.01.01.;INTERESES PRÉSTAMOS BANCARIOS;0;Débito;Gastos
+5.2.2.01.01.01;Intereses Banco del Pacífico;1;Débito;Gastos
+5.2.2.01.02.;INTERESES OTROS PRÉSTAMOS;0;Débito;Gastos
+5.2.2.01.02.01;Intereses - Accionistas;1;Débito;Gastos
+5.2.2.01.02.02;Empresas del Grupo;1;Débito;Gastos
+5.2.2.01.03.;INTERESES SOBREGIROS;0;Débito;Gastos
+5.2.2.01.03.01;Sobregiros Banco del Pacífico;1;Débito;Gastos
+5.2.2.01.50.;GASTOS BANCARIOS;0;Débito;Gastos
+5.2.2.01.50.01;Comisiones tarjetas de crédito;1;Débito;Gastos
+5.2.2.01.50.02;Servicios Bancarios;1;Débito;Gastos
+5.2.2.01.01.02;Cuenta Transitoria;1;Débito;Gastos
+5.2.1.02.99.10;Gastos Caja chica Combustible;1;Débito;Gastos
+5.2.1.02.99.12;Gastos Caja Chica Varios;1;Débito;Gastos
+1.1.2.01.02.03;Otros clientes no relacionados por cobrar;1;Débito;Activo
