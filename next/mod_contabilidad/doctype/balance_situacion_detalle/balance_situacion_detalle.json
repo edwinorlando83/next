@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2023-09-26 05:28:04.441532",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plandecuentas",
+  "plandecuentas_nombre",
+  "debe",
+  "haber",
+  "saldo"
+ ],
+ "fields": [
+  {
+   "fieldname": "plandecuentas",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Plan de Cuentas",
+   "options": "plandecuentas",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "plandecuentas.nombre",
+   "fieldname": "plandecuentas_nombre",
+   "fieldtype": "Read Only",
+   "label": "Cuenta"
+  },
+  {
+   "default": "0",
+   "fieldname": "debe",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Debe",
+   "precision": "4"
+  },
+  {
+   "default": "0",
+   "fieldname": "haber",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Haber",
+   "precision": "4"
+  },
+  {
+   "default": "0",
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Saldo",
+   "precision": "4"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2023-09-26 05:34:35.278509",
+ "modified_by": "Administrator",
+ "module": "mod_contabilidad",
+ "name": "balance_situacion_detalle",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

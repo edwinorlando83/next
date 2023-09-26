@@ -1,63 +1,90 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "naming_series:",
  "creation": "2023-08-29 12:29:39.504485",
  "default_view": "List",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
-  "lm_codigo",
-  "lm_fecha_may",
-  "lm_num_asient",
-  "lm_descri",
+  "naming_series",
+  "plandecuentas",
+  "plandecuentas_nombre",
+  "periodo",
   "lm_bebe",
   "lm_haber",
   "lm_saldo"
  ],
  "fields": [
   {
-   "fieldname": "lm_codigo",
-   "fieldtype": "Data",
-   "label": "Codigo"
-  },
-  {
-   "fieldname": "lm_fecha_may",
-   "fieldtype": "Date",
-   "label": "fecha_lm"
-  },
-  {
-   "fieldname": "lm_num_asient",
-   "fieldtype": "Data",
-   "label": "num_asient"
-  },
-  {
-   "fieldname": "lm_descri",
-   "fieldtype": "Data",
-   "label": "descripcion"
-  },
-  {
+   "default": "0",
    "fieldname": "lm_bebe",
    "fieldtype": "Currency",
-   "label": "debe"
+   "in_list_view": 1,
+   "label": "Debe",
+   "precision": "2",
+   "reqd": 1
   },
   {
+   "default": "0",
    "fieldname": "lm_haber",
    "fieldtype": "Currency",
-   "label": "haber"
+   "in_list_view": 1,
+   "label": "Haber",
+   "precision": "1",
+   "reqd": 1
   },
   {
+   "default": "0",
    "fieldname": "lm_saldo",
    "fieldtype": "Currency",
-   "label": "saldo"
+   "in_list_view": 1,
+   "label": "saldo",
+   "precision": "2",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "Codigo",
+   "options": "LM-.YYYY.-",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plandecuentas",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Plan de Cuenta",
+   "options": "plandecuentas",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "plandecuentas.nombre",
+   "fieldname": "plandecuentas_nombre",
+   "fieldtype": "Read Only",
+   "in_list_view": 1,
+   "label": "Cuenta Nombre"
+  },
+  {
+   "fieldname": "periodo",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Periodo",
+   "options": "Periodo",
+   "reqd": 1
   }
  ],
+ "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2023-09-03 05:36:43.368928",
+ "modified": "2023-09-26 04:57:44.302423",
  "modified_by": "Administrator",
  "module": "mod_contabilidad",
  "name": "libro_mayor",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -71,9 +98,21 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "CONTABILIDAD",
+   "share": 1
   }
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "plandecuentas_nombre"
 }
