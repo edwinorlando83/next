@@ -56,7 +56,7 @@ class Productos(Document):
                 newprod.posee_variantes = False
                 newprod.atributo_valor = lst.name
                 newprod.productos_precios = []
-                newprod.append("productos_precios",{"lista_precios":variante.lista_precios, "precio_siniva":variante.precio, "precio":variante.precio})
+                newprod.append("productos_precios",{"lista_precios":variante.lista_precios, "precio_siniva":variante.precio_siniva, "precio":variante.precio})
                 newprod.save()
                 cont += 1
         return  "Se ha generado " + str(cont) + " productos"
