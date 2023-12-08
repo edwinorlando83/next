@@ -16,7 +16,7 @@ class frmproductos_precios(Document):
 	def on_update(self):
 		prod = frappe.get_doc("Productos",self.productos)
 		sql = """ update tabproductos_precios set precio = {0}, precio_siniva = {1}
-						  where lista_precios ='{2}' and parent = '{3}' """.format(self.precio_siniva,self.precio_coniva,self.lista_de_precios, self.productos)
+						  where lista_precios ='{2}' and parent = '{3}' """.format(self.precio_coniva,self.precio_siniva,self.lista_de_precios, self.productos)
 
 		frappe.db.sql (sql)
 		prod.reload()
