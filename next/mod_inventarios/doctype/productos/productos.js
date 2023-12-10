@@ -51,9 +51,51 @@ frappe.ui.form.on('productos_precios', {
         docpp.precio_siniva  = total;
         cur_frm.refresh_field('productos_precios');
       })
+  },
+  imprimir(frm, cdt, cdn){
+          const docpp = frappe.get_doc(cdt, cdn);
+         imprimirTicket(docpp.lista_precios,cur_frm.doc.name);
   }
 
-})
+});
+
+function imprimirTicket(lista_precio,producto){
+
+  frappe.call({
+    method: 'getidEtiquetas',
+    doc: cur_frm.doc,
+    args: { 'lista_precio': lista_precio, 'producto': producto},
+    freeze: true,
+    callback: (r) => {
+
+      console.log(r.message );
+
+      window.open(
+        frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
+          + "doctype=" + encodeURIComponent("frmproductos_precios")
+          + "&name=" + encodeURIComponent(r.message.name)
+          + "&format=" + encodeURIComponent('etiquetas')
+          + "&no_letterhead=0"));
+
+    }
+  })
+
+/*
+  frappe.db.get_doc("frmproductos_precios",{"lista_de_precios":lista_precio, "productos":producto})
+      .then(doc => {
+        console.log(doc );
+ 
+        window.open(
+          frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
+            + "doctype=" + encodeURIComponent("frmproductos_precios")
+            + "&name=" + encodeURIComponent(doc.name)
+            + "&format=" + encodeURIComponent('etiquetas')
+            + "&no_letterhead=0"));
+      });
+*/
+
+
+} 
 
 function getAlmacenes (frm) {
   if (frm.is_new()) {

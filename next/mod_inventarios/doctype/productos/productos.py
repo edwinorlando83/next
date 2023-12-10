@@ -41,8 +41,7 @@ class Productos(Document):
 
 
     @frappe.whitelist()
-    def crearvariantes( self):
-       
+    def crearvariantes( self):       
         cont = 0
         for  variante in self.productos_lista_variantes:
             atprod = frappe.get_doc("atributo_productos", variante.atributo_productos) 
@@ -62,8 +61,11 @@ class Productos(Document):
         return  "Se ha generado " + str(cont) + " productos"
 
 
- 
-             
+    @frappe.whitelist()
+    def getidEtiquetas( self,lista_precio, producto):
+        etiquetas = frappe.get_doc("frmproductos_precios",{"lista_de_precios":lista_precio, "productos":producto})
+        return etiquetas
+    
 
 
 
