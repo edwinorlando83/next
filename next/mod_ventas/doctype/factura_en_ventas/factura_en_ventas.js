@@ -7,7 +7,8 @@ frappe.ui.form.on('Factura en Ventas', {
     buscar_por_codigobarras();
   },
   onload: function (frm) {
-    usa_facelec()
+    usa_facelec();
+   
 
     /* frm.set_query("producto", "detalles_facventas", function (doc, cdt, cdn) {
        return {
@@ -300,12 +301,30 @@ function usa_facelec() {
     callback: function (r) {
       cur_frm.toggle_display(['formapago', 'infoadicional', 'sec_sri'], r.message == 1)
       // cur_frm.toggle_display(['num_fac'   ],r.message == 1)
-      cur_frm.toggle_reqd('num_fac', r.message == 0)
-      cur_frm.set_df_property('num_fac', 'read_only', r.message == 1)
-      cur_frm.doc.eslectronica = r.message
+      cur_frm.toggle_reqd('num_fac', r.message == 0);
+      cur_frm.set_df_property('num_fac', 'read_only', r.message == 1);
+      cur_frm.doc.eslectronica = r.message;
+      usa_genera_secuencial();
     }
   })
 }
+
+function usa_genera_secuencial() {
+  frappe.call({
+    'method': 'next.utilidades.utils.usa_genera_secuencial',
+    freeze: true,
+    callback: function (r) {
+      console.log(r.message );
+      if( r.message > 0 ){
+        cur_frm.doc.num_fac = r.message;
+        cur_frm.refresh_field('num_fac');
+      }
+    
+ 
+    }
+  })
+}
+
 
 function generarNotaCredito() {
   // if (cur_frm.doc.docstatus == 1 && cur_frm.doc.estado == 'AUTORIZADO') {

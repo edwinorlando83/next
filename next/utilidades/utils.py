@@ -26,6 +26,19 @@ def usa_facelec():
     emisor = frappe.get_doc("Emisor",emisor_name)
     return emisor.usa_facelec
 
+@frappe.whitelist()
+def usa_genera_secuencial():
+    emisor_name =  getEmisor()
+    emisor = frappe.get_doc("Emisor",emisor_name)
+    siguiente = -1
+    if emisor.es_secuencial_manual :
+        siguiente = emisor.secuencial_manual  + 1 
+        emisor.secuencial_manual = siguiente
+        emisor.save()
+        
+    return siguiente 
+
+
 def insert_kardex(tipo,almacen,producto,preciounitario,cantidad,doc_name):
     kardex = frappe.new_doc("Kardex")
     kardex.almacen = almacen
