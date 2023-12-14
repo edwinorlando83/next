@@ -74,7 +74,7 @@ function imprimirTicket(lista_precio,producto){
         frappe.urllib.get_full_url("api/method/frappe.utils.print_format.download_pdf?"
           + "doctype=" + encodeURIComponent("frmproductos_precios")
           + "&name=" + encodeURIComponent(r.message.name)
-          + "&format=" + encodeURIComponent('etiquetas')
+          + "&format=" + encodeURIComponent('etiquetas2')
           + "&no_letterhead=0"));
 
     }
