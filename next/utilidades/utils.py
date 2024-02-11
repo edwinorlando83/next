@@ -51,7 +51,9 @@ def insert_kardex(tipo,almacen,producto,preciounitario,cantidad,doc_name):
     if tipo == "COMPRAS":
         kardex.factura_compra = doc_name    
     if tipo == "SOLICITUD DE CREDITO":
-        kardex.solicitud = doc_name         
+        kardex.solicitud = doc_name
+        kardex.cantidad = cantidad * -1
+                 
     if tipo == "Inventario Incial":
         kardex.inventarioinicial = doc_name 
     if tipo == "VENTA":
