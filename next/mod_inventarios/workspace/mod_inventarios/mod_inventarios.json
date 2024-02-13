@@ -1,7 +1,8 @@
 {
  "charts": [],
- "content": "[{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Productos\",\"col\":3}},{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Inventarios</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Mestros\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Precios\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Movimientos\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Configuracion\",\"col\":4}}]",
+ "content": "[{\"id\":\"blmDKU25Gv\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Productos\",\"col\":3}},{\"id\":\"H-AFuWi_bQ\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Inventarios</span>\",\"col\":12}},{\"id\":\"CLeJczMVZJ\",\"type\":\"card\",\"data\":{\"card_name\":\"Mestros\",\"col\":4}},{\"id\":\"Oi4KsGkZPd\",\"type\":\"card\",\"data\":{\"card_name\":\"Precios\",\"col\":4}},{\"id\":\"2KOqStOTDd\",\"type\":\"card\",\"data\":{\"card_name\":\"Movimientos\",\"col\":4}},{\"id\":\"kW_fhbrFZe\",\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}},{\"id\":\"JLpu-0bjra\",\"type\":\"card\",\"data\":{\"card_name\":\"Configuracion\",\"col\":4}}]",
  "creation": "2022-10-03 10:20:08.051212",
+ "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
@@ -128,6 +129,7 @@
    "is_query_report": 0,
    "label": "Reportes",
    "link_count": 2,
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
   },
@@ -136,7 +138,7 @@
    "is_query_report": 1,
    "label": "Existencias",
    "link_count": 0,
-   "link_to": "stock",
+   "link_to": "Existencias",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -152,10 +154,11 @@
    "type": "Link"
   }
  ],
- "modified": "2023-03-03 09:56:13.735039",
+ "modified": "2024-02-13 03:37:27.844377",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "mod_inventarios",
+ "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,

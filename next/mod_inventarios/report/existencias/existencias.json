@@ -1,0 +1,45 @@
+{
+ "add_total_row": 1,
+ "columns": [],
+ "creation": "2024-02-13 03:36:23.460303",
+ "disable_prepared_report": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "modified": "2024-02-13 03:36:23.460303",
+ "modified_by": "Administrator",
+ "module": "mod_inventarios",
+ "name": "Existencias",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "select p.name  , p.nombre , pa.almacen, pa.cantidad  from tabproducto_almacen pa\r\ninner join tabProductos p on (pa.parent = p.name)",
+ "ref_doctype": "Productos",
+ "report_name": "Existencias",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "EMPRESA - ADMINISTRADOR"
+  },
+  {
+   "role": "EMPRESA - BODEGA"
+  },
+  {
+   "role": "EMPRESA - FACTURACION"
+  },
+  {
+   "role": "EMPRESA - VENDEDOR"
+  },
+  {
+   "role": "EMPRESA -COMPRAS"
+  }
+ ]
+}
