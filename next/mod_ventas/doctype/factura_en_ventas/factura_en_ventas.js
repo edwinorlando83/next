@@ -1,6 +1,7 @@
 // Copyright (c) 2019, orlando and contributors
 // For license information, please see license.txt
-var frmVentas
+var frmVentas;
+var esfisica=false;
 frappe.ui.form.on('Factura en Ventas', {
   bcdb: function (frm) {
 
@@ -113,6 +114,9 @@ function openInNewTab(url) {
   win.focus()
 }
 frappe.ui.form.on('detalles_facventas', {
+  onload: function(frm, cdt, cdn) {
+     alert('sss');
+  },
   cantidad: function (frm, cdt, cdn) {
     const doc = frappe.get_doc(cdt, cdn)
 
@@ -303,6 +307,7 @@ function usa_facelec() {
       // cur_frm.toggle_display(['num_fac'   ],r.message == 1)
       cur_frm.toggle_reqd('num_fac', r.message == 0);
       cur_frm.set_df_property('num_fac', 'read_only', r.message == 1);
+      esfisica =  r.message == 0;
       cur_frm.doc.eslectronica = r.message;
       usa_genera_secuencial();
     }
