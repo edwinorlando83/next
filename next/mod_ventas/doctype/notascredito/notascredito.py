@@ -11,6 +11,9 @@ from next.utilidades.utils import *
 class notasCredito(Document):
     def before_insert (doc):
         setEmisor(doc)
+    
+    def validate(self):
+         self.iva_actual = getIvaActual()
         
     def on_update(self):
         if self.docstatus==1:
@@ -82,3 +85,9 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
              return frappe.db.sql(""" select producto,preciounitario,cantidad from tabdetalles_facventas  where parent =%s """,  filters.get('factura')  )
 
 
+def getIvaActual( ):
+      iva_actual = frappe.db.get_single_value("configuraciones_generales","iva_actual") 
+      if iva_actual:
+          return iva_actual
+      else:
+          return "12" 

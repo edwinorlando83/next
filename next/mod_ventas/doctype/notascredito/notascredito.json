@@ -47,7 +47,8 @@
   "emisor",
   "barcode_ca",
   "naming_series",
-  "esdescuento"
+  "esdescuento",
+  "iva_etiqueta"
  ],
  "fields": [
   {
@@ -157,7 +158,7 @@
   {
    "fieldname": "totalsinimpuestos",
    "fieldtype": "Currency",
-   "label": "SUBTOTAL 12% o 15%",
+   "label": "SUBTOTAL 12%",
    "read_only": 1
   },
   {
@@ -312,13 +313,19 @@
    "fieldname": "btnregenerar",
    "fieldtype": "Button",
    "label": "Re-Generar XML"
+  },
+  {
+   "fieldname": "iva_etiqueta",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "iva_etiqueta"
   }
  ],
  "icon": "file-invoice",
  "in_create": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2023-08-24 11:21:37.961524",
+ "modified": "2024-03-30 06:49:21.715837",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "notasCredito",
