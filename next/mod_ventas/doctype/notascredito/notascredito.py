@@ -88,6 +88,7 @@ def get_productos( doctype, txt, searchfield, start, page_len, filters):
 def getIvaActual( ):
       iva_actual = frappe.db.get_single_value("configuraciones_generales","iva_actual") 
       if iva_actual:
-          return iva_actual
+          dociva = frappe.get_doc("Impuestos Venta",iva_actual)
+          return  str(dociva.tarifa)
       else:
           return "12" 
