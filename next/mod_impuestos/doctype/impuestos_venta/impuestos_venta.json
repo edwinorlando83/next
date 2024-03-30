@@ -9,7 +9,9 @@
   "tarifa",
   "sri_iva",
   "emisor",
-  "deshabilitado"
+  "deshabilitado",
+  "section_break_nptpc",
+  "actulizar_productos"
  ],
  "fields": [
   {
@@ -46,10 +48,24 @@
    "fieldname": "deshabilitado",
    "fieldtype": "Check",
    "label": "Deshabilitado"
+  },
+  {
+   "fieldname": "section_break_nptpc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "actulizar_productos",
+   "fieldtype": "Button",
+   "label": "Actulizar a todos los productos"
   }
  ],
- "links": [],
- "modified": "2023-01-08 10:34:52.802868",
+ "links": [
+  {
+   "link_doctype": "Productos",
+   "link_fieldname": "impuesto"
+  }
+ ],
+ "modified": "2024-03-30 05:51:45.486870",
  "modified_by": "Administrator",
  "module": "mod_impuestos",
  "name": "Impuestos Venta",

@@ -7,4 +7,10 @@ import frappe
 from frappe.model.document import Document
 
 class ImpuestosVenta(Document):
-	pass
+	
+	@frappe.whitelist( )
+	def actualizar_a_productos(self):
+		sql = """ update tabProductos set impuesto = '{0}' """.format(self.name)
+		frappe.db.sql(sql)
+		return "Productos actualizados"
+

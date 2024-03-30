@@ -184,7 +184,7 @@
    "default": "0",
    "fieldname": "totalsinimpuestos",
    "fieldtype": "Currency",
-   "label": "SUBTOTAL 12%",
+   "label": "SUBTOTAL 12% o 15%",
    "read_only": 1
   },
   {

@@ -176,12 +176,12 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "IVA",
-   "options": "IVA 12%\nIVA 0%\nNO OBJETO DE IVA"
+   "options": "IVA 15%\nIVA 12%\nIVA 0%\nNO OBJETO DE IVA"
   }
  ],
  "istable": 1,
  "links": [],
- "modified": "2023-01-08 19:39:04.271800",
+ "modified": "2024-03-30 05:27:48.693239",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "detalles_faccompras",

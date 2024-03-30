@@ -233,7 +233,7 @@ function calcular_valores() {
         subtotal_iva0 += precio_calc;
         row.iva_valor = 0;
       }
-      else // 12% / 14%
+      else // 12%  14%  15%
       {
 
         let iva_valor = (precio_calc * row.tarifa_iva) / 100;
@@ -523,3 +523,17 @@ function buscar_por_codigobarras() {
 
 }
 
+function getIvaActual(){
+	
+  frappe.call({
+		method: "getIvaActual",
+		doc: frm.doc,
+		freeze: true,
+		freeze_message: "...",
+		callback: (r) => {
+		  frappe.msgprint(r.message);
+	
+		},
+	  });
+
+}

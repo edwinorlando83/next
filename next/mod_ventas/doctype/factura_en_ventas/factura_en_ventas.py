@@ -18,6 +18,11 @@ class FacturaenVentas(Document):
     def getIvaTarifa(self, inproducto):
         if inproducto:
          getIvaTarifa(inproducto)
+    
+    @frappe.whitelist()
+    def getIvaActual(self):
+        return getIvaActual() 
+    
     @frappe.whitelist()
     def stock_por_producto(self, producto):
         sql = """ select almacen , cantidad  from tabproducto_almacen  where  parent ='{0}'   """.format(producto)
@@ -142,6 +147,7 @@ class FacturaenVentas(Document):
             return frappe.get_doc("Clientes",name)
 
     def validate(self):
+        self.iva_actual = getIvaActual()
         cnfg_inv_negativo = frappe.db.get_single_value("configuraciones_generales","cnfg_inv_negativo")
         if cnfg_inv_negativo == 0:
             ComprobarStock(self)
@@ -560,3 +566,9 @@ def generar_guia(self,transportista):
         return guia.name 
 
  
+def getIvaActual( ):
+      iva_actual = frappe.db.get_single_value("configuraciones_generales","iva_actual") 
+      if iva_actual:
+          return iva_actual
+      else:
+          return "12" 

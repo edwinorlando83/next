@@ -116,14 +116,15 @@ function calcular_valores() {
       row.iva_valor = 0;
       row.sri_iva = "6"
     }
-    else
-      if (row.tipoiva == "IVA 0%") //IVA 0%
+   
+  if (row.tipoiva == "IVA 0%") //IVA 0%
       {
         subtotal_iva0 += precio_calc;
         row.iva_valor = 0;
         row.sri_iva = "0"
       }
-      else // 12% / 14%
+
+  if (row.tipoiva == "IVA 12%") 
       {
         row.tarifa_iva = 12;
         row.sri_iva = "2"
@@ -132,6 +133,17 @@ function calcular_valores() {
         subtotal_iva12 += precio_calc;
 
       }
+  
+  if (row.tipoiva == "IVA 15%") 
+      {
+        row.tarifa_iva = 15;
+        row.sri_iva = "4"
+        let iva_valor = (precio_calc * row.tarifa_iva) / 100;
+        row.iva_valor = roundNumber(iva_valor, 2);
+        subtotal_iva12 += precio_calc;
+
+      }
+
       console.log(precio_calc);
     row.preciototalsinimpuesto = precio_calc;
     row.totallinea = roundNumber(precio_calc + row.iva_valor, 2);

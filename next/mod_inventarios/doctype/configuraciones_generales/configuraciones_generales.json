@@ -15,7 +15,9 @@
   "notas_de_cr\u00e9dito",
   "producto_desc",
   "apertura_y_cierre_de_caja_section",
-  "cierre_caja"
+  "cierre_caja",
+  "impuestos_section",
+  "iva_actual"
  ],
  "fields": [
   {
@@ -76,12 +78,23 @@
    "fieldname": "cierre_caja",
    "fieldtype": "Check",
    "label": "Activar"
+  },
+  {
+   "fieldname": "impuestos_section",
+   "fieldtype": "Section Break",
+   "label": "Impuestos"
+  },
+  {
+   "fieldname": "iva_actual",
+   "fieldtype": "Link",
+   "label": "Iva Actual",
+   "options": "Impuestos Venta"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2023-08-24 17:22:20.609971",
+ "modified": "2024-03-30 05:59:27.069918",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "configuraciones_generales",
