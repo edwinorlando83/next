@@ -24,7 +24,9 @@ class RegistrodeCobros(Document):
 			self.detallepago_otros = []
 		
 		if self.tipo=="OTROS":
-			self.detallepago_fac_ventas = []
+			self.detallepago_fac_ventas = []		
+
+		verificasaldoporAnticipos(self)
 
 	def on_update(doc):
 		if doc.docstatus == 1:
@@ -36,6 +38,8 @@ class RegistrodeCobros(Document):
 				updateSaldoCXC(doc)
 			if doc.tipo=="OTROS":
 				updateSaldoOtros(doc)
+			
+			updateSaldoCliente(doc)
 
 	@frappe.whitelist()
 	def getdatosFactura(self,name):
@@ -163,3 +167,23 @@ def getOtrosDocumentosPendientesdePago(doctype, txt, searchfield, start, page_le
 	cliente= filters.get('cliente')
 	sql = "select   name, CONCAT('Total:',format(importetotal,2),'   Saldo:',format(saldo,2)) AS resumen  from  tabSolicitud where cliente ='{0}' and docstatus =1 and saldo <> 0 and tiene_cuotas=1 ".format(cliente)
 	return frappe.db.sql(sql)
+
+def updateSaldoCliente(self):
+	cliente = frappe.get_doc("Clientes", self.clientes)
+	saldo = cliente.saldo 
+	if self.tipo == "ANTICIPO":
+		saldo = saldo * -1
+		
+	saldoactual =  saldo - self.totalcobro 
+	frappe.db.set_value("Clientes", self.clientes, "saldo", saldoactual )
+
+def verificasaldoporAnticipos(self):
+	esanticipo= False
+	for row in self.detalle_pagos:
+		if row.tipo == "ANTICIPO":
+			esanticipo= True
+
+	if esanticipo:
+		cliente = frappe.get_doc("Clientes", self.clientes)
+		if self.totalcobro > cliente.saldo:
+			frappe.throw("No puede registrar este Pago, su saldo Actual es: {0}".format(cliente.saldo))

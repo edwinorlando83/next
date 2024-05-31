@@ -174,6 +174,7 @@ class FacturaenVentas(Document):
                 
             
             registarCobro(self)
+            actulizarSaldoCliente(self)
  
 
     def before_insert (doc):
@@ -573,3 +574,10 @@ def getIvaActual( ):
           return  str(dociva.tarifa)
       else:
           return "12" 
+
+def actulizarSaldoCliente(self):
+    cliente = frappe.get_doc("Clientes", self.cliente)
+    saldo = cliente.saldo 		
+    
+    saldoactual =  saldo  +  self.importetotal 
+    frappe.db.set_value("Clientes", self.cliente, "saldo", saldoactual )

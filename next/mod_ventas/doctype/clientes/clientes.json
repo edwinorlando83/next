@@ -14,6 +14,7 @@
   "nombre_comercial",
   "correo",
   "telefono",
+  "saldo",
   "column_break_5",
   "telefonoc",
   "cli_provincia",
@@ -232,6 +233,15 @@
    "fieldname": "cli_referencia",
    "fieldtype": "Small Text",
    "label": "Referencia de direcci\u00f3n"
+  },
+  {
+   "default": "0",
+   "description": "Si el saldo es negativo, puede ser por anticipos",
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "label": "Saldo deudor",
+   "precision": "2",
+   "read_only": 1
   }
  ],
  "image_field": "foto",
@@ -249,7 +259,7 @@
    "link_fieldname": "clientes"
   }
  ],
- "modified": "2023-08-24 16:58:55.377464",
+ "modified": "2024-05-31 02:16:31.243490",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",

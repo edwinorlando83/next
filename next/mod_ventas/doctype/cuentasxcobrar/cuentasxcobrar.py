@@ -16,3 +16,11 @@ class cuentasxcobrar(Document):
 				cliente_deudas.cuentasxcobrar = self.name
 				cliente_deudas.descripcion = "CXC Inicial: " + self.numero_doc + " " + str(self.fecha) 
 				cliente_deudas.insert()
+				actulizarSaldoCliente(self)
+
+
+def actulizarSaldoCliente(self):
+    cliente = frappe.get_doc("Clientes", self.cliente)
+    saldo = cliente.saldo 		
+    saldoactual =  saldo  +  self.saldo 
+    frappe.db.set_value("Clientes", self.clientes, "saldo", saldoactual )

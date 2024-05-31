@@ -14,7 +14,9 @@ class Solicitud(Document):
 		if self.docstatus==1:                      
 			updateStock(self)
 			RegistarSalidaProductos(self)
+			actulizarSaldoCliente(self)
 			registarCobro(self)
+			
 
 	def validate(self):
 		if len(self.solicitud_coutas) > 0 :
@@ -130,3 +132,9 @@ def generar_factura(doc):
 	
 	fac.insert()
 	return fac.name
+
+def actulizarSaldoCliente(self):
+    cliente = frappe.get_doc("Clientes", self.cliente)
+    saldo = cliente.saldo 		
+    saldoactual =  saldo  +  self.importetotal 
+    frappe.db.set_value("Clientes", self.clientes, "saldo", saldoactual )
