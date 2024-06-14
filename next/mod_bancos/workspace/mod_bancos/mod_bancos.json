@@ -2,6 +2,7 @@
  "charts": [],
  "content": "[{\"id\":\"aqX6InPWpo\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Bancos</span>\",\"col\":12}},{\"id\":\"wTF-K2K34M\",\"type\":\"card\",\"data\":{\"card_name\":\"Cobros de Clientes\",\"col\":4}},{\"id\":\"t-2aPalTG9\",\"type\":\"card\",\"data\":{\"card_name\":\"Pagos a proveedores\",\"col\":4}},{\"id\":\"jzXHdIJF77\",\"type\":\"card\",\"data\":{\"card_name\":\"Cheques Recibidos\",\"col\":4}},{\"id\":\"YHdKZ1FSPm\",\"type\":\"card\",\"data\":{\"card_name\":\"Caja\",\"col\":4}},{\"id\":\"XhWYlUDjn2\",\"type\":\"card\",\"data\":{\"card_name\":\"Bancos\",\"col\":4}},{\"id\":\"oCXpBKBXMY\",\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}}]",
  "creation": "2022-10-03 14:40:37.249542",
+ "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
@@ -120,7 +121,7 @@
    "type": "Link"
   }
  ],
- "modified": "2023-06-07 05:57:53.415718",
+ "modified": "2024-06-13 02:37:51.420651",
  "modified_by": "Administrator",
  "module": "mod_bancos",
  "name": "mod_bancos",

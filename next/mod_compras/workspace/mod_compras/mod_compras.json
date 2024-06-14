@@ -2,12 +2,14 @@
  "charts": [],
  "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Compras</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Opciones\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Retenciones\",\"col\":4}}]",
  "creation": "2022-10-03 09:41:21.365101",
+ "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 0,
  "icon": "assets",
  "idx": 0,
+ "is_hidden": 0,
  "label": "mod_compras",
  "links": [
   {
@@ -106,10 +108,11 @@
    "type": "Link"
   }
  ],
- "modified": "2023-01-02 19:25:41.822691",
+ "modified": "2024-06-13 02:37:51.250644",
  "modified_by": "Administrator",
  "module": "mod_compras",
  "name": "mod_compras",
+ "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,

@@ -9,6 +9,8 @@ import next.next.ecutils as ec
 import random
 import datetime
 from next.utilidades.utils import *
+from next.sequencias import getSecuencia
+
 logger = frappe.logger("patch", allow_site=True, file_count=50)
  
 
@@ -290,13 +292,9 @@ def generarnumfac(self):
         else:
             sri_ambiente = "2"
 
-        tipoComprobante='01' 
-  
-        numerofacr = getSecuencial_FAC(sri_ambiente,sri_ruc)  
-    
-
-        #doc.secuencial= numerofac
-        numerofac = str(numerofacr).zfill(9)
+        tipoComprobante='01'  
+     
+        numerofac =  getSecuencia("FA",sri_establecimiento,self.ptoemi)
       
         numfac_completo =  sri_establecimiento + self.ptoemi +'-'+numerofac
         serie =  sri_establecimiento + self.ptoemi
@@ -318,7 +316,7 @@ def generarnumfac(self):
 
         frappe.db.sql(sqlu)
         #logger.info(f"{user} accessed counter_app.update with value={value}")
-        actualizar_secuencia_fac(sri_ruc,sri_ambiente)
+     
         return  claveacceso
 
         #ruta = os.path.dirname(__file__)
@@ -427,10 +425,10 @@ def generarnumNC(doc):
         else:
             sri_ambiente = "2"
         tipoComprobante='04'  
-        numerofac = getSecuencial_NC(sri_ambiente,sri_ruc)
+        numerofac = getSecuencia("NC",doc.sri_establecimiento,doc.ptoemi)  
 
-        doc.secuencial= numerofac
-        numerofac = str(numerofac).zfill(9)
+        doc.secuencial= int(numerofac)
+    
         numfac_completo = doc.sri_establecimiento +doc.ptoemi+'-'+numerofac
         serie = doc.sri_establecimiento + doc.ptoemi
       
@@ -444,53 +442,14 @@ def generarnumNC(doc):
         doc.clavedeacceso=claveacceso
         doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
         
-        actualizar_secuencia_nc(sri_ambiente,sri_ruc)
+      
         #ruta = os.path.dirname(__file__)
         #ruta = frappe.local.site
         # ruta = os.path.abspath(frappe.get_site_path("public", "files"))
         #frappe.throw(ruta)
 
 
-def getSecuencial_NC(ambiente,ruc):
-    emisor = frappe.get_doc("Emisor", ruc)
-    sec  = 0
-    if ambiente == '1':
-        sec = emisor.inicr_pruebas
-    else:
-        sec = emisor.inicr
-    if sec== 0:
-        sec = 1
-    return sec 
-
-def getSecuencial_FAC(ambiente,ruc):
-    emisor = frappe.get_doc("Emisor", ruc)
-    sec  = 0
-    if ambiente == '1':
-        sec = emisor.inifac_pruebas
-    else:
-        sec = emisor.inifac
-    if sec== 0:
-        sec = 1
-    return sec 
-
-def actualizar_secuencia_fac(ruc,ambiente):
-    emisor = frappe.get_doc("Emisor", ruc)
-    if ambiente == '1':
-        emisor.inifac_pruebas = emisor.inifac_pruebas + 1
-    else:
-        emisor.inifac = emisor.inifac+ 1
-    emisor.save()
-
-def actualizar_secuencia_nc(ambiente,ruc):
  
-    emisor = frappe.get_doc("Emisor", ruc)
-    
-    if ambiente == '1':
-        emisor.inicr_pruebas = emisor.inicr_pruebas + 1
-    else:
-        emisor.inicr = emisor.inicr+ 1
-    emisor.save()
-
 
 
 

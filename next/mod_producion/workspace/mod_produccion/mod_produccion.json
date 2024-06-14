@@ -2,12 +2,14 @@
  "charts": [],
  "content": "[{\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">M\u00f3dulo de Producci\u00f3n</span>\",\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Maestros\",\"col\":4}}]",
  "creation": "2022-10-09 03:49:20.936117",
+ "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
  "for_user": "",
  "hide_custom": 0,
  "icon": "tool",
  "idx": 0,
+ "is_hidden": 0,
  "label": "mod_produccion",
  "links": [
   {
@@ -39,10 +41,11 @@
    "type": "Link"
   }
  ],
- "modified": "2022-10-23 06:18:02.826289",
+ "modified": "2024-06-13 02:37:51.951906",
  "modified_by": "Administrator",
  "module": "mod_producion",
  "name": "mod_produccion",
+ "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
