@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2022-06-11 17:40:19.274950",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ordp_fecha",
+  "ordp_cliente",
+  "ordp_nombrecliente",
+  "ordp_almacen",
+  "listaprecios",
+  "ordp_estado",
+  "column_break_3",
+  "ordp_fecha_entrega",
+  "ordp_observacion",
+  "entregar_en",
+  "naming_series",
+  "section_break_7",
+  "btn_agregar",
+  "bom_orden_detalle",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "Today",
+   "fieldname": "ordp_fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ordp_cliente",
+   "fieldtype": "Link",
+   "label": "Cliente",
+   "options": "Clientes"
+  },
+  {
+   "fetch_from": "ordp_cliente.nombres",
+   "fieldname": "ordp_nombrecliente",
+   "fieldtype": "Read Only",
+   "hidden": 1,
+   "label": "Nombre Cliente"
+  },
+  {
+   "fieldname": "ordp_almacen",
+   "fieldtype": "Link",
+   "label": "Almacen",
+   "options": "Almacenes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "listaprecios",
+   "fieldtype": "Link",
+   "label": "Lista de Precios",
+   "options": "Lista de Precios",
+   "reqd": 1
+  },
+  {
+   "default": "SOLICITADO",
+   "fieldname": "ordp_estado",
+   "fieldtype": "Select",
+   "label": "Estado",
+   "options": "SOLICITADO\nEN PRODUCCI\u00d3N\nPRODUCIDO",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ordp_fecha_entrega",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha de Entrega"
+  },
+  {
+   "fieldname": "ordp_observacion",
+   "fieldtype": "Small Text",
+   "label": "Observaci\u00f3n"
+  },
+  {
+   "fieldname": "entregar_en",
+   "fieldtype": "Select",
+   "label": "Entregar en"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "codigo",
+   "options": "ORD-PROD-.YYYY.-",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "btn_agregar",
+   "fieldtype": "Button",
+   "label": "Agregar por Series"
+  },
+  {
+   "fieldname": "bom_orden_detalle",
+   "fieldtype": "Table",
+   "label": "bom_orden",
+   "options": "bom_orden_detalle"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "bom_orden",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-11-15 09:53:33.956595",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "bom_orden",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "ordp_nombrecliente"
+}

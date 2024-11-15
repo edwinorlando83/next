@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "autoname": "field:codigo",
+ "creation": "2022-06-10 05:00:12.010686",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "cliente",
+  "ncliente",
+  "cuota_numero",
+  "cuota_valor",
+  "fecha",
+  "solicitud",
+  "fecha_pago",
+  "saldo",
+  "codigo",
+  "emisor",
+  "cuentasxcobrar",
+  "descripcion"
+ ],
+ "fields": [
+  {
+   "fieldname": "cliente",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Cliente",
+   "options": "Clientes",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "cliente.nombres",
+   "fieldname": "ncliente",
+   "fieldtype": "Data",
+   "label": "Nombre Cliente",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cuota_numero",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "# Cuota ",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "cuota_valor",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor Cuota",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "solicitud",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Solicitud",
+   "options": "Solicitud",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "fecha_pago",
+   "fieldtype": "Date",
+   "label": "Fecha de Pago",
+   "read_only": 1
+  },
+  {
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Saldo",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "codigo",
+   "fieldtype": "Data",
+   "label": "Codigo",
+   "unique": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
+  },
+  {
+   "fieldname": "cuentasxcobrar",
+   "fieldtype": "Link",
+   "label": "cuentasxcobrar",
+   "options": "cuentasxcobrar",
+   "read_only": 1
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Data",
+   "label": "Descripci\u00f3n"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-11-15 09:39:57.856336",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "cliente_deudas",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "cuota_numero,fecha,cuota_valor",
+ "sort_field": "fecha",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "ncliente"
+}

@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2020-01-05 12:21:25.872538",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "empleados",
+  "column_break_fcsc3",
+  "lista_cajas",
+  "column_break_lcrlm",
+  "estado",
+  "datos_de_apertura_de_caja_section",
+  "fecha_apertura",
+  "column_break_s5oil",
+  "monto_apertura",
+  "column_break_5",
+  "fecha_cierre",
+  "lista_de_ingresos_y_egresos_section",
+  "detallecierrecaja",
+  "emisor",
+  "data_9"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "Codigo",
+   "options": "AC-",
+   "read_only": 1
+  },
+  {
+   "fieldname": "empleados",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Empleado",
+   "options": "Empleados",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_fcsc3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "lista_cajas",
+   "fieldtype": "Link",
+   "label": "lista_cajas",
+   "options": "lista_cajas"
+  },
+  {
+   "fieldname": "column_break_lcrlm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "ABIERTO",
+   "fieldname": "estado",
+   "fieldtype": "Select",
+   "label": "Estado",
+   "options": "ABIERTO\nCERRADO"
+  },
+  {
+   "fieldname": "datos_de_apertura_de_caja_section",
+   "fieldtype": "Section Break",
+   "label": "Datos de Apertura de Caja"
+  },
+  {
+   "fieldname": "fecha_apertura",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Fecha de Apertura",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_s5oil",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "monto_apertura",
+   "fieldtype": "Currency",
+   "label": "Monto de Apertura"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Section Break",
+   "label": "Datos de Cierre de Caja"
+  },
+  {
+   "fieldname": "fecha_cierre",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Fecha de cierre",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lista_de_ingresos_y_egresos_section",
+   "fieldtype": "Section Break",
+   "label": "Lista de Ingresos y Egresos"
+  },
+  {
+   "fieldname": "detallecierrecaja",
+   "fieldtype": "Table",
+   "label": "Detalle",
+   "options": "detalleCierreCaja"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
+  },
+  {
+   "fieldname": "data_9",
+   "fieldtype": "Data"
+  }
+ ],
+ "links": [],
+ "modified": "2024-11-15 09:35:41.110084",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "Cierre Caja",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - FACTURACION",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA -COMPRAS",
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,248 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2020-09-27 17:01:11.587154",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fecha",
+  "proveedor",
+  "column_break_3",
+  "numero",
+  "factura",
+  "numfac",
+  "section_break_6",
+  "column_break_10",
+  "base_imponible_renta",
+  "column_break_12",
+  "porcentaje_renta",
+  "column_break_14",
+  "valor_renta",
+  "impuesto_iva_section",
+  "column_break_20",
+  "base_imponible_iva",
+  "column_break_22",
+  "porcentaje_iva",
+  "column_break_24",
+  "valor_iva",
+  "section_break_er9l4",
+  "total",
+  "emisor",
+  "naming_series",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "proveedor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Cliente",
+   "options": "Clientes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "numero",
+   "fieldtype": "Data",
+   "label": "Numero",
+   "reqd": 1
+  },
+  {
+   "fieldname": "factura",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Factura",
+   "options": "Factura en Ventas",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "factura.num_fac",
+   "fieldname": "numfac",
+   "fieldtype": "Read Only",
+   "label": "# de factura"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Impuesto Renta"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "base_imponible_renta",
+   "fieldtype": "Currency",
+   "label": "Base Imponible",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "porcentaje_renta",
+   "fieldtype": "Float",
+   "label": "% Ret",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valor_renta",
+   "fieldtype": "Currency",
+   "label": "Valor Ret",
+   "precision": "2"
+  },
+  {
+   "fieldname": "impuesto_iva_section",
+   "fieldtype": "Section Break",
+   "label": "Impuesto IVA"
+  },
+  {
+   "fieldname": "column_break_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "base_imponible_iva",
+   "fieldtype": "Currency",
+   "label": "Base Imponible",
+   "non_negative": 1,
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "porcentaje_iva",
+   "fieldtype": "Float",
+   "label": "% Ret",
+   "precision": "2"
+  },
+  {
+   "fieldname": "column_break_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valor_iva",
+   "fieldtype": "Currency",
+   "label": "Valor Ret",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_break_er9l4",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total",
+   "non_negative": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "options": "RET-REC-",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Retenciones_recibidas",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-11-15 10:01:11.329417",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "Retenciones_recibidas",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA -COMPRAS",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - FACTURACION",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "numero,total",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "proveedor",
+ "track_changes": 1
+}

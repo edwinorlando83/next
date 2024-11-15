@@ -3,12 +3,7 @@ jaap
 Talento Humano
 movil
 mod_producion
-mod_compras
 mod_inventarios
 mod_ventas
-mod_impuestos
-mod_bancos
-mod_cajas
-mod_credito
 mod_rrhh
 mod_contabilidad

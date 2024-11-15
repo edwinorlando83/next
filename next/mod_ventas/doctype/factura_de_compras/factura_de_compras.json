@@ -1,0 +1,378 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2019-05-03 17:05:06.944328",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "proveedor",
+  "fechaemision",
+  "num_autorizacion",
+  "tipo_comprobante",
+  "forma_pago",
+  "comentario",
+  "col1",
+  "estab",
+  "nproveedor",
+  "num_fac",
+  "fecha_caducidad",
+  "sustento",
+  "factura_aplica",
+  "eselectronica",
+  "pagoefectivo",
+  "secuencial",
+  "propina",
+  "s001",
+  "incrementarstock",
+  "detalles_faccompras",
+  "salto008",
+  "totaldescuento",
+  "noobjetoiva",
+  "col009",
+  "totalsinimpuestos",
+  "subtotal0",
+  "column_break_27",
+  "iva_total",
+  "saldo",
+  "column_break_29",
+  "importetotal",
+  "salto010",
+  "clavedeacceso",
+  "sec011",
+  "registrocobro",
+  "amended_from",
+  "emisor",
+  "sec_interno",
+  "naming_series",
+  "comprobante_retencion"
+ ],
+ "fields": [
+  {
+   "fieldname": "proveedor",
+   "fieldtype": "Link",
+   "label": "Proveedor",
+   "options": "Proveedores",
+   "reqd": 1,
+   "width": "100"
+  },
+  {
+   "default": "Today",
+   "fieldname": "fechaemision",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "fieldname": "num_autorizacion",
+   "fieldtype": "Data",
+   "label": "# Autorizaci\u00f3n"
+  },
+  {
+   "fieldname": "tipo_comprobante",
+   "fieldtype": "Select",
+   "label": "Tipo Comprobante",
+   "options": "01 - Factura\n02 - Nota o boleta de venta\n03 - Liquidaci\u00f3n compra Bienes o Prestaci\u00f3n servicios\n04 - Nota de cr\u00e9dito\n05 - Nota de d\u00e9bito\n90 - Nota de cr\u00e9dito Interna\n91 - Nota de d\u00e9bito Interna\n92 - Liquidaci\u00f3n de Importaci\u00f3n\n00 - Otros"
+  },
+  {
+   "fieldname": "forma_pago",
+   "fieldtype": "Select",
+   "label": "Forma Pago",
+   "options": "01 - SIN UTILIZACI\u00d3N DEL SISTEMA FINANCIERO\n15 - COMPENSACI\u00d3N DE DEUDAS\n16 - TARJETA DE D\u00c9BITO\n17 - DINERO ELECTR\u00d3NICO\n18 - TARJETA PREPAGO\n19 - TARJETA DE CR\u00c9DITO\n20 - OTROS CON UTILIZACI\u00d3N DEL SISTEMA FINANCIERO\n21 - ENDOSO DE T\u00cdTULOS"
+  },
+  {
+   "fieldname": "comentario",
+   "fieldtype": "Data",
+   "label": "Comentario"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "estab",
+   "fieldtype": "Link",
+   "label": "Almac\u00e9n",
+   "options": "Almacenes",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "proveedor.nombres",
+   "fieldname": "nproveedor",
+   "fieldtype": "Read Only",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Raz\u00f3n Social"
+  },
+  {
+   "description": "000-000-000000000",
+   "fieldname": "num_fac",
+   "fieldtype": "Data",
+   "label": "N\u00famero de Documento",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fecha_caducidad",
+   "fieldtype": "Date",
+   "label": "Fecha Caducidad"
+  },
+  {
+   "fieldname": "sustento",
+   "fieldtype": "Select",
+   "label": "Sustento Tributario",
+   "options": "99 - NO APLICA\n00 - Casos Especiales cuyo sustento no aplica otra opc.\n01 - Cr\u00e9dito tributario para declaraci\u00f3n. IVA (no IV ni AF)\n02 - Costo o Gasto para declaraci\u00f3n. de IR (no IV ni AF)\n03 - Activo Fijo - Cr\u00e9dito Tributario para declaraci\u00f3n\n04 - Activo Fijo - Costo o Gasto para declaraci\u00f3n de IR\n05 - Liquidaci\u00f3n de Gasto de Viaje (empresa o no empresa)\n06 - IV Cr\u00e9dito tributario. para declaraci\u00f3n de IVA\n07 - Inventario - Costo o Gasto para declaraci\u00f3n de IR\n08 - Valor pagado por solicitar reembolso de gasto\n09 - Reembolso por Siniestros\n10 - Distribuci\u00f3n de Dividendos, Beneficios o Utilidades"
+  },
+  {
+   "depends_on": "eval:doc.tipo_comprobante=='04 - Nota de cr\u00e9dito'  ||\r\ndoc.tipo_comprobante=='05 - Nota de d\u00e9bito'",
+   "fieldname": "factura_aplica",
+   "fieldtype": "Link",
+   "label": "Factura Aplica",
+   "mandatory_depends_on": "eval:doc.tipo_comprobante=='04 - Nota de cr\u00e9dito'  ||\r\ndoc.tipo_comprobante=='05 - Nota de d\u00e9bito'",
+   "options": "Factura de Compras"
+  },
+  {
+   "default": "0",
+   "fieldname": "eselectronica",
+   "fieldtype": "Check",
+   "label": "Es Electr\u00f3nica"
+  },
+  {
+   "default": "0",
+   "fieldname": "pagoefectivo",
+   "fieldtype": "Check",
+   "label": "PAGO EN EFECTIVO"
+  },
+  {
+   "fieldname": "secuencial",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Secuencial"
+  },
+  {
+   "fieldname": "propina",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Propina"
+  },
+  {
+   "fieldname": "s001",
+   "fieldtype": "Section Break",
+   "label": "Detalle"
+  },
+  {
+   "default": "1",
+   "fieldname": "incrementarstock",
+   "fieldtype": "Check",
+   "label": "Incrementar  Stock"
+  },
+  {
+   "fieldname": "detalles_faccompras",
+   "fieldtype": "Table",
+   "label": "Productos",
+   "options": "detalles_faccompras"
+  },
+  {
+   "fieldname": "salto008",
+   "fieldtype": "Section Break",
+   "label": "TOTALES"
+  },
+  {
+   "fieldname": "totaldescuento",
+   "fieldtype": "Currency",
+   "label": "TOTAL DESCUENTO"
+  },
+  {
+   "fieldname": "noobjetoiva",
+   "fieldtype": "Currency",
+   "label": "SUBTOTAL NO OBJETO DE IVA"
+  },
+  {
+   "fieldname": "col009",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "totalsinimpuestos",
+   "fieldtype": "Currency",
+   "label": "SUBTOTAL 12%"
+  },
+  {
+   "fieldname": "subtotal0",
+   "fieldtype": "Currency",
+   "label": "SUBTOTAL IVA 0%"
+  },
+  {
+   "fieldname": "column_break_27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "iva_total",
+   "fieldtype": "Currency",
+   "label": "IVA TOTAL"
+  },
+  {
+   "fieldname": "saldo",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "SALDO",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "importetotal",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "TOTAL"
+  },
+  {
+   "depends_on": "eval:doc.eselectronica === 1",
+   "fieldname": "salto010",
+   "fieldtype": "Section Break",
+   "label": "SRI - Estado de Facturaci\u00f3n electr\u00f3nica  "
+  },
+  {
+   "fieldname": "clavedeacceso",
+   "fieldtype": "Data",
+   "label": "Clave de Acceso"
+  },
+  {
+   "fieldname": "sec011",
+   "fieldtype": "Section Break",
+   "label": "Detalle Pago"
+  },
+  {
+   "fieldname": "registrocobro",
+   "fieldtype": "Link",
+   "label": "Registro de Pago",
+   "no_copy": 1,
+   "options": "Registro de Pagos",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Factura de Compras",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
+  },
+  {
+   "fieldname": "sec_interno",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "sec_interno"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "hidden": 1,
+   "label": "codigo_pk",
+   "options": "COMP-.YYYY.-"
+  },
+  {
+   "fieldname": "comprobante_retencion",
+   "fieldtype": "Link",
+   "label": "comprobante_retencion",
+   "no_copy": 1,
+   "options": "comprobante_retencion",
+   "read_only": 1
+  }
+ ],
+ "icon": "file-invoice",
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-11-15 09:24:23.624901",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "Factura de Compras",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - BODEGA",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - FACTURACION",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - VENDEDOR",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA -COMPRAS",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "nproveedor,importetotal",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "num_fac",
+ "track_changes": 1
+}

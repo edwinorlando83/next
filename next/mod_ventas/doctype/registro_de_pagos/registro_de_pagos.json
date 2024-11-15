@@ -1,0 +1,208 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2019-05-03 17:33:33.292321",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tipo",
+  "naming_series",
+  "fecha",
+  "cargos",
+  "col001",
+  "proveedores",
+  "nproveedor",
+  "descripcion",
+  "sec004",
+  "detallepago_fac_compras",
+  "sec010",
+  "factura_compras_gastos",
+  "sec002",
+  "detalle_pagos",
+  "amended_from",
+  "emisor"
+ ],
+ "fields": [
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "ANTICIPO\nCOMPRAS\nCOMPRAS-GASTOS"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Code",
+   "label": "Numero",
+   "options": "PA-.YYYY.-",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "fecha",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Fecha",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.tipo=='ANTICIPO'",
+   "fieldname": "cargos",
+   "fieldtype": "Link",
+   "label": "Cargos",
+   "mandatory_depends_on": "eval:doc.tipo=='ANTICIPO'",
+   "options": "Cargos"
+  },
+  {
+   "fieldname": "col001",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "proveedores",
+   "fieldtype": "Link",
+   "label": "Proveedor",
+   "options": "Proveedores"
+  },
+  {
+   "fetch_from": "proveedores.nombres",
+   "fieldname": "nproveedor",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre Proveedor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Small Text",
+   "label": "Descripci\u00f3n"
+  },
+  {
+   "depends_on": "eval:doc.tipo=='COMPRAS'",
+   "fieldname": "sec004",
+   "fieldtype": "Section Break",
+   "label": "Documentos de compras"
+  },
+  {
+   "fieldname": "detallepago_fac_compras",
+   "fieldtype": "Table",
+   "options": "detallepago_fac_compras"
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:doc.tipo=='COMPRAS-GASTOS'",
+   "fieldname": "sec010",
+   "fieldtype": "Section Break",
+   "label": "Facturas de Gastos"
+  },
+  {
+   "fieldname": "factura_compras_gastos",
+   "fieldtype": "Table",
+   "options": "detallepago_fac_gastos"
+  },
+  {
+   "fieldname": "sec002",
+   "fieldtype": "Section Break",
+   "label": "Formas de Pago"
+  },
+  {
+   "fieldname": "detalle_pagos",
+   "fieldtype": "Table",
+   "options": "detalle_pagos",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Registro de Pagos",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Emisor",
+   "options": "Emisor"
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2024-11-15 09:01:20.198602",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "Registro de Pagos",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - ADMINISTRADOR",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - BODEGA",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - FACTURACION",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA - VENDEDOR",
+   "share": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "EMPRESA -COMPRAS",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

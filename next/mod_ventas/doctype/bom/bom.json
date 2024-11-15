@@ -1,0 +1,60 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2022-06-11 16:04:45.906875",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "productos",
+  "bom_productos",
+  "emisor"
+ ],
+ "fields": [
+  {
+   "fieldname": "productos",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Producto",
+   "options": "Productos",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bom_productos",
+   "fieldtype": "Table",
+   "label": "bom_productos",
+   "options": "bom_productos"
+  },
+  {
+   "fieldname": "emisor",
+   "fieldtype": "Link",
+   "label": "Emisor",
+   "options": "Emisor",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-11-15 09:55:13.752450",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "bom",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

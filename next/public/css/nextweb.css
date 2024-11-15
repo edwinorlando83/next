@@ -7,11 +7,10 @@
   --heading-color:18px;
 } 
 
-
  
   .layout-side-section {
      border-radius: 10px;
-    background-color: #FEFEFE;
+    background-color: red;
    border: 1px solid #FEFEFE;
    margin-right:20px;
    padding-top:15px;
