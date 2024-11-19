@@ -11,9 +11,9 @@ import datetime
 from next.utilidades.utils import *
 logger = frappe.logger("patch", allow_site=True, file_count=50)
  
-
+ 
 class FacturaenVentas(Document): 
-    
+   
     @frappe.whitelist()
     def getIvaTarifa(self, inproducto):
         if inproducto:

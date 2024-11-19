@@ -69,8 +69,8 @@
     --scroll-color: #d9dfe6;
   }
   :root {
-    --background-color: #5155C3;
-    --primary-color: #ffa00a;
+    --background-color: #ff8000 ;
+    --primary-color: #ff8000 ;
     --secondary-color: #7574ff;
     --white-color: #ffffff;
     --black-color: #000000;
@@ -79,24 +79,61 @@
     --page-head-height: 50px;
     --navbar-height: 50px;
 }
+/*
+.layout-main{
+    background-color:  #eca053;
+}
+*/
+
+.page-head{
+    background: white!important;
+  
+}
+ 
+ .standard-sidebar-item   {
+    flex: 1;
+   
+    height: 40px;
+    
+ 
+    color: white !important;
+}
+
+.avatar-frame {
+    width: auto; /* Permite que el ancho dependa del contenido */
+    height: auto; /* Permite que el alto dependa del contenido */
+    background-color: var(--dark-green-avatar-bg);
+    color: var(--dark-green-avatar-color);
+    border-radius: 0; /* No redondeado */
+    padding: 10px; /* Espaciado interno */
+    display: inline-block; /* Mantén el tamaño según el contenido */
+    text-align: center; /* Centra el texto horizontalmente */
+    font-weight: bold; /* Hace que la letra sea más destacada */
+    font-size: 16px; /* Tamaño de fuente ajustable */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Añade un pequeño efecto visual */
+}
+
+.standard-sidebar-item.selected {
+    flex: 1;
+    height: 40px;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 5px;
+    border-color: #ff8000 !important;
+    color: white !important;
+    background-color: #ff8000 !important;
+}
+
+ 
+.layout-side-section .sidebar-label{
+    color: white !important;
+}
 
 /*****  OVERRIDDEN CSS  *****/
 
 /* Heading Text Color */
 /*
-.page-head{
-    background: #7C7BAD !important;
-    background: #7C7BAD !important;
-}
-.page-container{
-    background: url(/web_responsive/static/src/css/../img/home-menu-bg-overlay.svg), linear-gradient(to bottom, #7C7BAD, #c3c2cc); !important;
-    background-color: url(/web_responsive/static/src/css/../img/home-menu-bg-overlay.svg), linear-gradient(to bottom, #7C7BAD, #c3c2cc); !important;
-}
-h3.ellipsis.title-text,
-.widget-group .widget-group-head .widget-group-title,
-.layout-side-section .sidebar-label{
-    color: white !important;
-}
+
 
 */
 /* Form Input Focus *//*
