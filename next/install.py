@@ -1,11 +1,12 @@
 import frappe
 import json
-
+from next.utilidades.utils import tiene_modulo_inventarios
 def after_install ():
     config_app()
 
-#def boot_session():
-#    frappe.defaults.set_user_default("unidad", "U")
+def boot_session(bootinfo):
+    tiene_inventarios = tiene_modulo_inventarios()
+    frappe.defaults.set_user_default("tiene_inventarios", tiene_inventarios)
 
 def config_app():
     frappe.db.set_value('System Settings', None, 'allow_login_using_user_name', 1)

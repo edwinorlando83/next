@@ -28,35 +28,12 @@
  ],
  "fields": [
   {
-   "fieldname": "clientes",
-   "fieldtype": "Link",
-   "in_standard_filter": 1,
-   "label": "Cliente",
-   "options": "Clientes",
-   "print_hide": 1,
-   "reqd": 1
-  },
-  {
    "fieldname": "tipo",
    "fieldtype": "Select",
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Tipo",
    "options": "ANTICIPO\nFACTURA\nCUOTAS\nCXC INICIALES\nOTROS"
-  },
-  {
-   "fieldname": "descripcion",
-   "fieldtype": "Data",
-   "label": "Descripci\u00f3n",
-   "mandatory_depends_on": "eval:doc.tipo=='ANTICIPO'"
-  },
-  {
-   "fieldname": "numero_recivo",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "in_standard_filter": 1,
-   "label": "# Recivo",
-   "unique": 1
   },
   {
    "fieldname": "naming_series",
@@ -67,16 +44,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "col001",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fetch_from": "clientes.nombres",
-   "fieldname": "nombre_cliente",
-   "fieldtype": "Read Only",
-   "label": "Raz\u00f3n Social"
-  },
-  {
    "default": "Today",
    "fieldname": "fecha",
    "fieldtype": "Date",
@@ -85,24 +52,27 @@
    "reqd": 1
   },
   {
-   "default": "0",
-   "fieldname": "totalcobro",
-   "fieldtype": "Currency",
-   "in_list_view": 1,
-   "label": "Total Cobro",
-   "read_only": 1
+   "fieldname": "col001",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clientes",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Cliente",
+   "options": "Clientes",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Data",
+   "label": "Descripci\u00f3n",
+   "mandatory_depends_on": "eval:doc.tipo=='ANTICIPO'"
   },
   {
    "fieldname": "sec004",
    "fieldtype": "Section Break"
-  },
-  {
-   "depends_on": "eval:doc.tipo=='CXC INICIALES'",
-   "fieldname": "registro_cobros_cxc_iniciales",
-   "fieldtype": "Table",
-   "label": "CXC Inicial",
-   "mandatory_depends_on": "eval:doc.tipo=='CXC INICIALES'",
-   "options": "registro_cobros_cxc_iniciales"
   },
   {
    "depends_on": "eval:doc.esanticipo===1",
@@ -136,13 +106,6 @@
    "options": "detalle_cuotas_cobros"
   },
   {
-   "depends_on": "eval:doc.tipo=='OTROS'",
-   "fieldname": "detallepago_otros",
-   "fieldtype": "Table",
-   "label": "Otros Egresos",
-   "options": "detallepago_otros"
-  },
-  {
    "fieldname": "sec002",
    "fieldtype": "Section Break"
   },
@@ -152,6 +115,14 @@
    "label": "Formas de Pago",
    "options": "detalle_pagos",
    "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "totalcobro",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Cobro",
+   "read_only": 1
   },
   {
    "fieldname": "amended_from",
@@ -169,11 +140,40 @@
    "label": "Emisor",
    "options": "Emisor",
    "print_hide": 1
+  },
+  {
+   "fetch_from": "clientes.nombres",
+   "fieldname": "nombre_cliente",
+   "fieldtype": "Read Only",
+   "label": "Raz\u00f3n Social"
+  },
+  {
+   "depends_on": "eval:doc.tipo=='CXC INICIALES'",
+   "fieldname": "registro_cobros_cxc_iniciales",
+   "fieldtype": "Table",
+   "label": "CXC Inicial",
+   "mandatory_depends_on": "eval:doc.tipo=='CXC INICIALES'",
+   "options": "registro_cobros_cxc_iniciales"
+  },
+  {
+   "fieldname": "numero_recivo",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "# Recivo",
+   "unique": 1
+  },
+  {
+   "depends_on": "eval:doc.tipo=='OTROS'",
+   "fieldname": "detallepago_otros",
+   "fieldtype": "Table",
+   "label": "Otros Egresos",
+   "options": "detallepago_otros"
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2024-11-15 08:53:43.967694",
+ "modified": "2023-08-26 17:36:46.190885",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Registro de Cobros",

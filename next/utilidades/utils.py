@@ -1,7 +1,8 @@
 from __future__ import unicode_literals
 import frappe 
 import datetime
- 
+from frappe.modules.utils import get_module_app
+
 def getcodigo(doc):
     if not doc.emisor:			 
         doc.emisor = frappe.defaults.get_user_default('emisor')     
@@ -67,7 +68,18 @@ def insert_kardex(tipo,almacen,producto,preciounitario,cantidad,doc_name):
 
 
 
-
+def tiene_modulo_inventarios( ):
+    """
+    Verifica si el usuario tiene acceso al módulo de inventarios
+    Args:
+        modules: Lista opcional de módulos. Si no se proporciona, se obtienen del usuario actual
+    Returns:
+        bool: True si tiene acceso, False si no
+    """
+    inventarios = frappe.db.get_single_value('app_parametros_admin', 'inventarios') 
+    #modules = frappe.get_user().get_modules()
+    return inventarios
+    #return "mod_inventarios" in modules
 
 
         

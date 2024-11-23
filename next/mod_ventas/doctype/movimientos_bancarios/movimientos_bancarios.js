@@ -1,8 +1,8 @@
-// Copyright (c) 2024, Ing. Orlando Cholota and contributors
+// Copyright (c) 2022, Ing. Orlando Cholota and contributors
 // For license information, please see license.txt
 
-// frappe.ui.form.on("Movimientos Bancarios", {
-// 	refresh(frm) {
+frappe.ui.form.on('Movimientos Bancarios', {
+	// refresh: function(frm) {
 
-// 	},
-// });
+	// }
+});

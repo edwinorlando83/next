@@ -216,17 +216,19 @@
   {
    "fieldname": "garante",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Garante"
   },
   {
    "fieldname": "cedula_garante",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Cedula Garante"
   },
   {
    "fieldname": "telefono_trabajo",
    "fieldtype": "Data",
-   "label": "Tel\u00e9fono"
+   "label": "Tel\u00e9fono del Trabajo"
   },
   {
    "fieldname": "cli_referencia",
@@ -249,7 +251,7 @@
    "link_fieldname": "clientes"
   }
  ],
- "modified": "2023-08-24 16:58:55.377464",
+ "modified": "2024-11-22 09:38:09.866110",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Clientes",

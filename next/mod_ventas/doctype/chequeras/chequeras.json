@@ -28,19 +28,19 @@
    "options": "plandecuentas"
   },
   {
-   "fieldname": "descripcion",
-   "fieldtype": "Data",
-   "label": "Descripci\u00f3n"
-  },
-  {
    "fieldname": "secuencial",
    "fieldtype": "Int",
    "label": "Secuencial"
+  },
+  {
+   "fieldname": "descripcion",
+   "fieldtype": "Data",
+   "label": "Descripci\u00f3n"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-11-15 09:05:16.864250",
+ "modified": "2022-07-03 05:53:32.488461",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "chequeras",
@@ -60,6 +60,5 @@
   }
  ],
  "sort_field": "modified",
- "sort_order": "DESC",
- "states": []
+ "sort_order": "DESC"
 }

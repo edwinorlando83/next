@@ -1,12 +1,12 @@
 {
  "actions": [],
  "allow_import": 1,
- "allow_rename": 1,
  "autoname": "naming_series:",
  "creation": "2019-04-19 11:41:34.313202",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "datos_generales_tab",
   "productos_familia",
   "emisor",
   "codigo",
@@ -80,7 +80,8 @@
    "fieldname": "codigo",
    "fieldtype": "Data",
    "in_standard_filter": 1,
-   "label": "C\u00f3digo"
+   "label": "C\u00f3digo",
+   "reqd": 1
   },
   {
    "fieldname": "nombre",
@@ -90,11 +91,11 @@
    "reqd": 1
   },
   {
-   "default": "IVA 12%",
    "fieldname": "impuesto",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Tarifa del Impuesto ",
+   "link_filters": "[[\"Impuestos Venta\",\"deshabilitado\",\"=\",0]]",
    "options": "Impuestos Venta",
    "remember_last_selected_value": 1,
    "reqd": 1
@@ -218,7 +219,7 @@
    "fieldname": "productos_familia",
    "fieldtype": "Select",
    "label": "productos_familia",
-   "options": "INVENTARIOS\nGASTOS GENERALES\nSERVICIOS",
+   "options": "INVENTARIOS\nSERVICIOS\nGASTOS GENERALES",
    "reqd": 1
   },
   {
@@ -270,7 +271,7 @@
    "depends_on": "eval:doc.posee_variantes==0",
    "fieldname": "precios_section",
    "fieldtype": "Tab Break",
-   "label": "Precio"
+   "label": "Precios"
   },
   {
    "fieldname": "productos_precios",
@@ -377,12 +378,17 @@
    "fieldtype": "Data",
    "hidden": 1,
    "label": "medidas"
+  },
+  {
+   "fieldname": "datos_generales_tab",
+   "fieldtype": "Tab Break",
+   "label": "Datos Generales"
   }
  ],
  "icon": "fa fa-tag",
  "image_field": "imagen",
  "links": [],
- "modified": "2023-08-24 16:48:38.919626",
+ "modified": "2024-11-22 04:48:24.785969",
  "modified_by": "Administrator",
  "module": "mod_inventarios",
  "name": "Productos",

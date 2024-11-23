@@ -9,7 +9,7 @@ frappe.ui.form.on('Factura en Ventas', {
   },
   onload: function (frm) {
     usa_facelec();
-   
+    setPermisos();
 
     /* frm.set_query("producto", "detalles_facventas", function (doc, cdt, cdn) {
        return {
@@ -523,3 +523,16 @@ function buscar_por_codigobarras() {
 
 }
 
+function setPermisos(){
+  
+  let tiene_inventarios = frappe.defaults.get_user_default("tiene_inventarios") == 1;
+  
+  console.log('tiene_inventarios=',tiene_inventarios);
+   cur_frm.toggle_display(['bajarstock'], tiene_inventarios);
+
+   if (tiene_inventarios ==false) {
+    cur_frm.set_df_property('productos_familia', 'options', ['GASTOS GENERALES', 'SERVICIOS'])
+   
+   }
+
+}

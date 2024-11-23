@@ -7,8 +7,8 @@
  "engine": "InnoDB",
  "field_order": [
   "estab",
-  "listaprecios",
   "cliente",
+  "listaprecios",
   "col1",
   "fechaemision",
   "ncliente",
@@ -72,7 +72,7 @@
   {
    "fieldname": "estab",
    "fieldtype": "Link",
-   "label": "Almac\u00e9n",
+   "label": "Almac\u00e9n o Establecimiento",
    "options": "Almacenes",
    "reqd": 1
   },
@@ -203,7 +203,7 @@
   {
    "fieldname": "totalsinimpuestos",
    "fieldtype": "Currency",
-   "label": "SUBTOTAL 12%",
+   "label": "SUBTOTAL IVA%",
    "read_only": 1
   },
   {
@@ -234,6 +234,7 @@
    "bold": 1,
    "fieldname": "saldo",
    "fieldtype": "Currency",
+   "in_list_view": 1,
    "label": "SALDO",
    "precision": "2",
    "read_only": 1
@@ -308,7 +309,7 @@
    "fieldname": "estado",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Estado (SRI)",
+   "label": "(SRI) Estado",
    "read_only": 1
   },
   {
@@ -463,7 +464,7 @@
    "link_fieldname": "factura"
   }
  ],
- "modified": "2024-11-19 09:53:58.563851",
+ "modified": "2024-11-22 10:06:15.284628",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Factura en Ventas",

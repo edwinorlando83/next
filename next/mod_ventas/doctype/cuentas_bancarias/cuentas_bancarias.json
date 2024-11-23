@@ -82,11 +82,10 @@
   }
  ],
  "links": [],
- "modified": "2024-11-15 08:51:01.015706",
+ "modified": "2022-06-26 14:31:57.790512",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Cuentas Bancarias",
- "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
@@ -117,6 +116,5 @@
  "quick_entry": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": [],
  "track_changes": 1
 }

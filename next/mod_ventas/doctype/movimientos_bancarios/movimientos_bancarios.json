@@ -70,7 +70,7 @@
   }
  ],
  "links": [],
- "modified": "2024-11-15 09:07:48.648093",
+ "modified": "2022-06-26 14:34:39.670521",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Movimientos Bancarios",
@@ -91,6 +91,5 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": [],
  "track_changes": 1
 }

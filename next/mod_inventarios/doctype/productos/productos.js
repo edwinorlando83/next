@@ -4,7 +4,8 @@
 frappe.ui.form.on('Productos', {
   refresh: function (frm) {
     crearvariante();
-    frm.set_df_property('posee_variantes', 'read_only', frm.doc.variante_de != undefined)
+    frm.set_df_property('posee_variantes', 'read_only', frm.doc.variante_de != undefined);
+    setPermisos();
   },
   validate(frm) {
     
@@ -157,4 +158,28 @@ function crearvariante () {
         })
     })
   }
+}
+function setPermisos(){
+  
+  let tiene_inventarios = frappe.boot.user.can_read.includes("mod_inventarios") == 1;
+  console.log('tiene_inventarios=',tiene_inventarios);
+
+  cur_frm.toggle_display(['posee_variantes','productos_ldm'], tiene_inventarios);
+
+   if (tiene_inventarios ==false) {
+        cur_frm.set_df_property('productos_familia', 'options', [ 'SERVICIOS','GASTOS GENERALES'])
+        
+   }
+   else {
+       cur_frm.set_df_property('productos_familia', 'options', ['INVENTARIOS','SERVICIOS','GASTOS GENERALES'])
+   }
+
+   if( cur_frm.is_new()){
+   
+      cur_frm.doc.productos_familia = 'SERVICIOS';
+      cur_frm.doc.esservicio = 1;
+      cur_frm.refresh_field('productos_familia');
+      cur_frm.refresh_field('esservicio');
+   }
+
 }

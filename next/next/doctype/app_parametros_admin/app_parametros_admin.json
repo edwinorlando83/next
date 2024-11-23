@@ -8,7 +8,10 @@
  "field_order": [
   "export_tra",
   "import_tra",
-  "borrar_pruebas"
+  "borrar_pruebas",
+  "activar_modulos_section",
+  "inventarios",
+  "contabilidad"
  ],
  "fields": [
   {
@@ -25,12 +28,29 @@
    "fieldname": "borrar_pruebas",
    "fieldtype": "Button",
    "label": "Borrar Datos de pruebas"
+  },
+  {
+   "fieldname": "activar_modulos_section",
+   "fieldtype": "Section Break",
+   "label": "Activar Modulos"
+  },
+  {
+   "default": "0",
+   "fieldname": "inventarios",
+   "fieldtype": "Check",
+   "label": "INVENTARIOS"
+  },
+  {
+   "default": "0",
+   "fieldname": "contabilidad",
+   "fieldtype": "Check",
+   "label": "CONTABILIDAD"
   }
  ],
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2022-10-23 09:21:54.068039",
+ "modified": "2024-11-20 05:08:34.660726",
  "modified_by": "Administrator",
  "module": "Next",
  "name": "app_parametros_admin",
@@ -45,6 +65,13 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "All",
+   "share": 1
   }
  ],
  "sort_field": "modified",

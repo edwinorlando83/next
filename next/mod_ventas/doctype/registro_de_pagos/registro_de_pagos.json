@@ -63,14 +63,6 @@
    "options": "Proveedores"
   },
   {
-   "fetch_from": "proveedores.nombres",
-   "fieldname": "nproveedor",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Nombre Proveedor",
-   "read_only": 1
-  },
-  {
    "fieldname": "descripcion",
    "fieldtype": "Small Text",
    "label": "Descripci\u00f3n"
@@ -80,11 +72,6 @@
    "fieldname": "sec004",
    "fieldtype": "Section Break",
    "label": "Documentos de compras"
-  },
-  {
-   "fieldname": "detallepago_fac_compras",
-   "fieldtype": "Table",
-   "options": "detallepago_fac_compras"
   },
   {
    "collapsible": 1,
@@ -119,16 +106,29 @@
    "read_only": 1
   },
   {
+   "fieldname": "detallepago_fac_compras",
+   "fieldtype": "Table",
+   "options": "detallepago_fac_compras"
+  },
+  {
    "fieldname": "emisor",
    "fieldtype": "Link",
    "hidden": 1,
    "label": "Emisor",
    "options": "Emisor"
+  },
+  {
+   "fetch_from": "proveedores.nombres",
+   "fieldname": "nproveedor",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nombre Proveedor",
+   "read_only": 1
   }
  ],
  "is_submittable": 1,
  "links": [],
- "modified": "2024-11-15 09:01:20.198602",
+ "modified": "2023-08-24 11:59:35.536957",
  "modified_by": "Administrator",
  "module": "mod_ventas",
  "name": "Registro de Pagos",
