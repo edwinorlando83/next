@@ -1,6 +1,5 @@
 Next
 jaap
-Talento Humano
 movil
 mod_producion
 mod_inventarios

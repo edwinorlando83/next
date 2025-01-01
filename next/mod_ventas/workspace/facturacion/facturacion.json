@@ -1,0 +1,538 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"bRpl_NGd6b\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Facturaci\u00f3n</span>\",\"col\":12}},{\"id\":\"l0hazxrTdG\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Generar Factura\",\"col\":3}},{\"id\":\"wgmSu_Edf9\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Cliente\",\"col\":3}},{\"id\":\"-_5OR7D5EZ\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Producto\",\"col\":3}},{\"id\":\"Fjop-B4Gzi\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Crear Proveedor\",\"col\":3}},{\"id\":\"KMqy_uCfQo\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Registrar Cobros\",\"col\":3}},{\"id\":\"bEd_TLEaoK\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"NvJP3jwhhU\",\"type\":\"card\",\"data\":{\"card_name\":\"Maestro\",\"col\":4}},{\"id\":\"Xgl7uKrvYf\",\"type\":\"card\",\"data\":{\"card_name\":\"Control de Pagos\",\"col\":4}},{\"id\":\"dh1tm6XzbR\",\"type\":\"card\",\"data\":{\"card_name\":\"Estado de Cuenta\",\"col\":4}},{\"id\":\"bZsRK2eHBO\",\"type\":\"card\",\"data\":{\"card_name\":\"Retenciones Recibidas\",\"col\":4}},{\"id\":\"pYe0UIfXxY\",\"type\":\"card\",\"data\":{\"card_name\":\"Guias de Remisi\u00f3n\",\"col\":4}},{\"id\":\"aD569WLQnc\",\"type\":\"card\",\"data\":{\"card_name\":\"Otros Egresos\",\"col\":4}},{\"id\":\"oX7HIdhmfK\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"UctaltdjoZ\",\"type\":\"card\",\"data\":{\"card_name\":\"Compras\",\"col\":4}},{\"id\":\"3bugGDb8-L\",\"type\":\"card\",\"data\":{\"card_name\":\"Cajas\",\"col\":4}},{\"id\":\"Kx0_idGO4q\",\"type\":\"card\",\"data\":{\"card_name\":\"Cr\u00e9ditos\",\"col\":4}},{\"id\":\"ZifV0ykTWH\",\"type\":\"card\",\"data\":{\"card_name\":\"Bancos\",\"col\":4}},{\"id\":\"gA6i_L5iKF\",\"type\":\"card\",\"data\":{\"card_name\":\"Configuraci\u00f3n\",\"col\":4}},{\"id\":\"y5eNbqMAqq\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"3aUJG2jq8-\",\"type\":\"card\",\"data\":{\"card_name\":\"Reporte de Egresos\",\"col\":4}},{\"id\":\"8fUMUsGnmV\",\"type\":\"card\",\"data\":{\"card_name\":\"Reportes\",\"col\":4}}]",
+ "creation": "2024-11-07 12:17:53.199476",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "milestone",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "facturacion",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Control de Pagos",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Notas de Cr\u00e9dito",
+   "link_count": 0,
+   "link_to": "notasCredito",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Retenciones Recibidas",
+   "link_count": 0,
+   "link_to": "Retenciones_recibidas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cajas",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de Cajas",
+   "link_count": 0,
+   "link_to": "lista_cajas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Egreso de Cajas",
+   "link_count": 0,
+   "link_to": "EgresosCaja",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Apertura / Cierre de Caja",
+   "link_count": 0,
+   "link_to": "apertura_caja",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cr\u00e9ditos",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Otros Egresos",
+   "link_count": 0,
+   "link_to": "Solicitud",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Estado de Cuenta",
+   "link_count": 0,
+   "link_to": "estado_cuenta",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Factura en Ventas",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Todos los Estados de Cuentas",
+   "link_count": 0,
+   "link_to": "estado_cuenta_todos",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Factura en Ventas",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bancos",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bancos",
+   "link_count": 0,
+   "link_to": "BANCOS",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cobros de Clientes",
+   "link_count": 0,
+   "link_to": "Registro de Cobros",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pagos a Proveedores",
+   "link_count": 0,
+   "link_to": "Registro de Pagos",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cheques Recibidos",
+   "link_count": 0,
+   "link_to": "cheque_postfechado",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Configuraci\u00f3n",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Datos de Emisor",
+   "link_count": 0,
+   "link_to": "Emisor",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Impuestos",
+   "link_count": 0,
+   "link_to": "Impuestos Venta",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Compras",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Facturas de Compra",
+   "link_count": 0,
+   "link_to": "Factura de Compras",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Comprobante de Retenci\u00f3n",
+   "link_count": 0,
+   "link_to": "comprobante_retencion",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Retenci\u00f3n Iva",
+   "link_count": 0,
+   "link_to": "retencion_iva",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Retenci\u00f3n Renta",
+   "link_count": 0,
+   "link_to": "retencion_renta",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Estado de Cuenta",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Por Cliente",
+   "link_count": 0,
+   "link_to": "estado_cuenta",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Factura en Ventas",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Todos los Clientes",
+   "link_count": 0,
+   "link_to": "estado_cuenta_todos",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Factura en Ventas",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Maestro",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Historial de Facturas de Venta",
+   "link_count": 0,
+   "link_to": "Factura en Ventas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hidtorial de Clientes",
+   "link_count": 0,
+   "link_to": "Clientes",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de Precios",
+   "link_count": 0,
+   "link_to": "Lista de Precios",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CXC Iniciales",
+   "link_count": 0,
+   "link_to": "cuentasxcobrar",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Retenciones Recibidas",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lista de Retenciones",
+   "link_count": 0,
+   "link_to": "Retenciones_recibidas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Guias de Remisi\u00f3n",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Gu\u00edas de Remisi\u00f3n",
+   "link_count": 0,
+   "link_to": "guia_remision",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transportistas",
+   "link_count": 0,
+   "link_to": "transportistas",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Otros Egresos",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Otros Egresos",
+   "link_count": 0,
+   "link_to": "Solicitud",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reporte de Egresos",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Facturas Electr\u00f3nicas Emitidas",
+   "link_count": 0,
+   "link_to": "reporte_ventas",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Factura en Ventas",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Otros Egresos Emitidos",
+   "link_count": 0,
+   "link_to": "reporte_ventas_nv",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Solicitud",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Todos los Egresos",
+   "link_count": 0,
+   "link_to": "reporte_ventas_todos",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Factura en Ventas",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Estado de Cuenta",
+   "link_count": 0,
+   "link_to": "estado_cuenta",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Factura en Ventas",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reportes",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reporte de Cobros",
+   "link_count": 0,
+   "link_to": "reporte_cobros",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Registro de Cobros",
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reporte de Compras",
+   "link_count": 0,
+   "link_to": "reporte_compras",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Factura de Compras",
+   "type": "Link"
+  }
+ ],
+ "modified": "2025-01-01 15:47:40.467560",
+ "modified_by": "Administrator",
+ "module": "mod_ventas",
+ "name": "facturacion",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "label": "Generar Factura",
+   "link_to": "Factura en Ventas",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "label": "Crear Cliente",
+   "link_to": "Clientes",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "label": "Crear Producto",
+   "link_to": "Productos",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "label": "Crear Proveedor",
+   "link_to": "Proveedores",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "label": "Registrar Cobros",
+   "link_to": "Registro de Cobros",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
+ "title": "facturacion"
+}
