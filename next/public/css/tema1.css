@@ -400,3 +400,9 @@ symbol#icon-small-down{
 .filter-button span.filter-icon svg.icon{
     stroke: var(--white-color);
 } 
+
+
+span.frappe-timestamp.mini {
+    color: #c83b3b;
+}
+ 

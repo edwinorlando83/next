@@ -7,7 +7,9 @@
   --heading-color:18px;
 } 
 
-
+span.frappe-timestamp.mini {
+    color: #1A6FC2;
+}
  
   .layout-side-section {
      border-radius: 10px;
