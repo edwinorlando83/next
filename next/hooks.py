@@ -26,8 +26,8 @@ website_context = {
 "splash_image": "/assets/next/logo.png"
 }
 #web_include_css = ["/assets/next/css/nextweb.css"]
-brand_html = ' <img src="/assets/next/logo2.png"> '
-app_logo_url = "/assets/next/logo.png"
+#brand_html = ' <img src="/assets/next/logo2.png"> '
+#app_logo_url = "/assets/next/logo.png"
 
 
 
