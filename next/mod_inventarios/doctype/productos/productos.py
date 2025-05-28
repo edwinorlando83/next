@@ -82,3 +82,5 @@ def updatePrecio(self):
         if len(prod.productos_precios)  == 0:     
             prod.append("productos_precios",{"lista_precios":"VENTAS", "precio_siniva":0, "precio":0})
             prod.save()
+            frappe.db.commit()
+    print("Fin")
