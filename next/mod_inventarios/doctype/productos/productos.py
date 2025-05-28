@@ -74,3 +74,11 @@ def movil_get_productos(  ):
     sql = """ select p.name, d.productos , d.precio , d.iva , d.subtotal , p.imagen from  nextdb.tablistaprecios_productos d inner join nextdb.`tabLista de Precios` l on ( d.parent  = l.name) inner join nextdb.tabProductos p on ( d.productos  = p.name  ) where preciomovil = 1"""     
     return frappe.db.sql(sql)
 
+
+def updatePrecio(self):
+    productos = frappe.db.get_all("Productos")
+    for item in productos:
+        prod = frappe.get_doc("Productos", self.name)
+        if len(prod.productos_precios)  == 0:     
+            prod.append("productos_precios",{"lista_precios":"VENTAS", "precio_siniva":0, "precio":0})
+            prod.save()
