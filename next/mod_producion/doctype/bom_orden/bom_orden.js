@@ -95,7 +95,7 @@ function setEtiquetas() {
 		},
 		callback: (r) => {
 			 const datos = r.message.map(item => item[0]);
-			 console.log(datos)
+		 
 			cur_frm.set_df_property("ordp_atributos", "options", datos);
 		},
 	});
@@ -138,7 +138,8 @@ function showDlg() {
 							ordp_producto: cur_dialog.fields_dict.ordp_producto.value  ,
 						},
 						callback: (r) => {
-							d.fields_dict.ordp_atributos.df.options =  r.message;
+							 const datos = r.message.map(item => item[0]);
+							d.fields_dict.ordp_atributos.df.options =  datos;
 							d.fields_dict.ordp_atributos.refresh();
 						 
 						},
