@@ -95,6 +95,7 @@ function setEtiquetas() {
 		},
 		callback: (r) => {
 			 const datos = r.message.map(item => item[0]);
+			 console.log(datos)
 			cur_frm.set_df_property("ordp_atributos", "options", datos);
 		},
 	});
