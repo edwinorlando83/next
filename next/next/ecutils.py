@@ -715,7 +715,7 @@ def getinfosAdd(clave_acceso):
 def getinfosAdd_NC(clave_acceso):
     productos = frappe.db.sql(""" SELECT  nombre, valor FROM   tabinfoAdicional where   parent = ( select name from tabnotasCredito  where clavedeacceso =%s) """,(clave_acceso))
     return productos
-# bench --site lexie execute next.next.ecutils.test_envio_correo   
+# bench --site lexie execute next.next.ecutils.test_envio_correo  --args '("0612202501170843832800120010010000001237810326412",)'
 def test_envio_correo():
     envio_correo("0612202501170843832800120010010000001237810326412")
 
@@ -765,6 +765,16 @@ def envio_correo_factura(clavedeacceso):
     factura = frappe.get_doc("Factura en Ventas", {"clavedeacceso":str(clavedeacceso)})
     pdfFactura =frappe.attach_print('Factura en Ventas', factura.name, print_format='RIDE-FACTURA',  file_name= factura.num_fac)
     fattachments.append(pdfFactura)  
+
+    ruta = os.path.abspath(frappe.get_site_path("public", "files", "autorizados"))
+    rutafile = ruta + "/" + self.claveacceso + ".xml"
+    with open(rutafile, "rb") as upfile:
+        fcontent = upfile.read()
+    documento = {
+        'fname': self.claveacceso+'.xml',
+        'fcontent': fcontent
+    }
+    fattachments.append(documento)
   
     datosComprador = frappe.get_doc('Clientes',factura.cliente)
     correos.append(datosComprador.correo or "sin@correo.com") 
