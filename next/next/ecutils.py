@@ -715,6 +715,10 @@ def getinfosAdd(clave_acceso):
 def getinfosAdd_NC(clave_acceso):
     productos = frappe.db.sql(""" SELECT  nombre, valor FROM   tabinfoAdicional where   parent = ( select name from tabnotasCredito  where clavedeacceso =%s) """,(clave_acceso))
     return productos
+# bench --site lexie execute next.next.ecutils.test_envio_correo   
+def test_envio_correo():
+    envio_correo("0612202501170843832800120010010000001237810326412")
+
 
 def envio_correo(clavedeacceso):
     cod = clavedeacceso[8:-39]
@@ -728,7 +732,18 @@ def envio_correo_nc(clavedeacceso):
     fattachments = []
     notacredito = frappe.get_doc("notasCredito", {"clavedeacceso":str(clavedeacceso)})
     pdfnc =frappe.attach_print('notasCredito', notacredito.name, print_format='RIDE-NC',  file_name= notacredito.num_nota)
-    fattachments.append(pdfnc)  
+    fattachments.append(pdfnc) 
+
+    ruta = os.path.abspath(frappe.get_site_path("public", "files", "autorizados"))
+    rutafile = ruta + "/" + self.claveacceso + ".xml"
+    with open(rutafile, "rb") as upfile:
+        fcontent = upfile.read()
+    documento = {
+        'fname': self.claveacceso+'.xml',
+        'fcontent': fcontent
+    }
+    fattachments.append(documento)
+
   
     datosComprador = frappe.get_doc('Clientes',notacredito.cliente)
     correos.append(datosComprador.correo or "sin@correo.com") 
@@ -952,7 +967,7 @@ def generarXMLGuiaRemision(doc,clave_acceso):
         fechaEmisionDocSustento =  ET.SubElement(destinatario, "fechaEmisionDocSustento")
         fechaEmisionDocSustento.text =  fecha
 
-    ##################################################
+ 
 
     detalles = ET.SubElement(destinatario, "detalles")  
     for p in doc.detalle_remision:
@@ -969,7 +984,7 @@ def generarXMLGuiaRemision(doc,clave_acceso):
         cantidad.text = '{0:.2f}'.format(p.cantidad)
 
 
-##################################################
+ 
     infoAdicional =  ET.SubElement(guiaRemision, "infoAdicional")
     for i in doc.infoadicional:
         campoAdicional =  ET.SubElement(infoAdicional, "campoAdicional")
