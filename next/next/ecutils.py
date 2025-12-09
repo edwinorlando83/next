@@ -735,11 +735,11 @@ def envio_correo_nc(clavedeacceso):
     fattachments.append(pdfnc) 
 
     ruta = os.path.abspath(frappe.get_site_path("public", "files", "autorizados"))
-    rutafile = ruta + "/" + self.claveacceso + ".xml"
+    rutafile = ruta + "/" + clavedeacceso + ".xml"
     with open(rutafile, "rb") as upfile:
         fcontent = upfile.read()
     documento = {
-        'fname': self.claveacceso+'.xml',
+        'fname': clavedeacceso+'.xml',
         'fcontent': fcontent
     }
     fattachments.append(documento)
@@ -767,11 +767,11 @@ def envio_correo_factura(clavedeacceso):
     fattachments.append(pdfFactura)  
 
     ruta = os.path.abspath(frappe.get_site_path("public", "files", "autorizados"))
-    rutafile = ruta + "/" + self.claveacceso + ".xml"
+    rutafile = ruta + "/" + clavedeacceso + ".xml"
     with open(rutafile, "rb") as upfile:
         fcontent = upfile.read()
     documento = {
-        'fname': self.claveacceso+'.xml',
+        'fname': clavedeacceso+'.xml',
         'fcontent': fcontent
     }
     fattachments.append(documento)
