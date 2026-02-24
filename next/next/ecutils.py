@@ -749,6 +749,16 @@ def envio_correo_factura(clavedeacceso):
     factura = frappe.get_doc("Factura en Ventas", {"clavedeacceso":str(clavedeacceso)})
     pdfFactura =frappe.attach_print('Factura en Ventas', factura.name, print_format='RIDE-FACTURA',  file_name= factura.num_fac)
     fattachments.append(pdfFactura)  
+
+    ruta = os.path.abspath(frappe.get_site_path("public", "files", "autorizados"))
+    rutafile = ruta + "/" + clavedeacceso + ".xml"
+    with open(rutafile, "rb") as upfile:
+        fcontent = upfile.read()
+    documento = {
+        'fname': clavedeacceso+'.xml',
+        'fcontent': fcontent
+    }
+    fattachments.append(documento)
   
     datosComprador = frappe.get_doc('Clientes',factura.cliente)
     correos.append(datosComprador.correo or "sin@correo.com") 
