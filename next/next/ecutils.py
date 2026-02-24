@@ -254,7 +254,8 @@ def genenarXmlFacturas(clave_acceso):
     tree = ET.ElementTree(factura)
     tree.write(rutafile, xml_declaration=True, encoding='utf-8', method="xml")
     #frappe.throw("fin   "+rutafile)     
-    os.system("""/home/frappe/frappe-bench/callfac.sh {0} {1} """.format(frappe.get_site_config().db_name , ruc) )
+    ejecuta = """/home/frappe/frappe-bench/callfac.sh {0} {1} """.format(frappe.get_site_config().db_name , ruc) 
+    os.system(ejecuta )
     return rutafile
 
 def genenarXmlNC(clave_acceso,docnc):
@@ -714,6 +715,10 @@ def getinfosAdd(clave_acceso):
 def getinfosAdd_NC(clave_acceso):
     productos = frappe.db.sql(""" SELECT  nombre, valor FROM   tabinfoAdicional where   parent = ( select name from tabnotasCredito  where clavedeacceso =%s) """,(clave_acceso))
     return productos
+# bench --site lexie execute next.next.ecutils.test_envio_correo  --args '("0612202501170843832800120010010000001237810326412",)'
+def test_envio_correo():
+    envio_correo("1302202601170189826200120010010000020455279803614")
+
 
 def envio_correo(clavedeacceso):
     cod = clavedeacceso[8:-39]
@@ -727,7 +732,18 @@ def envio_correo_nc(clavedeacceso):
     fattachments = []
     notacredito = frappe.get_doc("notasCredito", {"clavedeacceso":str(clavedeacceso)})
     pdfnc =frappe.attach_print('notasCredito', notacredito.name, print_format='RIDE-NC',  file_name= notacredito.num_nota)
-    fattachments.append(pdfnc)  
+    fattachments.append(pdfnc) 
+
+    ruta = os.path.abspath(frappe.get_site_path("public", "files", "autorizados"))
+    rutafile = ruta + "/" + clavedeacceso + ".xml"
+    with open(rutafile, "rb") as upfile:
+        fcontent = upfile.read()
+    documento = {
+        'fname': clavedeacceso+'.xml',
+        'fcontent': fcontent
+    }
+    fattachments.append(documento)
+
   
     datosComprador = frappe.get_doc('Clientes',notacredito.cliente)
     correos.append(datosComprador.correo or "sin@correo.com") 
@@ -961,7 +977,7 @@ def generarXMLGuiaRemision(doc,clave_acceso):
         fechaEmisionDocSustento =  ET.SubElement(destinatario, "fechaEmisionDocSustento")
         fechaEmisionDocSustento.text =  fecha
 
-    ##################################################
+ 
 
     detalles = ET.SubElement(destinatario, "detalles")  
     for p in doc.detalle_remision:
@@ -978,7 +994,7 @@ def generarXMLGuiaRemision(doc,clave_acceso):
         cantidad.text = '{0:.2f}'.format(p.cantidad)
 
 
-##################################################
+ 
     infoAdicional =  ET.SubElement(guiaRemision, "infoAdicional")
     for i in doc.infoadicional:
         campoAdicional =  ET.SubElement(infoAdicional, "campoAdicional")
