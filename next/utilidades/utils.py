@@ -22,6 +22,11 @@ def setEmisor(doc):
          
 
 @frappe.whitelist()
+def roles_usuario_actual():
+    return frappe.get_roles(frappe.session.user)
+
+
+@frappe.whitelist()
 def usa_facelec():
     emisor_name =  getEmisor()
     emisor = frappe.get_doc("Emisor",emisor_name)

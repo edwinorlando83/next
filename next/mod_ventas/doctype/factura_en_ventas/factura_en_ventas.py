@@ -36,8 +36,26 @@ class FacturaenVentas(Document):
         return generar_guia(self,transportista)
 
     @frappe.whitelist()
-    def generarNotaCredito(self, tipo,valor):
+    def generarNotaCredito(self, tipo, valor):
         docfac = frappe.get_doc("Factura en Ventas",self.name)
+
+        # Validaciones de servidor: el cliente (Angular) ya oculta estos botones cuando
+        # no aplican, pero eso es solo UX — sin esto, cualquiera con acceso a la API
+        # podría generar una nota de crédito para una factura en borrador/anulada, o
+        # por un valor de descuento inválido.
+        if docfac.docstatus != 1 or docfac.estado != 'AUTORIZADO':
+            frappe.throw("Solo se puede generar una nota de crédito para una factura enviada y autorizada por el SRI.")
+
+        if tipo not in ('Devoluciones', 'Descuentos en Ventas'):
+            frappe.throw("Tipo de nota de crédito no válido: {0}".format(tipo))
+
+        if tipo == 'Descuentos en Ventas':
+            valor = frappe.utils.flt(valor)
+            if valor <= 0:
+                frappe.throw("El valor del descuento debe ser mayor a 0.")
+            if valor > frappe.utils.flt(docfac.saldo):
+                frappe.throw("El valor del descuento no puede superar el saldo de la factura (${0}).".format(docfac.saldo))
+
         existe = frappe.db.exists("notasCredito",{"facturaventa":self.name})
         if existe:
             return existe
@@ -283,20 +301,20 @@ def generarnumfac(self):
         else:
             sri_ambiente = "2"
 
-        tipoComprobante='01' 
-  
-        numerofacr = getSecuencial_FAC(sri_ambiente,sri_ruc)  
-    
+        tipoComprobante='01'
+
+        numerofacr = reservar_secuencial_fac(sri_ambiente, sri_ruc)
+
 
         #doc.secuencial= numerofac
         numerofac = str(numerofacr).zfill(9)
-      
+
         numfac_completo =  sri_establecimiento + self.ptoemi +'-'+numerofac
         serie =  sri_establecimiento + self.ptoemi
-      
+
         #doc.num_fac = numfac_completo
-        
-         
+
+
         #doc.sri_ambiente = sri_ambiente
 
 
@@ -304,14 +322,12 @@ def generarnumfac(self):
         #doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
         #doc.clavedeacceso=claveacceso
 
-        sqlu = """ update  `tabFactura en Ventas`  set  clavedeacceso = '{0}' , barcode_ca='{1}' ,
-        sri_ambiente='{2}',sri_establecimiento='{3}' , secuencial ={4} , num_fac='{5}' , estado='GENERADO'
-         where name = '{6}' """.format(claveacceso, ec.get_svg_from_text_code128(claveacceso), 
-        sri_ambiente,sri_establecimiento,numerofac,numfac_completo,self.name     )    
+        frappe.db.sql(""" update  `tabFactura en Ventas`  set  clavedeacceso = %s , barcode_ca=%s ,
+        sri_ambiente=%s,sri_establecimiento=%s , secuencial =%s , num_fac=%s , estado='GENERADO'
+         where name = %s """, (claveacceso, ec.get_svg_from_text_code128(claveacceso),
+        sri_ambiente, sri_establecimiento, numerofac, numfac_completo, self.name))
 
-        frappe.db.sql(sqlu)
         #logger.info(f"{user} accessed counter_app.update with value={value}")
-        actualizar_secuencia_fac(sri_ruc,sri_ambiente)
         return  claveacceso
 
         #ruta = os.path.dirname(__file__)
@@ -419,8 +435,8 @@ def generarnumNC(doc):
             sri_ambiente = "1"
         else:
             sri_ambiente = "2"
-        tipoComprobante='04'  
-        numerofac = getSecuencial_NC(sri_ambiente,sri_ruc)
+        tipoComprobante='04'
+        numerofac = reservar_secuencial_nc(sri_ambiente,sri_ruc)
 
         doc.secuencial= numerofac
         numerofac = str(numerofac).zfill(9)
@@ -436,8 +452,7 @@ def generarnumNC(doc):
         claveacceso = ec.generarClaveAcesso( str(doc.fechaemision),tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
         doc.clavedeacceso=claveacceso
         doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
-        
-        actualizar_secuencia_nc(sri_ambiente,sri_ruc)
+
         #ruta = os.path.dirname(__file__)
         #ruta = frappe.local.site
         # ruta = os.path.abspath(frappe.get_site_path("public", "files"))
@@ -464,7 +479,7 @@ def getSecuencial_FAC(ambiente,ruc):
         sec = emisor.inifac
     if sec== 0:
         sec = 1
-    return sec 
+    return sec
 
 def actualizar_secuencia_fac(ruc,ambiente):
     emisor = frappe.get_doc("Emisor", ruc)
@@ -473,6 +488,51 @@ def actualizar_secuencia_fac(ruc,ambiente):
     else:
         emisor.inifac = emisor.inifac+ 1
     emisor.save()
+
+def _reservar_secuencial(doctype, name, campo):
+    """Reserva atómicamente el siguiente valor de un contador entero (`campo`)
+    en un registro (`doctype`/`name`), en un solo paso: SELECT ... FOR UPDATE
+    (bloqueo de fila) + UPDATE dentro de la misma transacción.
+
+    El patrón anterior (ver getSecuencial_FAC/actualizar_secuencia_fac,
+    getSecuencial_NC/actualizar_secuencia_nc, y su copia en guia_remision.py)
+    hacía esto en dos lecturas independientes con frappe.get_doc, sin ningún
+    bloqueo entre ellas: si dos documentos se emiten casi al mismo tiempo,
+    ambos pueden leer el mismo contador antes de que cualquiera lo incremente,
+    y terminan generando el mismo número (IntegrityError: Duplicate entry ...
+    for key 'num_fac'/'num_nota'/etc). Cambiar el secuencial a mano no lo
+    arregla: cualquier valor puede volver a chocar si dos solicitudes se
+    solapan.
+
+    Con el bloqueo de fila, una segunda solicitud que llegue en paralelo se
+    queda esperando a que la primera libere el lock (al terminar su
+    transacción) y, cuando lo obtiene, ya ve el valor incrementado por esa
+    primera solicitud — nunca puede repetir el número.
+    """
+    tabla = "tab" + doctype
+    fila = frappe.db.sql(
+        "SELECT `{0}` FROM `{1}` WHERE name = %s FOR UPDATE".format(campo, tabla),
+        (name,),
+    )
+    if not fila:
+        frappe.throw("No se encontró {0} '{1}' para reservar el secuencial.".format(doctype, name))
+
+    actual = fila[0][0] or 0
+    secuencial = actual if actual > 0 else 1
+
+    frappe.db.sql(
+        "UPDATE `{0}` SET `{1}` = %s WHERE name = %s".format(tabla, campo),
+        (secuencial + 1, name),
+    )
+    return secuencial
+
+def reservar_secuencial_fac(ambiente, ruc):
+    campo = "inifac_pruebas" if ambiente == '1' else "inifac"
+    return _reservar_secuencial("Emisor", ruc, campo)
+
+def reservar_secuencial_nc(ambiente, ruc):
+    campo = "inicr_pruebas" if ambiente == '1' else "inicr"
+    return _reservar_secuencial("Emisor", ruc, campo)
 
 def actualizar_secuencia_nc(ambiente,ruc):
  

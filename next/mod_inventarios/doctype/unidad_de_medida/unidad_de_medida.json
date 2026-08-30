@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_rename": 1,
  "autoname": "field:codigo",
  "creation": "2019-04-19 11:46:15.262235",
  "doctype": "DocType",

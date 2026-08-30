@@ -55,36 +55,34 @@ def generarnumfac(self):
         else:
             sri_ambiente = "2"
 
-        tipoComprobante='06' 
-  
-        numerofacr = getSecuencial_FAC(sri_ambiente,sri_ruc)  
-        
-    
+        tipoComprobante='06'
+
+        numerofacr = reservar_secuencial_guia(sri_ambiente,sri_ruc)
+
+
 
         #doc.secuencial= numerofac
         numerofac = str(numerofacr).zfill(9)
-      
+
         numfac_completo =  sri_establecimiento + self.ptoemi +'-'+numerofac
         serie =  sri_establecimiento + self.ptoemi
-      
+
         #doc.num_fac = numfac_completo
-        
-         
+
+
         #doc.sri_ambiente = sri_ambiente
 
-        
+
         claveacceso = ec.generarClaveAcesso( self.fecha,tipoComprobante,sri_ruc,sri_ambiente,serie,numerofac)
         #doc.barcode_ca = ec.get_svg_from_text_code128(claveacceso)
         #doc.clavedeacceso=claveacceso
 
-        sqlu = """ update  `tabguia_remision`  set  clavedeacceso = '{0}' , barcode_ca='{1}' ,
-        sri_ambiente='{2}',sri_establecimiento='{3}' , secuencial ={4} , num_fac='{5}' , estado='GENERADO'
-         where name = '{6}' """.format(claveacceso, ec.get_svg_from_text_code128(claveacceso), 
-        sri_ambiente,sri_establecimiento,numerofac,numfac_completo,self.name     )    
+        frappe.db.sql(""" update  `tabguia_remision`  set  clavedeacceso = %s , barcode_ca=%s ,
+        sri_ambiente=%s,sri_establecimiento=%s , secuencial =%s , num_fac=%s , estado='GENERADO'
+         where name = %s """, (claveacceso, ec.get_svg_from_text_code128(claveacceso),
+        sri_ambiente, sri_establecimiento, numerofac, numfac_completo, self.name))
 
-        frappe.db.sql(sqlu)
         #logger.info(f"{user} accessed counter_app.update with value={value}")
-        actualizar_secuencia_fac(sri_ruc,sri_ambiente)
         return  claveacceso
 
         #ruta = os.path.dirname(__file__)
@@ -114,3 +112,39 @@ def getSecuencial_FAC(ambiente,ruc):
     if sec== 0 or sec== None:
         sec = 1
     return sec
+
+def reservar_secuencial_guia(ambiente, ruc):
+    """Reserva atómicamente (SELECT ... FOR UPDATE + UPDATE en la misma
+    transacción) el siguiente secuencial de guías de remisión.
+
+    El código anterior (getSecuencial_FAC + actualizar_secuencia_fac, arriba)
+    leía el contador y lo incrementaba en dos pasos separados sin ningún
+    bloqueo entre ellos: si dos guías se emiten casi al mismo tiempo, ambas
+    pueden leer el mismo valor antes de que cualquiera lo incremente y
+    terminan con el mismo número (mismo bug que
+    factura_en_ventas.generarnumfac, causa de 'Duplicate entry ... for key').
+    Cambiar el secuencial a mano no lo arregla: cualquier valor puede volver
+    a chocar si dos solicitudes se solapan.
+
+    De paso corrige que, en ambiente de producción, actualizar_secuencia_fac
+    incrementaba `emisor.inifac` (el secuencial de FACTURAS) en vez de
+    `emisor.iniguia` — un error de copiar/pegar que hacía que el secuencial
+    de guías en producción dependiera del de facturas en vez del suyo propio.
+    """
+    campo = "iniguia_pruebas" if ambiente == '1' else "iniguia"
+
+    fila = frappe.db.sql(
+        "SELECT `{0}` FROM `tabEmisor` WHERE name = %s FOR UPDATE".format(campo),
+        (ruc,),
+    )
+    if not fila:
+        frappe.throw("No se encontró el Emisor para reservar el secuencial de guías de remisión.")
+
+    actual = fila[0][0] or 0
+    secuencial = actual if actual > 0 else 1
+
+    frappe.db.sql(
+        "UPDATE `tabEmisor` SET `{0}` = %s WHERE name = %s".format(campo),
+        (secuencial + 1, ruc),
+    )
+    return secuencial
