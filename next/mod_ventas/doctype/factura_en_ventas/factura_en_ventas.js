@@ -8,7 +8,7 @@ frappe.ui.form.on('Factura en Ventas', {
     buscar_por_codigobarras();
   },
   onload: function (frm) {
-    usa_facelec();
+    usa_facelec();  
    
 
     /* frm.set_query("producto", "detalles_facventas", function (doc, cdt, cdn) {
