@@ -172,7 +172,7 @@ class FacturaenVentas(Document):
         if contiene_ruc_proveedor == False:
             self.append("infoadicional",{"nombre":"Ruc Proveedor", "valor":"1793206040001"})
 
-
+ 
                  
 
     def on_update(self):        
