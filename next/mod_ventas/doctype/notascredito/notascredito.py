@@ -14,6 +14,14 @@ class notasCredito(Document):
     
     def validate(self):
          self.iva_actual = getIvaActual()
+
+         #Ruc Proveedor obligatorio en información adicional
+         contiene_ruc_proveedor = False
+         for inf in self.infoadicional:
+             if inf.nombre == 'Ruc Proveedor':
+                 contiene_ruc_proveedor = True
+         if contiene_ruc_proveedor == False:
+             self.append("infoadicional",{"nombre":"Ruc Proveedor", "valor":"1793206040001"})
         
     def on_update(self):
         if self.docstatus==1:

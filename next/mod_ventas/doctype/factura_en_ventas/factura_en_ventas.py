@@ -164,6 +164,14 @@ class FacturaenVentas(Document):
             if contiene == False:
                 self.append("infoadicional",{"nombre":"Calif. Art", "valor":emisor.extra})
 
+        #Ruc Proveedor obligatorio en información adicional
+        contiene_ruc_proveedor = False
+        for inf in self.infoadicional:
+            if inf.nombre == 'Ruc Proveedor':
+                contiene_ruc_proveedor = True
+        if contiene_ruc_proveedor == False:
+            self.append("infoadicional",{"nombre":"Ruc Proveedor", "valor":"1793206040001"})
+
 
                  
 
