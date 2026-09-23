@@ -11,6 +11,16 @@ from next.utilidades.utils import *
 class notasCredito(Document):
     def before_insert (doc):
         setEmisor(doc)
+
+    def validate(self):
+        contiene_ruc_proveedor = any(
+            inf.nombre == 'Ruc Proveedor' for inf in self.infoadicional
+        )
+        if not contiene_ruc_proveedor:
+            self.append("infoadicional", {
+                "nombre": "Ruc Proveedor",
+                "valor": "1793206040001"
+            })
         
     def on_update(self):
         if self.docstatus==1:

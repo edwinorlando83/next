@@ -294,6 +294,8 @@ function getDatosCliente(frm) {
      
         frm.clear_table('infoadicional')
         frm.add_child('infoadicional', { nombre: 'Correo', valor: r.message.correo })
+        frm.add_child('infoadicional', { nombre: 'Ruc Proveedor', valor: '1793206040001' })
+        frm.refresh_field('infoadicional')
       }
     })
 }

@@ -163,6 +163,15 @@ class FacturaenVentas(Document):
         cnfg_inv_negativo = frappe.db.get_single_value("configuraciones_generales","cnfg_inv_negativo")
         if cnfg_inv_negativo == 0:
             ComprobarStock(self)
+
+        contiene_ruc_proveedor = any(
+            inf.nombre == 'Ruc Proveedor' for inf in self.infoadicional
+        )
+        if not contiene_ruc_proveedor:
+            self.append("infoadicional", {
+                "nombre": "Ruc Proveedor",
+                "valor": "1793206040001"
+            })
         
         #comprobar si es artesano
         emisor = frappe.get_doc("Emisor",self.emisor)
