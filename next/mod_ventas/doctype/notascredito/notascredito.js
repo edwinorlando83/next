@@ -70,9 +70,19 @@ function regenerar_xml_nc(frm) {
       freeze: true,
       freeze_message: __('Generando y firmando XML...'),
       callback: r => {
-        frappe.show_alert({ indicator: 'green', message: __('XML generado y enviado al firmador') });
+        const res = (r.message || {}).resultado;
+        if (res === 'OK') {
+          frappe.show_alert({ indicator: 'green', message: __('XML generado y enviado al firmador') });
+        } else {
+          frappe.msgprint({
+            title: __('El firmador reportó un problema'),
+            indicator: 'red',
+            message: __('Resultado: {0}. Revise la sección "Logs del firmador (SRI)" para ver la salida y los errores.', [res || 'ERROR'])
+          });
+        }
         frm.reload_doc();
-      }
+      },
+      error: () => frm.reload_doc()
     });
   };
 

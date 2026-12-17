@@ -32,7 +32,7 @@ class notasCredito(Document):
                 #sql = """ update `tabFactura en Ventas` set  docstatus = 2    where name='{0}' """.format(self.facturaventa)
                 #frappe.db.sql(sql) 
             
-            ec.genenarXmlNC(self.clavedeacceso,self)
+            ec.genenarXmlNC(self.clavedeacceso, self, "Envío al firmador (al validar)")
              
             registarCobroNC(self,self.facturaventa)
 
@@ -71,8 +71,24 @@ class notasCredito(Document):
             # base de datos y debe ver la nueva clave de acceso.
             frappe.db.commit()
 
-        ec.genenarXmlNC(self.clavedeacceso, self)
-        return {"clavedeacceso": self.clavedeacceso, "fechaemision": str(self.fechaemision)}
+        accion = "Regenerar XML" + (" (fecha actual)" if frappe.utils.cint(usar_fecha_actual) else "")
+        try:
+            ec.genenarXmlNC(self.clavedeacceso, self, accion)
+        except Exception:
+            # Error al armar el XML (antes de llegar al firmador): se deja en el
+            # log y se confirma para que no se pierda con el rollback del error.
+            frappe.db.rollback()
+            ec.registrar_log_firmador_nc(self, accion + " - error al generar XML",
+                {"resultado": "ERROR", "error": frappe.get_traceback()})
+            frappe.db.commit()
+            raise
+        ultimo = self.logs_firmador[-1] if self.logs_firmador else None
+        return {
+            "clavedeacceso": self.clavedeacceso,
+            "fechaemision": str(self.fechaemision),
+            "resultado": ultimo.resultado if ultimo else None,
+            "codigo_salida": ultimo.codigo_salida if ultimo else None,
+        }
 
 
 def registarCobroNC(notacredito,factura):      

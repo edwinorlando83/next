@@ -1,6 +1,8 @@
 from __future__ import unicode_literals
 import xml.etree.cElementTree as ET
 import frappe, os
+import subprocess
+import time
 import random
 import barcode
 import tempfile
@@ -258,7 +260,7 @@ def genenarXmlFacturas(clave_acceso):
     os.system(ejecuta )
     return rutafile
 
-def genenarXmlNC(clave_acceso,docnc):
+def genenarXmlNC(clave_acceso,docnc,accion="Envío al firmador"):
     #ruta = os.path.dirname(__file__)
     #ruta = frappe.local.site
     ruta = os.path.abspath(frappe.get_site_path("public", "files"))
@@ -452,7 +454,8 @@ def genenarXmlNC(clave_acceso,docnc):
     tree = ET.ElementTree(factura)
     tree.write(rutafile, xml_declaration=True, encoding='utf-8', method="xml")
     #frappe.throw("fin   "+rutafile)
-    os.system("""/home/frappe/frappe-bench/callfac.sh {0} {1} """.format(frappe.get_site_config().db_name , ruc) )
+    resultado = llamar_firmador(ruc)
+    registrar_log_firmador_nc(docnc, accion, resultado, clave_acceso)
     return rutafile
 
 def genenarXmlRetencion(clave_acceso,doc):     
@@ -580,6 +583,87 @@ def genenarXmlRetencion(clave_acceso,doc):
     tree.write(rutafile, xml_declaration=True, encoding='UTF-8', method="xml")
     #frappe.throw("fin   "+rutafile)
     return rutafile
+
+
+RUTA_FIRMADOR = "/home/frappe/frappe-bench/callfac.sh"
+TIMEOUT_FIRMADOR = 300  # segundos
+MAX_LOG = 60000  # caracteres guardados de stdout/stderr
+
+
+def llamar_firmador(ruc):
+    """Ejecuta callfac.sh (que llama al jar del firmador) y devuelve lo que
+    pasó: código de salida, salida estándar, errores y duración.
+
+    Antes se usaba os.system, que no deja ver nada: si el jar fallaba
+    (certificado vencido, clave incorrecta, SRI caído, java no instalado...)
+    el error se perdía. Nunca lanza excepción: cualquier fallo queda en el
+    resultado para registrarlo en el log.
+    """
+    comando = [RUTA_FIRMADOR, frappe.get_site_config().db_name, ruc]
+    resultado = {
+        "comando": " ".join(comando),
+        "codigo_salida": None,
+        "salida": "",
+        "error": "",
+        "resultado": "ERROR",
+    }
+    inicio = time.monotonic()
+    try:
+        proc = subprocess.run(comando, capture_output=True, text=True,
+                              timeout=TIMEOUT_FIRMADOR)
+        resultado["codigo_salida"] = proc.returncode
+        resultado["salida"] = proc.stdout or ""
+        resultado["error"] = proc.stderr or ""
+        if proc.returncode == 0:
+            resultado["resultado"] = "OK"
+    except subprocess.TimeoutExpired as e:
+        resultado["resultado"] = "TIMEOUT"
+        resultado["salida"] = _a_texto(e.stdout)
+        resultado["error"] = "El firmador no terminó en {0} segundos.\n{1}".format(
+            TIMEOUT_FIRMADOR, _a_texto(e.stderr))
+    except Exception:
+        resultado["error"] = frappe.get_traceback()
+    resultado["duracion"] = round(time.monotonic() - inicio, 2)
+    return resultado
+
+
+def _a_texto(valor):
+    if valor is None:
+        return ""
+    if isinstance(valor, bytes):
+        return valor.decode("utf-8", errors="replace")
+    return valor
+
+
+def registrar_log_firmador_nc(docnc, accion, resultado, clave_acceso=None):
+    """Agrega una fila a la tabla 'Logs del firmador' de la nota de crédito.
+
+    Se inserta directamente (db_insert) porque la nota ya está enviada
+    (docstatus 1) y no se puede volver a guardar completa.
+    """
+    if not docnc or not getattr(docnc, "name", None):
+        return
+    try:
+        idx = frappe.db.count("log_firmador_nc", {
+            "parent": docnc.name, "parenttype": "notasCredito",
+            "parentfield": "logs_firmador"}) + 1
+        fila = docnc.append("logs_firmador", {
+            "fecha": frappe.utils.now_datetime(),
+            "accion": accion,
+            "resultado": resultado.get("resultado"),
+            "codigo_salida": resultado.get("codigo_salida"),
+            "duracion": resultado.get("duracion"),
+            "clavedeacceso": clave_acceso or docnc.clavedeacceso,
+            "usuario": frappe.session.user,
+            "comando": resultado.get("comando"),
+            "salida": (resultado.get("salida") or "")[-MAX_LOG:],
+            "error": (resultado.get("error") or "")[-MAX_LOG:],
+        })
+        fila.idx = idx
+        fila.db_insert()
+    except Exception:
+        # El log nunca debe impedir emitir la nota de crédito.
+        frappe.log_error(frappe.get_traceback(), "No se pudo registrar el log del firmador (NC)")
 
 
 def getRazonSocial(ruc):
