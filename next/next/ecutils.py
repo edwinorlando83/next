@@ -599,7 +599,10 @@ def llamar_firmador(ruc):
     el error se perdía. Nunca lanza excepción: cualquier fallo queda en el
     resultado para registrarlo en el log.
     """
-    comando = [RUTA_FIRMADOR, frappe.get_site_config().db_name, ruc]
+    # Se ejecuta con /bin/sh, igual que hacía os.system: callfac.sh no tiene
+    # línea "#!/bin/..." al inicio, y ejecutarlo directo da
+    # "OSError: [Errno 8] Exec format error".
+    comando = ["/bin/sh", RUTA_FIRMADOR, frappe.get_site_config().db_name, ruc]
     resultado = {
         "comando": " ".join(comando),
         "codigo_salida": None,
