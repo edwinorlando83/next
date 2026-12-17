@@ -3,7 +3,6 @@
 # For license information, please see license.txt
 
 from __future__ import unicode_literals
-from nis import cat
 import frappe
 from frappe.model.document import Document
 import next.next.ecutils as ec
@@ -37,8 +36,42 @@ class notasCredito(Document):
             registarCobroNC(self,self.facturaventa)
 
     @frappe.whitelist()
-    def regenerar_xml(self):
-        return ec.genenarXmlNC(self.clavedeacceso,self)
+    def regenerar_xml(self, usar_fecha_actual=0):
+        """Vuelve a generar el XML de la nota de crédito y llama al firmador.
+
+        Si usar_fecha_actual es verdadero, primero cambia la fecha de emisión a
+        hoy y genera una nueva clave de acceso con la misma serie y secuencial
+        (la fecha forma parte de la clave de acceso y del <fechaEmision> del XML).
+        """
+        if self.docstatus != 1:
+            frappe.throw("Primero debe validar (enviar) la nota de crédito.")
+        if self.estado == 'AUTORIZADO':
+            frappe.throw("La nota de crédito ya está AUTORIZADA por el SRI, no se puede regenerar el XML.")
+        if not self.clavedeacceso or len(self.clavedeacceso) != 49:
+            frappe.throw("La nota de crédito no tiene una clave de acceso válida.")
+
+        if frappe.utils.cint(usar_fecha_actual):
+            hoy = frappe.utils.today()
+            clave = self.clavedeacceso
+            nueva_clave = ec.generarClaveAcesso(
+                hoy,
+                clave[8:10],   # tipo de comprobante (04)
+                clave[10:23],  # ruc
+                clave[23:24],  # ambiente
+                clave[24:30],  # serie (establecimiento + punto de emisión)
+                clave[30:39],  # secuencial
+            )
+            self.db_set({
+                "fechaemision": hoy,
+                "clavedeacceso": nueva_clave,
+                "barcode_ca": ec.get_svg_from_text_code128(nueva_clave),
+            })
+            # Confirmar antes de llamar al firmador, que se conecta a la misma
+            # base de datos y debe ver la nueva clave de acceso.
+            frappe.db.commit()
+
+        ec.genenarXmlNC(self.clavedeacceso, self)
+        return {"clavedeacceso": self.clavedeacceso, "fechaemision": str(self.fechaemision)}
 
 
 def registarCobroNC(notacredito,factura):      

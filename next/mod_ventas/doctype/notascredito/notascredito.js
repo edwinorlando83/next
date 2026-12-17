@@ -12,18 +12,14 @@ frappe.ui.form.on("notasCredito", {
             + "&no_letterhead=0"));
 		  }).css({'background-color':'#FCC60B','font-weight': 'bold' , 'color':'black'});
 
-
+    if (frm.doc.docstatus == 1 && frm.doc.estado != 'AUTORIZADO') {
+      frm.add_custom_button(__('Regenerar XML'), function () {
+        regenerar_xml_nc(frm);
+      });
+    }
   },
-  btnregenerar: function (frm) {  
-    frappe.call({
-      doc: frm.doc,
-      method: "regenerar_xml",
-      callback: r => {
-        console.log(r.message)
-        frappe.msgprint(r.message);
-      }
-    });
-
+  btnregenerar: function (frm) {
+    regenerar_xml_nc(frm);
   },
   onload: function (frm) {
     /*frm.set_query("facturaventa", function(doc, cdt, cdn) {
@@ -57,3 +53,41 @@ frappe.ui.form.on("notasCredito", {
 
   cliente: function (frm) { }
 });
+
+
+// Pregunta si se cambia la fecha de emisión a la fecha actual y luego
+// regenera el XML y llama al firmador.
+function regenerar_xml_nc(frm) {
+  const hoy = frappe.datetime.str_to_user(frappe.datetime.get_today());
+  const actual = frappe.datetime.str_to_user(frm.doc.fechaemision);
+
+  const ejecutar = function (usar_fecha_actual) {
+    d.hide();
+    frappe.call({
+      doc: frm.doc,
+      method: "regenerar_xml",
+      args: { usar_fecha_actual: usar_fecha_actual },
+      freeze: true,
+      freeze_message: __('Generando y firmando XML...'),
+      callback: r => {
+        frappe.show_alert({ indicator: 'green', message: __('XML generado y enviado al firmador') });
+        frm.reload_doc();
+      }
+    });
+  };
+
+  const d = new frappe.ui.Dialog({
+    title: __('Regenerar XML'),
+    fields: [{
+      fieldtype: 'HTML',
+      options: `<p>${__('Fecha de emisión actual de la nota de crédito')}: <b>${actual}</b></p>
+                <p>${__('¿Desea cambiarla a la fecha actual')} (<b>${hoy}</b>)?
+                ${__('Se generará una nueva clave de acceso.')}</p>`
+    }],
+    primary_action_label: __('Sí, usar fecha actual'),
+    primary_action: () => ejecutar(1),
+    secondary_action_label: __('No, mantener la fecha'),
+    secondary_action: () => ejecutar(0)
+  });
+  d.show();
+}

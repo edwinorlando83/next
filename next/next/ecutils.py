@@ -366,28 +366,28 @@ def genenarXmlNC(clave_acceso,docnc):
     valorModificacion = ET.SubElement(infoFactura, "valorModificacion")
     valorModificacion.text = '{0:.2f}'.format(datosSubyDesc[0][2])
 
+    # Un <totalImpuesto> por cada código de IVA presente en el detalle
+    # (antes se enviaba siempre codigoPorcentaje 0 aunque la nota llevara IVA,
+    # y el SRI la rechazaba por inconsistencia con los detalles).
+    productos = getProductos_NC(clave_acceso)
     totalConImpuestos = ET.SubElement(infoFactura,"totalConImpuestos")
-    totalImpuesto = ET.SubElement(totalConImpuestos,"totalImpuesto")
+    for codsri, totales in getTotalesImpuesto_NC(productos):
+        totalImpuesto = ET.SubElement(totalConImpuestos,"totalImpuesto")
 
-    codigo = ET.SubElement(totalImpuesto, "codigo")
-    codigo.text = "2"
+        codigo = ET.SubElement(totalImpuesto, "codigo")
+        codigo.text = "2"
 
-    codigoPorcentaje = ET.SubElement(totalImpuesto, "codigoPorcentaje")
-    codigoPorcentaje.text = '0'#getCodigoImpuestoSri(clave_acceso)
+        codigoPorcentaje = ET.SubElement(totalImpuesto, "codigoPorcentaje")
+        codigoPorcentaje.text = codsri
 
-    
-    baseImponible = ET.SubElement(totalImpuesto, "baseImponible")
-    baseImponible.text = '{0:.2f}'.format(datosSubyDesc[0][1])
+        baseImponible = ET.SubElement(totalImpuesto, "baseImponible")
+        baseImponible.text = '{0:.2f}'.format(totales["base"])
 
-    valor = ET.SubElement(totalImpuesto, "valor")
-    valor.text = '{0:.2f}'.format(datosSubyDesc[0][4])
-
-    
-
- 
+        valor = ET.SubElement(totalImpuesto, "valor")
+        valor.text = '{0:.2f}'.format(totales["valor"])
 
     motivo = ET.SubElement(infoFactura, "motivo")
-    motivo.text = "DOLAR"
+    motivo.text = (docnc.razonmodificacion or docnc.tipo or "DEVOLUCION")[:300]
 
     #formapago = str(datosSubyDesc[0][3])
     #codfp,txt = formapago.split('-')
@@ -399,8 +399,7 @@ def genenarXmlNC(clave_acceso,docnc):
     #total.text =  '{0:.2f}'.format(datosSubyDesc[0][2])
 
     detalles = ET.SubElement(factura, "detalles")
-   
-    productos = getProductos_NC(clave_acceso)
+
     for p in productos:
         detalle = ET.SubElement(detalles, "detalle")
         codigoInterno = ET.SubElement(detalle, "codigoInterno")
@@ -707,6 +706,17 @@ def getProductos_NC(clave_acceso):
     
     productos = frappe.db.sql(sql)
     return productos
+
+def getTotalesImpuesto_NC(productos):
+    """Agrupa los detalles de la nota de crédito por código de IVA del SRI
+    (p[8]) y suma la base imponible (p[6]) y el valor del IVA (p[7])."""
+    totales = {}
+    for p in productos:
+        codsri = str(p[8])
+        t = totales.setdefault(codsri, {"base": 0.0, "valor": 0.0})
+        t["base"] += float(p[6] or 0)
+        t["valor"] += float(p[7] or 0)
+    return sorted(totales.items())
 
 def getinfosAdd(clave_acceso):
     productos = frappe.db.sql(""" SELECT  nombre, valor FROM   tabinfoAdicional where   parent = ( select name from `tabFactura en Ventas`  where clavedeacceso =%s) """,(clave_acceso))
